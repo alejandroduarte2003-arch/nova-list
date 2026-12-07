@@ -360,8 +360,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
   <button data-go="plan"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L15 6l3 3L8 19z"/><path d="M13 8l3 3"/><path d="M19.5 2l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" stroke-width="1.2"/></svg>Planificador</button>
 </nav>
 <script type="module">
-import {createClient} from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
-const sb=createClient('https://udvxmrbqymhrlaiojzex.supabase.co','sb_publishable_VaSGlZ8OA38jbM9QHCTwZw_eNVq__On');
+/* La beta local no depende de Supabase ni de servicios externos para iniciar. */
+const sb=null;
 
 /* ---------- estado y utilidades ---------- */
 const $=s=>document.querySelector(s);
