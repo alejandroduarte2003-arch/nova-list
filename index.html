@@ -373,6 +373,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes pbFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
 @media(min-width:440px){.pbeta-stars{grid-template-columns:repeat(3,minmax(0,1fr))}.pbeta-star:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.pbeta-star{animation:none}}
+.space-panel .space-form{display:grid;gap:9px;margin:12px 0}.space-panel .space-form input,.space-panel .space-form select{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px}.space-total{font-weight:700;margin-top:12px}.gym-day{display:grid;grid-template-columns:80px 1fr 100px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.gym-day input{min-width:0;margin:0;padding:8px;font-size:14px}@media(max-width:430px){.gym-day{grid-template-columns:1fr 1fr}.gym-day b{grid-column:1/-1}}
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -457,7 +458,7 @@ const SPACE_STORE='nova_spaces_workspace_v1';
 const getSelectedSpaces=()=>{try{const k='nova_premium_beta_profile_'+(S.user?.id||'guest');const a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a.filter(n=>SPACE_PROFILES[n]):[]}catch(_){return []}};
 function readSpaces(){try{const d=JSON.parse(localStorage.getItem(SPACE_STORE)||'{}');return d&&typeof d==='object'?d:{}}catch(_){return {}}}
 function writeSpaces(d){try{localStorage.setItem(SPACE_STORE,JSON.stringify(d))}catch(e){console.error(e);notify('No se pudo guardar este espacio en el dispositivo.')}}
-function getSpaceData(id){const all=readSpaces(),d=all[id]||{};return {tasks:Array.isArray(d.tasks)?d.tasks:[],metrics:Array.isArray(d.metrics)?d.metrics:[]}}
+function getSpaceData(id){const all=readSpaces(),d=all[id]||{};return {...d,tasks:Array.isArray(d.tasks)?d.tasks:[],metrics:Array.isArray(d.metrics)?d.metrics:[],costs:Array.isArray(d.costs)?d.costs:[],events:Array.isArray(d.events)?d.events:[],shopping:Array.isArray(d.shopping)?d.shopping:[],routines:Array.isArray(d.routines)?d.routines:[],supplements:Array.isArray(d.supplements)?d.supplements:[]}}
 function saveSpaceData(id,data){const all=readSpaces();all[id]=data;writeSpaces(all)}
 function flySelectedSpaces(selected){const flight=document.createElement('div');flight.className='space-flight';flight.innerHTML=selected.map((name,i)=>'<span class="space-flight-star" style="--delay:'+i*90+'ms;--dx:'+((i-(selected.length-1)/2)*52)+'px">✦</span>').join('');document.body.appendChild(flight);setTimeout(()=>{flight.remove();S.spaceId=null;go('lists')},1120)}
 
@@ -766,7 +767,8 @@ document.addEventListener('click',async e=>{
   if(has('data-space-add-metric')){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const name=($('#spaceMetricName')?.value||'').trim(),value=$('#spaceMetricValue')?.value;if(!name)return $('#spaceMetricName')?.focus();if(value===''||!Number.isFinite(Number(value)))return $('#spaceMetricValue')?.focus();const d=getSpaceData(p.id),unit=($('#spaceMetricUnit')?.value||'').trim();d.metrics.push({id:uuid(),name,value:Number(value),unit,history:[{value:Number(value),at:Date.now()}]});saveSpaceData(p.id,d);return keep()}
   if(D.spaceUpdate){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const input=document.querySelector('[data-space-value="'+D.spaceUpdate+'"]'),value=input?.value;if(value===''||!Number.isFinite(Number(value)))return input?.focus();const d=getSpaceData(p.id),m=d.metrics.find(x=>x.id===D.spaceUpdate);if(!m)return;m.value=Number(value);m.history=m.history||[];m.history.push({value:Number(value),at:Date.now()});saveSpaceData(p.id,d);return keep()}
 
-  if(has('data-space-notify')){await enableSpaceNotifications();startSpaceReminderLoop();return}\n  if(has('data-space-add-meta')){const title=($('#metaTitle')?.value||'').trim(),due=$('#metaDate')?.value,time=$('#metaTime')?.value;if(!title||!due||!time)return notify('Completa meta, fecha y hora.');const d=getSpaceData(S.spaceId);d.tasks.push({id:uuid(),title,due,time,prep:Number($('#metaPrep')?.value||30),repeat:Number($('#metaRepeat')?.value||30),done:false,lastAlert:0});saveSpaceData(S.spaceId,d);return keep()}
+  if(has('data-space-notify')){await enableSpaceNotifications();startSpaceReminderLoop();return}
+  if(has('data-space-add-meta')){const title=($('#metaTitle')?.value||'').trim(),due=$('#metaDate')?.value,time=$('#metaTime')?.value;if(!title||!due||!time)return notify('Completa meta, fecha y hora.');const d=getSpaceData(S.spaceId);d.tasks.push({id:uuid(),title,due,time,prep:Number($('#metaPrep')?.value||30),repeat:Number($('#metaRepeat')?.value||30),done:false,lastAlert:0});saveSpaceData(S.spaceId,d);return keep()}
   if(has('data-space-add-cost')){const name=($('#bizCostName')?.value||'').trim(),amount=Number($('#bizCostAmount')?.value);if(!name||!Number.isFinite(amount)||amount<0)return notify('Ingresa concepto y monto.');const d=getSpaceData('emprendedor');d.costs=d.costs||[];d.costs.push({id:uuid(),name,amount,type:$('#bizCostType')?.value});saveSpaceData('emprendedor',d);return keep()}
   if(has('data-space-add-event')){const name=($('#bizEventName')?.value||'').trim(),date=$('#bizEventDate')?.value,time=$('#bizEventTime')?.value;if(!name||!date||!time)return notify('Completa evento, fecha y hora.');const d=getSpaceData('emprendedor');d.events=d.events||[];d.events.push({id:uuid(),name,when:date+' · '+time});saveSpaceData('emprendedor',d);return keep()}
   if(has('data-space-add-buy')){const name=($('#bizBuyName')?.value||'').trim(),qty=Number($('#bizBuyQty')?.value);if(!name||qty<1)return notify('Ingresa producto y cantidad.');const d=getSpaceData('emprendedor');d.shopping=d.shopping||[];d.shopping.push({id:uuid(),name,qty});saveSpaceData('emprendedor',d);return keep()}
@@ -1101,7 +1103,6 @@ const endDrag=async cancel=>{if(lp){clearTimeout(lp.t);lp=null}if(!dg)return;con
 document.addEventListener('pointerup',()=>endDrag(false));
 document.addEventListener('pointercancel',()=>endDrag(true));
 
-.space-panel .space-form{display:grid;gap:9px;margin:12px 0}.space-panel .space-form input,.space-panel .space-form select{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px;font-size:14px}.space-total{font-weight:700;margin-top:12px}.gym-day{display:grid;grid-template-columns:80px 1fr 100px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.gym-day input{min-width:0;margin:0;padding:8px;font-size:14px}@media(max-width:430px){.gym-day{grid-template-columns:1fr 1fr}.gym-day b{grid-column:1/-1}}
 /* ---------- NOTIFICACIONES PUSH NOVA LIST ---------- */
 
 const NOVA_VAPID_PUBLIC_KEY =
@@ -1313,6 +1314,7 @@ async function start(session){
   $('#loading').classList.add('hide');
 })();
 setInterval(()=>{const c=document.querySelector('[data-live-clock]');if(c)c.textContent=new Date().toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'});if(S.view==='home'&&S.user&&!S.onb&&!S.entry&&!S.edit&&!S.pickL&&!$('#menu')?.classList.contains('open'))keep()},60000);
-startSpaceReminderLoop();\n</script>
+startSpaceReminderLoop();
+</script>
 </body>
 </html>
