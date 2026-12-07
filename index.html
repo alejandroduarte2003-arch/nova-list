@@ -308,6 +308,34 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 :root[data-skin="retro"] .item small.late,:root[data-skin="retro"] .late{text-decoration:underline}
 :root[data-skin="retro"] .sheet-bg{background:repeating-conic-gradient(#000 0 25%,transparent 0 50%) 0 0/2px 2px;opacity:.55}
 :root[data-skin="retro"] .chk{border:2px solid #000}
+
+/* NOVA PREMIUM BETA */
+.premium-card{margin:8px 0 30px;padding:22px;border:1px solid var(--gb);border-radius:26px;background:var(--card);box-shadow:0 12px 30px var(--sh)}
+.premium-kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:var(--mut)}
+.premium-card h3{font-size:25px;letter-spacing:-.04em;margin:8px 0}
+.premium-card p{font-size:13px;line-height:1.55;color:var(--mut);margin:0 0 18px}
+.premium-card .pri{display:block;width:100%;text-align:center;padding:14px 18px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:700}
+.premium-card .premium-note{font-size:10px;text-align:center;margin:10px 0 0}
+.pbeta{position:fixed;inset:0;z-index:500;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:22px;overflow:auto}
+.pbeta[hidden]{display:none}
+.pbeta-inner{width:min(100%,460px);text-align:center;padding:20px 0;animation:rise .5s ease both}
+.pbeta h2{font-size:clamp(25px,7vw,34px);line-height:1.12;letter-spacing:-.05em;margin:0 auto 12px;max-width:360px}
+.pbeta-sub{font-size:13px;color:var(--mut);line-height:1.5;margin:0 auto 24px;max-width:340px}
+.pbeta-stars{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;max-width:380px;margin:0 auto 22px}
+.pbeta-star{position:relative;min-height:94px;border:1px solid var(--line);border-radius:23px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:12px 8px;animation:pbFloat 4s ease-in-out infinite;animation-delay:var(--delay);transition:transform .2s,border-color .2s,background .2s}
+.pbeta-star:before{content:'✦';font-size:19px;line-height:1;color:var(--mut)}
+.pbeta-star span{font-size:13px;font-weight:700}
+.pbeta-star small{font-size:10px;color:var(--mut)}
+.pbeta-star.selected{border-color:var(--fg);background:var(--fg);color:var(--bg);transform:scale(1.035)}
+.pbeta-star.selected:before,.pbeta-star.selected small{color:var(--bg)}
+.pbeta-actions{display:flex;flex-direction:column;gap:12px;max-width:380px;margin:0 auto}
+.pbeta-actions button{border-radius:99px;padding:14px 18px;text-align:center;font-size:13px;font-weight:700;border:1px solid var(--fg)}
+.pbeta-confirm{background:var(--fg);color:var(--bg)}
+.pbeta-cancel{color:var(--mut);border-color:var(--line)!important}
+.pbeta-foot{font-size:10px;color:var(--mut);margin-top:14px}
+@keyframes pbFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+@media(min-width:440px){.pbeta-stars{grid-template-columns:repeat(3,minmax(0,1fr))}.pbeta-star:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){.pbeta-star{animation:none}}
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -376,6 +404,33 @@ const noteText=n=>{const t=n.text||'';if(!t.startsWith('<!--h-->'))return t;
 const noteLines=n=>noteText(n).split('\n').map(x=>x.trim()).filter(Boolean);
 const notify=m=>{const d=document.createElement('div');d.className='toast';d.setAttribute('role','alert');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),4000)};
 function flash(){const el=$('#saved');if(!el)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');const r=el.querySelector('.sr');r.textContent='Guardado';setTimeout(()=>r.textContent='',1800)}
+/* Experiencia NOVA PREMIUM BETA: el acceso se simula hasta integrar pagos reales */
+const PREMIUM_BETA_OPTIONS=['Estudiante','Emprendedor','Empresario','Trabajador','GymRat','Runner'];
+function closePremiumBeta(){document.getElementById('premiumBetaLayer')?.remove()}
+function openPremiumBeta(){
+  closePremiumBeta();
+  const savedKey='nova_premium_beta_profile_'+(S.user?.id||'guest');
+  let selected=[];try{selected=JSON.parse(localStorage.getItem(savedKey)||'[]')}catch(_){}
+  const layer=document.createElement('section');layer.id='premiumBetaLayer';layer.className='pbeta';
+  layer.innerHTML=`<div class="pbeta-inner"><h2>Queremos conocerte un poco más para personalizar tu app</h2><p class="pbeta-sub">Selecciona todas las opciones que te representen. Puedes elegir desde una hasta todas.</p><div class="pbeta-stars" role="group" aria-label="Selecciona tus perfiles">${PREMIUM_BETA_OPTIONS.map((name,i)=>`<button type="button" class="pbeta-star ${selected.includes(name)?'selected':''}" data-beta-choice="${name}" style="--delay:${i*.18}s" aria-pressed="${selected.includes(name)}"><span>${name}</span><small>${selected.includes(name)?'Seleccionado':'Toca para elegir'}</small></button>`).join('')}</div><div class="pbeta-actions"><button type="button" class="pbeta-confirm" data-beta-save>Guardar selección</button><button type="button" class="pbeta-cancel" data-beta-close>Ahora no</button></div><p class="pbeta-foot">NOVA LIST PREMIUM · BETA</p></div>`;
+  document.body.appendChild(layer);
+  layer.addEventListener('click',ev=>{
+    const choice=ev.target.closest('[data-beta-choice]');
+    if(choice){const value=choice.dataset.betaChoice;selected=selected.includes(value)?selected.filter(x=>x!==value):[...selected,value];choice.classList.toggle('selected',selected.includes(value));choice.setAttribute('aria-pressed',String(selected.includes(value)));choice.querySelector('small').textContent=selected.includes(value)?'Seleccionado':'Toca para elegir';return}
+    if(ev.target.closest('[data-beta-close]')){closePremiumBeta();return}
+    if(ev.target.closest('[data-beta-save]')){
+      if(!selected.length){notify('Selecciona al menos una opción.');return}
+      try{localStorage.setItem(savedKey,JSON.stringify(selected))}catch(_){}
+      closePremiumBeta();notify('Tu perfil quedó guardado en esta beta.');return
+    }
+  });
+}
+function startPremiumBetaFlow(){
+  closePremiumBeta();
+  flash();
+  setTimeout(openPremiumBeta,1550);
+}
+
 
 /* ---------- nube ---------- */
 const run=async p=>{try{const r=await p;if(r.error){console.error(r.error);notify('No se pudo guardar. Revisa tu conexión.');return null}return r.data??true}catch(e){console.error(e);notify('No se pudo guardar. Revisa tu conexión.');return null}};
@@ -587,7 +642,7 @@ list:()=>{const l=S.lists[S.cur];if(!l){S.view='lists';return V.lists()}
    +(!ed&&!s.total?'<p class="empty" style="margin-top:14px">Aún no hay tareas. Toca "Nueva tarea" para empezar.</p>':'')
    +items(a)+(ed?`<div class="add"><input placeholder="Agregar tarea" maxlength="200"><button data-addt="0" aria-label="Agregar tarea">Agregar</button></div>`:'')
    +`<p style="margin-top:32px"><button class="pri" data-back>Listo</button></p><p style="margin-top:28px"><button class="n2t" data-dellist>Eliminar esta lista</button></p>`)},
-settings:()=>{const sk=document.documentElement.dataset.skin||'modern';return page('Ajustes',`<p><button class="n2t" data-changename>Cambiar nombre</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en tu cuenta.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p style="margin-top:28px"><button class="n2t" data-logout>Cerrar sesión</button></p>`)},
+settings:()=>{const sk=document.documentElement.dataset.skin||'modern';return page('Ajustes',`<section class="premium-card"><span class="premium-kicker">NOVA LIST</span><h3>Premium</h3><p>Una experiencia más personal, diseñada para adaptarse a tu forma de organizarte.</p><button class="pri" data-premium-beta>Explorar Premium Beta</button><p class="premium-note">Versión de prueba · No realiza cobros</p></section><p><button class="n2t" data-changename>Cambiar nombre</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en tu cuenta.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p style="margin-top:28px"><button class="n2t" data-logout>Cerrar sesión</button></p>`)},
 about:()=>page('Acerca de',`<p style="line-height:1.55">Nova-List es una app de INCOROVA para ordenar notas, pendientes y planes en un solo lugar.</p>`)
 };
 
@@ -623,6 +678,8 @@ document.addEventListener('click',async e=>{
   if(open&&!(t&&t.classList.contains('opt')))menu.classList.remove('open');
   if(!t)return;
   const D=t.dataset,has=a=>t.hasAttribute(a);
+  if(has('data-premium-beta')){startPremiumBetaFlow();return}
+
   if(S.noClick&&t.closest('.lw,.wdg'))return;
   if(e.target.closest('[data-late]')){S.planFilter='late';S.planMode='';return go('plan')}
   if(has('data-hdone')){S.edit=false;S.addPanel=false;return keep()}
