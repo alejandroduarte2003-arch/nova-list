@@ -488,7 +488,7 @@ function loadLocalBeta(){
   S.user={id:'beta-local',user_metadata:{name:'Beta Tester',onboarded:true}};
   initHome();cloudReady=true;render();
 }
-\n/* ---------- entrada al volver a abrir ---------- */
+/* ---------- entrada al volver a abrir ---------- */
 function showEntry(){
   if(S.entry||S.onb||!S.user)return;S.entry=true;
   const pending=today().length,late=overdue().length;
