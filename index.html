@@ -333,6 +333,43 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .pbeta-confirm{background:var(--fg);color:var(--bg)}
 .pbeta-cancel{color:var(--mut);border-color:var(--line)!important}
 .pbeta-foot{font-size:10px;color:var(--mut);margin-top:14px}
+.space-flight{position:fixed;inset:0;z-index:650;pointer-events:none;overflow:hidden}
+.space-flight-star{position:absolute;left:50%;top:46%;font-size:34px;color:var(--fg);opacity:0;transform:translate(-50%,-50%) scale(.4);animation:spaceStarFly 1s cubic-bezier(.2,.75,.25,1) forwards;animation-delay:var(--delay)}
+@keyframes spaceStarFly{0%{opacity:0;transform:translate(-50%,-50%) scale(.35) rotate(-35deg)}18%{opacity:1;transform:translate(-50%,-65%) scale(1.15) rotate(20deg)}55%{opacity:1;transform:translate(calc(-50% + var(--dx)),calc(-50% + 8vh)) scale(.95) rotate(100deg)}100%{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + 42vh)) scale(.55) rotate(220deg)}}
+.spaces-section{margin-top:34px;padding-top:24px;border-top:1px solid var(--line)}
+.spaces-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.spaces-head h3{font-size:19px;letter-spacing:-.03em}
+.spaces-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.space-card{min-height:116px;padding:17px 14px;border:1px solid var(--gb);border-radius:22px;background:var(--card);text-align:left;display:flex;flex-direction:column;justify-content:space-between;gap:12px;box-shadow:0 8px 22px var(--sh)}
+.space-card .space-symbol{font-size:22px;line-height:1}
+.space-card b{font-size:14px}
+.space-card small{font-size:11px;color:var(--mut);line-height:1.4}
+.space-empty{padding:18px;border:1px dashed var(--line);border-radius:20px;color:var(--mut);font-size:13px;line-height:1.5}
+.space-intro{color:var(--mut);font-size:13px;line-height:1.5;margin:-8px 0 20px}
+.space-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 22px}
+.space-stat,.space-panel,.space-metric{padding:16px;border:1px solid var(--gb);border-radius:20px;background:var(--card)}
+.space-stat b{display:block;font-size:24px;letter-spacing:-.04em}
+.space-stat small,.space-muted{font-size:11px;color:var(--mut)}
+.space-panel{margin:14px 0}
+.space-panel h3{font-size:15px;margin:0 0 12px}
+.space-form{display:grid;gap:9px}
+.space-form input{width:100%;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:13px;background:var(--bg);color:var(--fg);font:inherit;font-size:13px}
+.space-form .pri{padding:12px 16px;border-radius:99px;background:var(--fg);color:var(--bg);font-weight:700;font-size:13px}
+.space-task{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.space-task:last-child{border-bottom:0}
+.space-task .space-task-name{flex:1;min-width:0;font-size:13px;overflow-wrap:anywhere}
+.space-task.done .space-task-name{text-decoration:line-through;color:var(--mut)}
+.space-task small{display:block;color:var(--mut);font-size:10px;margin-top:3px}
+.space-task .x{font-size:18px;color:var(--mut)}
+.space-metric{margin:10px 0}
+.space-metric-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.space-metric-top b{font-size:13px}
+.space-metric-value{font-size:21px;font-weight:800;white-space:nowrap}
+.space-history{font-size:10px;color:var(--mut);line-height:1.6;margin:9px 0}
+.space-update{display:flex;gap:8px;margin-top:10px}
+.space-update input{min-width:0;flex:1;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg)}
+.space-update button{padding:0 13px;border-radius:12px;background:var(--fg);color:var(--bg);font-size:11px;font-weight:700}
+@media(max-width:360px){.spaces-grid{grid-template-columns:1fr}}
 @keyframes pbFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
 @media(min-width:440px){.pbeta-stars{grid-template-columns:repeat(3,minmax(0,1fr))}.pbeta-star:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){.pbeta-star{animation:none}}
@@ -370,7 +407,7 @@ const DEFL=[{k:'cal',s:'S'},{k:'lists',s:'S'},{k:'today',s:'W'},{k:'soon',s:'W'}
 const now=new Date();
 const BETA_LOCAL=true;
 const BETA_STORE='nova_premium_beta_workspace_v1';
-const S={todos:[],notes:[],lists:[],view:'home',day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
+const S={todos:[],notes:[],lists:[],view:'home',spaceId:null,day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
 let cloudReady=false,booting=false;
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const STAR='<svg class="ostar" id="ostar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>';
@@ -396,7 +433,7 @@ const mon=d=>{const x=sd(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const parseK=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const NAMES={home:'Inicio',plan:'Planificador',notes:'Notas',lists:'Mis listas',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
+const NAMES={home:'Inicio',plan:'Planificador',notes:'Notas',lists:'Mis listas',space:'Espacio',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const todosOn=k=>S.todos.filter(t=>t.due===k).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
@@ -408,13 +445,29 @@ const notify=m=>{const d=document.createElement('div');d.className='toast';d.set
 function flash(){const el=$('#saved');if(!el)return;el.classList.remove('go');void el.offsetWidth;el.classList.add('go');const r=el.querySelector('.sr');r.textContent='Guardado';setTimeout(()=>r.textContent='',1800)}
 /* Experiencia NOVA PREMIUM BETA: el acceso se simula hasta integrar pagos reales */
 const PREMIUM_BETA_OPTIONS=['Estudiante','Emprendedor','Empresario','Trabajador','GymRat','Runner'];
+const SPACE_PROFILES={
+Estudiante:{id:'estudiante',symbol:'✦',desc:'Materias, entregas y progreso académico.',taskLabel:'Entregas y actividades',taskPlaceholder:'Ej. Estudiar para el parcial',metricPlaceholder:'Ej. Matemáticas',valueLabel:'Avance actual',unit:'%'},
+Emprendedor:{id:'emprendedor',symbol:'✧',desc:'Proyectos, clientes y objetivos de tu negocio.',taskLabel:'Acciones del negocio',taskPlaceholder:'Ej. Contactar a 3 clientes',metricPlaceholder:'Ej. Ventas de la semana',valueLabel:'Resultado actual',unit:''},
+Empresario:{id:'empresario',symbol:'✦',desc:'Objetivos, proyectos e indicadores de gestión.',taskLabel:'Acciones estratégicas',taskPlaceholder:'Ej. Revisar resultados del mes',metricPlaceholder:'Ej. Ingresos mensuales',valueLabel:'Valor actual',unit:''},
+Trabajador:{id:'trabajador',symbol:'✧',desc:'Turnos, responsabilidades y metas personales.',taskLabel:'Tareas y responsabilidades',taskPlaceholder:'Ej. Preparar reporte',metricPlaceholder:'Ej. Días de puntualidad',valueLabel:'Progreso',unit:'días'},
+GymRat:{id:'gymrat',symbol:'✦',desc:'Rutinas, ejercicios y evolución física.',taskLabel:'Rutina y ejercicios',taskPlaceholder:'Ej. Entrenamiento de pierna',metricPlaceholder:'Ej. Peso en sentadilla',valueLabel:'Marca actual',unit:'kg'},
+Runner:{id:'runner',symbol:'✧',desc:'Entrenamientos, distancias y marcas personales.',taskLabel:'Entrenamientos',taskPlaceholder:'Ej. Carrera suave',metricPlaceholder:'Ej. Distancia semanal',valueLabel:'Resultado actual',unit:'km'}
+};
+const SPACE_STORE='nova_spaces_workspace_v1';
+const getSelectedSpaces=()=>{try{const k='nova_premium_beta_profile_'+(S.user?.id||'guest');const a=JSON.parse(localStorage.getItem(k)||'[]');return Array.isArray(a)?a.filter(n=>SPACE_PROFILES[n]):[]}catch(_){return []}};
+function readSpaces(){try{const d=JSON.parse(localStorage.getItem(SPACE_STORE)||'{}');return d&&typeof d==='object'?d:{}}catch(_){return {}}}
+function writeSpaces(d){try{localStorage.setItem(SPACE_STORE,JSON.stringify(d))}catch(e){console.error(e);notify('No se pudo guardar este espacio en el dispositivo.')}}
+function getSpaceData(id){const all=readSpaces(),d=all[id]||{};return {tasks:Array.isArray(d.tasks)?d.tasks:[],metrics:Array.isArray(d.metrics)?d.metrics:[]}}
+function saveSpaceData(id,data){const all=readSpaces();all[id]=data;writeSpaces(all)}
+function flySelectedSpaces(selected){const flight=document.createElement('div');flight.className='space-flight';flight.innerHTML=selected.map((name,i)=>'<span class="space-flight-star" style="--delay:'+i*90+'ms;--dx:'+((i-(selected.length-1)/2)*52)+'px">✦</span>').join('');document.body.appendChild(flight);setTimeout(()=>{flight.remove();S.spaceId=null;go('lists')},1120)}
+
 function closePremiumBeta(){document.getElementById('premiumBetaLayer')?.remove()}
 function openPremiumBeta(){
   closePremiumBeta();
   const savedKey='nova_premium_beta_profile_'+(S.user?.id||'guest');
   let selected=[];try{selected=JSON.parse(localStorage.getItem(savedKey)||'[]')}catch(_){}
   const layer=document.createElement('section');layer.id='premiumBetaLayer';layer.className='pbeta';
-  layer.innerHTML=`<div class="pbeta-inner"><h2>Queremos conocerte un poco más para personalizar tu app</h2><p class="pbeta-sub">Selecciona todas las opciones que te representen. Puedes elegir desde una hasta todas.</p><div class="pbeta-stars" role="group" aria-label="Selecciona tus perfiles">${PREMIUM_BETA_OPTIONS.map((name,i)=>`<button type="button" class="pbeta-star ${selected.includes(name)?'selected':''}" data-beta-choice="${name}" style="--delay:${i*.18}s" aria-pressed="${selected.includes(name)}"><span>${name}</span><small>${selected.includes(name)?'Seleccionado':'Toca para elegir'}</small></button>`).join('')}</div><div class="pbeta-actions"><button type="button" class="pbeta-confirm" data-beta-save>Guardar selección</button><button type="button" class="pbeta-cancel" data-beta-close>Ahora no</button></div><p class="pbeta-foot">NOVA LIST PREMIUM · BETA</p></div>`;
+  layer.innerHTML=`<div class="pbeta-inner"><h2>Queremos conocerte un poco más para personalizar tu app</h2><p class="pbeta-sub">Selecciona todas las opciones que te representen. Puedes elegir desde una hasta todas.</p><div class="pbeta-stars" role="group" aria-label="Selecciona tus perfiles">${PREMIUM_BETA_OPTIONS.map((name,i)=>`<button type="button" class="pbeta-star ${selected.includes(name)?'selected':''}" data-beta-choice="${name}" style="--delay:${i*.18}s" aria-pressed="${selected.includes(name)}"><span>${name}</span><small>${selected.includes(name)?'Seleccionado':'Toca para elegir'}</small></button>`).join('')}</div><div class="pbeta-actions"><button type="button" class="pbeta-confirm" data-beta-save>Siguiente</button><button type="button" class="pbeta-cancel" data-beta-close>Ahora no</button></div><p class="pbeta-foot">NOVA LIST PREMIUM · BETA</p></div>`;
   document.body.appendChild(layer);
   layer.addEventListener('click',ev=>{
     const choice=ev.target.closest('[data-beta-choice]');
@@ -423,7 +476,7 @@ function openPremiumBeta(){
     if(ev.target.closest('[data-beta-save]')){
       if(!selected.length){notify('Selecciona al menos una opción.');return}
       try{localStorage.setItem(savedKey,JSON.stringify(selected))}catch(_){}
-      closePremiumBeta();notify('Tu perfil quedó guardado en esta beta.');return
+      closePremiumBeta();flySelectedSpaces(selected);return
     }
   });
 }
@@ -655,8 +708,9 @@ plan:()=>{
 },
 day:()=>{const [y,m,d]=S.day.split('-').map(Number);let l=new Date(y,m-1,d).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});l=l[0].toUpperCase()+l.slice(1);
   return page(l,items(todosOn(S.day),'No hay pendientes este día.')+`<h3 class="sec">Nuevo to-do para este día</h3><div class="todo-form"><input id="ti" class="todo-title" placeholder="¿Qué hay que hacer?" maxlength="200"><div class="todo-fields">${listSel('tl')}<div class="todo-field"><label for="tt">Hora</label><input id="tt" type="time"></div></div><div class="todo-actions"><button class="pri" data-addday>Agregar to-do</button></div></div>`)},
-lists:()=>page('Mis listas',`<div class="mkl"><input id="nl" placeholder="Nombre de la nueva lista" maxlength="40" aria-label="Nombre de la lista"><button class="pri sm" data-newlist>Crear lista</button></div>`+S.lists.map((l,i)=>{const s=stat(l.name);return `<div class="lw" data-li="${i}" data-lid="${esc(l.id)}"><span class="dstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg></span><button class="lst" data-ol="${i}"><div>${esc(l.name)}<span>${s.done}/${s.total} · ${s.p}%</span></div>${bar(s.p)}</button></div>`}).join('')+(S.lists.length>1?'<p class="lead" style="text-align:center;margin-top:14px">Desliza una lista hacia la izquierda para eliminarla</p>':'')),
-list:()=>{const l=S.lists[S.cur];if(!l){S.view='lists';return V.lists()}
+lists:()=>{const selected=getSelectedSpaces();return page('Mis listas',`<div class="mkl"><input id="nl" placeholder="Nombre de la nueva lista" maxlength="40" aria-label="Nombre de la lista"><button class="pri sm" data-newlist>Crear lista</button></div>`+S.lists.map((l,i)=>{const s=stat(l.name);return `<div class="lw" data-li="${i}" data-lid="${esc(l.id)}"><span class="dstar" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg></span><button class="lst" data-ol="${i}"><div>${esc(l.name)}<span>${s.done}/${s.total} · ${s.p}%</span></div>${bar(s.p)}</button></div>`}).join('')+(S.lists.length>1?'<p class="lead" style="text-align:center;margin-top:14px">Desliza una lista hacia la izquierda para eliminarla</p>':'')+`<section class="spaces-section"><div class="spaces-head"><h3>Espacios</h3><button class="n2t" data-premium-beta>Editar</button></div>${selected.length?`<div class="spaces-grid">${selected.map(name=>{const p=SPACE_PROFILES[name],d=getSpaceData(p.id);return `<button class="space-card" data-open-space="${p.id}"><span class="space-symbol">${p.symbol}</span><b>${esc(name)}</b><small>${esc(p.desc)} · ${d.tasks.filter(x=>!x.done).length} pendientes</small></button>`}).join('')}</div>`:'<div class="space-empty">Tus espacios especializados aparecerán aquí. Explora Premium Beta y elige los perfiles que quieras desarrollar.</div><button class="pri" data-premium-beta style="margin-top:14px">Crear mis espacios</button>'}</section>`)},
+space:()=>{const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p){S.view='lists';return V.lists()}const d=getSpaceData(p.id),pending=d.tasks.filter(x=>!x.done).length,done=d.tasks.length-pending;const name=Object.keys(SPACE_PROFILES).find(k=>SPACE_PROFILES[k].id===p.id);return page(name,`<p class="space-intro">${esc(p.desc)} Organiza acciones y registra tus avances en un mismo lugar.</p><div class="space-stats"><div class="space-stat"><b>${pending}</b><small>Pendientes</small></div><div class="space-stat"><b>${done}</b><small>Completados</small></div></div><section class="space-panel"><h3>${esc(p.taskLabel)}</h3><div class="space-form"><input id="spaceTaskTitle" maxlength="140" placeholder="${esc(p.taskPlaceholder)}"><input id="spaceTaskDue" type="date" aria-label="Fecha objetivo"><button class="pri" data-space-add-task>Agregar a seguimiento</button></div>${d.tasks.length?d.tasks.map(x=>`<div class="space-task ${x.done?'done':''}"><button class="chk ${x.done?'on':''}" data-space-task-done="${esc(x.id)}" aria-label="Cambiar estado"></button><span class="space-task-name">${esc(x.title)}<small>${x.due?'Fecha objetivo: '+fmtD(x.due):x.done?'Completado':'Sin fecha'}</small></span><button class="x" data-space-task-del="${esc(x.id)}" aria-label="Eliminar">×</button></div>`).join(''):'<p class="empty">Todavía no hay elementos en seguimiento.</p>'}</section><section class="space-panel"><h3>Indicadores y progreso</h3><div class="space-form"><input id="spaceMetricName" maxlength="80" placeholder="${esc(p.metricPlaceholder)}"><div class="space-update"><input id="spaceMetricValue" type="number" step="any" placeholder="${esc(p.valueLabel)}"><input id="spaceMetricUnit" maxlength="12" value="${esc(p.unit)}" aria-label="Unidad" style="max-width:82px"></div><button class="pri" data-space-add-metric>Agregar seguimiento</button></div>${d.metrics.length?d.metrics.map(m=>`<div class="space-metric"><div class="space-metric-top"><b>${esc(m.name)}</b><span class="space-metric-value">${esc(m.value)} ${esc(m.unit||'')}</span></div><p class="space-history">${(m.history||[]).slice(-3).reverse().map(h=>esc(h.value)+' '+esc(m.unit||'')+' · '+new Date(h.at).toLocaleDateString('es-GT')).join(' · ')||'Sin registros todavía.'}</p><div class="space-update"><input type="number" step="any" data-space-value="${esc(m.id)}" placeholder="Nuevo valor"><button data-space-update="${esc(m.id)}">Registrar</button></div></div>`).join(''):'<p class="empty">Aquí podrás registrar valores y ver cómo evolucionan con el tiempo.</p>'}</section><p class="space-muted">Los datos de estos espacios se guardan localmente en este dispositivo durante la beta.</p>`,'lists','Mis listas')},
+  list:()=>{const l=S.lists[S.cur];if(!l){S.view='lists';return V.lists()}
   const s=stat(l.name),ed=S.adding,a=S.todos.filter(t=>t.list===l.name);
   return page(esc(l.name),`<div>${bar(s.p)}<p class="sub" style="text-transform:none;letter-spacing:0;font-size:13px">${s.done} de ${s.total} completadas · ${s.p}%</p></div><button class="pri sm" data-adding style="margin-top:18px">${ed?'Cerrar':'+ Nueva tarea'}</button>`
    +(!ed&&!s.total?'<p class="empty" style="margin-top:14px">Aún no hay tareas. Toca "Nueva tarea" para empezar.</p>':'')
@@ -699,6 +753,12 @@ document.addEventListener('click',async e=>{
   if(!t)return;
   const D=t.dataset,has=a=>t.hasAttribute(a);
   if(has('data-premium-beta')){startPremiumBetaFlow();return}
+  if(D.openSpace){S.spaceId=D.openSpace;return go('space')}
+  if(has('data-space-add-task')){const title=($('#spaceTaskTitle')?.value||'').trim();if(!title)return $('#spaceTaskTitle')?.focus();const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const d=getSpaceData(p.id);d.tasks.push({id:uuid(),title,due:$('#spaceTaskDue')?.value||'',done:false,created:Date.now()});saveSpaceData(p.id,d);return keep()}
+  if(D.spaceTaskDone){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const d=getSpaceData(p.id),x=d.tasks.find(t=>t.id===D.spaceTaskDone);if(!x)return;x.done=!x.done;saveSpaceData(p.id,d);return keep()}
+  if(D.spaceTaskDel){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const d=getSpaceData(p.id);d.tasks=d.tasks.filter(t=>t.id!==D.spaceTaskDel);saveSpaceData(p.id,d);return keep()}
+  if(has('data-space-add-metric')){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const name=($('#spaceMetricName')?.value||'').trim(),value=$('#spaceMetricValue')?.value;if(!name)return $('#spaceMetricName')?.focus();if(value===''||!Number.isFinite(Number(value)))return $('#spaceMetricValue')?.focus();const d=getSpaceData(p.id),unit=($('#spaceMetricUnit')?.value||'').trim();d.metrics.push({id:uuid(),name,value:Number(value),unit,history:[{value:Number(value),at:Date.now()}]});saveSpaceData(p.id,d);return keep()}
+  if(D.spaceUpdate){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const input=document.querySelector('[data-space-value="'+D.spaceUpdate+'"]'),value=input?.value;if(value===''||!Number.isFinite(Number(value)))return input?.focus();const d=getSpaceData(p.id),m=d.metrics.find(x=>x.id===D.spaceUpdate);if(!m)return;m.value=Number(value);m.history=m.history||[];m.history.push({value:Number(value),at:Date.now()});saveSpaceData(p.id,d);return keep()}
 
   if(S.noClick&&t.closest('.lw,.wdg'))return;
   if(e.target.closest('[data-late]')){S.planFilter='late';S.planMode='';return go('plan')}
@@ -811,6 +871,8 @@ document.addEventListener('click',async e=>{
 document.addEventListener('keydown',e=>{
   if(e.key==='Enter'&&e.target.id==='obn')return onbAct(S.ob.step==='welcome'?'saveName':'create');
   if(e.key==='Enter'&&e.target.matches('.add input,.mkl input'))e.target.nextElementSibling?.click();
+  if(e.key==='Enter'&&e.target.id==='spaceTaskTitle')document.querySelector('[data-space-add-task]')?.click();
+  if(e.key==='Enter'&&e.target.id==='spaceMetricName')document.querySelector('[data-space-add-metric]')?.click();
 });
 
 /* ---------- libro de notas ---------- */
