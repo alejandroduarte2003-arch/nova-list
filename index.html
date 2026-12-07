@@ -368,6 +368,8 @@ const $=s=>document.querySelector(s);
 const DEF=['Personal','Trabajo','Compras'];
 const DEFL=[{k:'cal',s:'S'},{k:'lists',s:'S'},{k:'today',s:'W'},{k:'soon',s:'W'}];
 const now=new Date();
+const BETA_LOCAL=true;
+const BETA_STORE='nova_premium_beta_workspace_v1';
 const S={todos:[],notes:[],lists:[],view:'home',day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
 let cloudReady=false,booting=false;
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -432,15 +434,20 @@ function startPremiumBetaFlow(){
 }
 
 
-/* ---------- nube ---------- */
+/* ---------- almacenamiento de la beta ---------- */
+function saveBetaWorkspace(){
+  if(!BETA_LOCAL)return;
+  try{localStorage.setItem(BETA_STORE,JSON.stringify({todos:S.todos,notes:S.notes,lists:S.lists}))}
+  catch(e){console.error(e);notify('No se pudo guardar en este dispositivo.')}
+}
 const run=async p=>{try{const r=await p;if(r.error){console.error(r.error);notify('No se pudo guardar. Revisa tu conexión.');return null}return r.data??true}catch(e){console.error(e);notify('No se pudo guardar. Revisa tu conexión.');return null}};
-const saveTodo=t=>S.user&&run(sb.from('todos').upsert({id:t.id,user_id:S.user.id,title:t.title,list:t.list,sec:t.sec||'',due:t.due||null,time:t.time||null,done:!!t.done}));
-const deleteTodo=id=>S.user&&run(sb.from('todos').delete().eq('id',id).eq('user_id',S.user.id));
-const saveNote=n=>S.user&&run(sb.from('notes').upsert({id:n.id,user_id:S.user.id,text:n.text}));
-const deleteNote=id=>S.user&&run(sb.from('notes').delete().eq('id',id).eq('user_id',S.user.id));
-async function saveList(l){if(!S.user)return false;const row={user_id:S.user.id,name:l.name,secs:l.secs||[]};if(l.id)row.id=l.id;
+const saveTodo=t=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('todos').upsert({id:t.id,user_id:S.user.id,title:t.title,list:t.list,sec:t.sec||'',due:t.due||null,time:t.time||null,done:!!t.done}))};
+const deleteTodo=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('todos').delete().eq('id',id).eq('user_id',S.user.id))};
+const saveNote=n=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('notes').upsert({id:n.id,user_id:S.user.id,text:n.text}))};
+const deleteNote=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('notes').delete().eq('id',id).eq('user_id',S.user.id))};
+async function saveList(l){if(BETA_LOCAL){if(!l.id)l.id=uuid();saveBetaWorkspace();return true}if(!S.user)return false;const row={user_id:S.user.id,name:l.name,secs:l.secs||[]};if(l.id)row.id=l.id;
   const d=await run(sb.from('lists').upsert(row).select().single());if(!d)return false;if(d!==true)l.id=d.id;return true}
-const deleteList=id=>S.user&&id&&run(sb.from('lists').delete().eq('id',id).eq('user_id',S.user.id));
+const deleteList=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&id&&run(sb.from('lists').delete().eq('id',id).eq('user_id',S.user.id))};
 
 async function fetchT(t,asc){
   let r=await sb.from(t).select('*').eq('user_id',S.user.id).order('created_at',{ascending:asc});
@@ -448,6 +455,7 @@ async function fetchT(t,asc){
   return r;
 }
 async function loadCloud(){
+  if(BETA_LOCAL){loadLocalBeta();return}
   initHome();
   try{
     const [a,b,c]=await Promise.all([fetchT('todos',true),fetchT('notes',false),fetchT('lists',true)]);
@@ -469,7 +477,18 @@ if(
 ) setTimeout(showEntry,80);
 }
 
-/* ---------- entrada al volver a abrir ---------- */
+function loadLocalBeta(){
+  try{
+    const saved=JSON.parse(localStorage.getItem(BETA_STORE)||'null');
+    S.todos=Array.isArray(saved?.todos)?saved.todos.map(norm):[];
+    S.notes=Array.isArray(saved?.notes)?saved.notes:[];
+    S.lists=Array.isArray(saved?.lists)?saved.lists.map(mapList):[];
+  }catch(e){console.error(e);S.todos=[];S.notes=[];S.lists=[]}
+  if(!S.lists.length)S.lists=DEF.map((name,i)=>({id:'beta-list-'+i,name,secs:[]}));
+  S.user={id:'beta-local',user_metadata:{name:'Beta Tester',onboarded:true}};
+  initHome();cloudReady=true;render();
+}
+\n/* ---------- entrada al volver a abrir ---------- */
 function showEntry(){
   if(S.entry||S.onb||!S.user)return;S.entry=true;
   const pending=today().length,late=overdue().length;
@@ -492,6 +511,7 @@ async function changeName(){
   let name=prompt('Escribe tu nuevo nombre:',getUserName());
   if(name===null)return;name=name.trim().slice(0,40);
   if(!name)return notify('El nombre no puede estar vacío.');
+  if(BETA_LOCAL){S.user.user_metadata.name=name;render();return}
   const {data,error}=await sb.auth.updateUser({data:{name}});
   if(error){console.error(error);return notify('No se pudo cambiar tu nombre.')}
   S.user=data.user||S.user;render();
@@ -642,7 +662,7 @@ list:()=>{const l=S.lists[S.cur];if(!l){S.view='lists';return V.lists()}
    +(!ed&&!s.total?'<p class="empty" style="margin-top:14px">Aún no hay tareas. Toca "Nueva tarea" para empezar.</p>':'')
    +items(a)+(ed?`<div class="add"><input placeholder="Agregar tarea" maxlength="200"><button data-addt="0" aria-label="Agregar tarea">Agregar</button></div>`:'')
    +`<p style="margin-top:32px"><button class="pri" data-back>Listo</button></p><p style="margin-top:28px"><button class="n2t" data-dellist>Eliminar esta lista</button></p>`)},
-settings:()=>{const sk=document.documentElement.dataset.skin||'modern';return page('Ajustes',`<section class="premium-card"><span class="premium-kicker">NOVA LIST</span><h3>Premium</h3><p>Una experiencia más personal, diseñada para adaptarse a tu forma de organizarte.</p><button class="pri" data-premium-beta>Explorar Premium Beta</button><p class="premium-note">Versión de prueba · No realiza cobros</p></section><p><button class="n2t" data-changename>Cambiar nombre</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en tu cuenta.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p style="margin-top:28px"><button class="n2t" data-logout>Cerrar sesión</button></p>`)},
+settings beta label<span class="premium-kicker">NOVA LIST</span><h3>Premium</h3><p>Una experiencia más personal, diseñada para adaptarse a tu forma de organizarte.</p><button class="pri" data-premium-beta>Explorar Premium Beta</button><p class="premium-note">Versión de prueba · No realiza cobros</p></section><p><button class="n2t" data-changename>Cambiar nombre</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en tu cuenta.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p class="premium-note">Entorno de prueba local · No requiere cuenta</p>`)},
 about:()=>page('Acerca de',`<p style="line-height:1.55">Nova-List es una app de INCOROVA para ordenar notas, pendientes y planes en un solo lugar.</p>`)
 };
 
@@ -824,7 +844,7 @@ function applySkin(v,save){
   if(!['modern','retro'].includes(v))v='modern';
   document.documentElement.dataset.skin=v;
   try{localStorage.setItem('nova_skin',v)}catch(e){}
-  if(save&&S.user)sb.auth.updateUser({data:{skin:v}}).then(r=>{if(r.error)notify('No se pudo guardar el tema.');else if(r.data?.user)S.user=r.data.user});
+  if(save&&S.user&&!BETA_LOCAL)sb.auth.updateUser({data:{skin:v}}).then(r=>{if(r.error)notify('No se pudo guardar el tema.');else if(r.data?.user)S.user=r.data.user});
 }
 function initHome(){
   const md=S.user?.user_metadata||{};let loc=null;
@@ -843,6 +863,7 @@ function saveHome(){
   if(!S.user)return;
   const t=Date.now();
   try{localStorage.setItem('nova_home_'+S.user.id,JSON.stringify({layout:S.layout,ids:S.homeIds,nav:S.navOrder,t}))}catch(e){}
+  if(BETA_LOCAL)return;
   clearTimeout(hT);hT=setTimeout(async()=>{if(!S.user)return;
     try{const {data,error}=await sb.auth.updateUser({data:{home_layout:S.layout,home_lists:S.homeIds,home_nav_order:S.navOrder,home_t:t}});if(error)throw error;if(data?.user)S.user=data.user}
     catch(e){console.error(e);notify('No se pudo guardar tu personalización.')}},500)}
@@ -1206,13 +1227,12 @@ async function start(session){
   openTaskFromNotification();
   ensurePushButton();
 }
-sb.auth.onAuthStateChange((ev,session)=>{setTimeout(async()=>{
-  try{if(session?.user)await start(session);else if(ev==='SIGNED_OUT'){S.user=null;cloudReady=false;$('#auth').classList.add('show');$('#app').innerHTML=''}}
-  catch(e){console.error('AUTH:',e);render()}},0)});
+/* En esta beta se omite por completo el inicio de sesión.
+   Los datos de prueba se guardan únicamente en este navegador. */
 (async()=>{
-  try{const {data:{session}}=await sb.auth.getSession();
-    if(session?.user)await start(session);else $('#auth').classList.add('show')}
-  catch(e){console.error('INIT:',e);$('#auth').classList.add('show')}
+  try{await loadCloud()}
+  catch(e){console.error('BETA INIT:',e);notify('No se pudo iniciar la beta.')}
+  $('#auth').classList.remove('show');
   $('#loading').classList.add('hide');
 })();
 setInterval(()=>{const c=document.querySelector('[data-live-clock]');if(c)c.textContent=new Date().toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'});if(S.view==='home'&&S.user&&!S.onb&&!S.entry&&!S.edit&&!S.pickL&&!$('#menu')?.classList.contains('open'))keep()},60000);
