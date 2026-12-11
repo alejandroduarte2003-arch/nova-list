@@ -890,7 +890,7 @@ today:()=>{const o=overdue();return page('Hoy',(o.length?`<h3 class="sec late" s
 soon:()=>page('Próximamente',items(soon(),'Nada vence en las próximas 48 horas.')),
 notes:()=>{if(S.nview==='grid')return V.notesGrid();
   const L=P(),i=Math.min(S.bi,L.length-1);S.bi=i;const cur=L[i];
-  const sheet=S.sheet&&cur?`<button class="sheet-bg" data-sheetx aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>${esc(noteLines(cur)[0]||'Nota')}</b><button data-sopen>Abrir nota</button><button data-stodo>Agregar a to-do</button><button class="dng" data-sdel>Eliminar</button><button data-sheetx>Cancelar</button></div>`:'';
+  const sheet=S.sheet&&cur?`<button class="sheet-bg" data-sheetx aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>${esc(noteLines(cur)[0]||'Nota')}</b><button data-sopen>Abrir nota</button><button data-stodo>Agregar a to-do</button>${getSelectedSpaces().includes('Emprendedor')?'<button data-note-to-business-sheet>Agregar a tu setup de empresa</button>':''}<button class="dng" data-sdel>Eliminar</button><button data-sheetx>Cancelar</button></div>`:'';
   return page('Notas rápidas',`<div class="nbar"><button class="pri sm" data-wk="new">+ Nueva nota</button><button class="gpill" data-nview="grid">Índice</button></div>
 <div class="book" id="book"><div class="pg" id="pgU"></div><div class="pg ${cur?'':'nw'}" id="pgT">${pgIn(cur,i,L.length)}</div></div>
 <div class="bnav"><button class="gpill" data-bk="-1" aria-label="Hoja anterior" ${i?'':'disabled'}>‹</button><span>${i+1} / ${L.length}</span><button class="gpill" data-bk="1" aria-label="Hoja siguiente" ${i<L.length-1?'':'disabled'}>›</button></div>
@@ -1082,6 +1082,7 @@ document.addEventListener('click',async e=>{
   if(D.addnote||D.addtask){const k=D.addnote?'note':'task',id=D.addnote||D.addtask;if(!S.layout.some(w=>w.k===k&&w.id===id)){S.layout.push({k,id,s:'W'});saveHome()}S.addPanel=false;return keep()}
   if(D.ob)return onbAct(D.ob);
   if(has('data-entry-main')){closeEntry();return go('home')}
+  if(has('data-note-to-business-sheet')){const n=S.notes.find(x=>x.id===S.sheet);if(!n)return;const d=entrepreneurData(),lines=noteLines(n);if(!d.linkedNotes.some(x=>x.id===n.id))d.linkedNotes.unshift({id:n.id,title:lines[0]||'Nota rápida',text:lines.slice(1).join(' ')});saveEntrepreneur(d);S.sheet=null;S.spaceId='emprendedor';S.bizSection='home';return go('space')}
   if(has('data-entry-note')){closeEntry();S.wk={id:null};return go('ws')}
   if(t.id==='googleLogin')return signInWithGoogle(false);
   if(t.id==='googleOther')return signInWithGoogle(true);
