@@ -426,6 +426,64 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .nova-meta-row:last-child{border-bottom:0}.nova-meta-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-size:13px}
 .nova-meta-row b{display:block;font-size:12px}.nova-meta-row small{display:block;color:var(--mut);font-size:10px;margin-top:3px}
 
+
+/* Nova Goals · interfaz simplificada */
+.objectives-home{margin:34px 0 28px}
+.objectives-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.objectives-head h2{font-size:24px;letter-spacing:-.04em}
+.objectives-head p{font-size:13px;color:var(--mut);margin-top:5px}
+.objectives-summary{font-size:12px;color:var(--mut);display:flex;gap:14px;margin:14px 0}
+.objectives-empty{padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.objectives-empty b{font-size:17px}.objectives-empty p{font-size:13px;color:var(--mut);line-height:1.5;margin:7px 0 16px;max-width:320px}
+.next-action{display:flex;flex-direction:column;align-items:flex-start;gap:7px;width:100%;padding:20px;border:1px solid var(--line);border-radius:22px;text-align:left;background:var(--card)}
+.next-action .next-kicker{font-size:10px;letter-spacing:.12em;color:var(--mut);font-weight:700}
+.next-action b{font-size:18px;line-height:1.3}.next-action small{font-size:12px;color:var(--mut)}
+.next-action .next-link{font-size:12px;font-weight:700;margin-top:5px}
+.objective-cards{display:flex;flex-direction:column;gap:0}
+.objective-card{display:grid;grid-template-columns:1fr auto;gap:6px 12px;width:100%;padding:15px 0;border-bottom:1px solid var(--line);text-align:left}
+.objective-card-top b{display:block;font-size:14px}.objective-card-top small,.objective-card>small{font-size:11px;color:var(--mut)}
+.objective-card>strong{font-size:14px;align-self:center}
+.objective-track{height:4px;background:var(--line);border-radius:9px;overflow:hidden;grid-column:1/-1}
+.objective-track i{display:block;height:100%;background:var(--fg);border-radius:9px}
+.goal-form{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.goal-form>label{font-size:12px;font-weight:700;margin-top:12px}
+.goal-form>input,.goal-form>select{margin:0;padding:12px 0}
+.goal-form .goal-fields{margin-top:8px}
+.goal-hint{font-size:12px;color:var(--mut);line-height:1.5;margin:10px 0}
+.goal-detail{display:flex;flex-direction:column;gap:14px}
+.goal-progress-card{padding:18px 0;border-bottom:1px solid var(--line)}
+.goal-progress-card>span{font-size:12px;color:var(--mut)}
+.goal-progress-card>strong{display:block;font-size:38px;letter-spacing:-.05em;margin:4px 0}
+.goal-progress-card small{display:block;color:var(--mut);font-size:12px;margin-top:9px}
+.goal-detail .sec{margin:12px 0 0;font-size:15px}
+.goal-detail .next-action{padding:16px}
+.goal-step{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.goal-step .chk{width:20px;height:20px}
+.goal-step-done{text-decoration:line-through;color:var(--mut)}
+.goal-detail-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.goal-editor{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.goal-editor label{font-size:12px;font-weight:700}
+.goal-editor input,.goal-editor select{margin:0;padding:11px 0}
+.goal-editor .goal-edit-step{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.goal-edit-step input{flex:1;min-width:0;border:0;margin:0}
+.goal-edit-step button{font-size:20px;color:var(--mut);padding:8px}
+.goal-editor-add{display:flex;gap:10px;align-items:center;margin-top:6px}
+.goal-editor-add input{flex:1;min-width:0}
+.goal-editor-add button{font-size:13px;font-weight:700}
+.goal-advanced{margin-top:8px;border-top:1px solid var(--line);padding-top:12px}
+.goal-advanced summary{font-size:13px;font-weight:600;cursor:pointer;padding:8px 0}
+.goal-advanced .goal-fields{margin-top:10px}
+.goal-recovery{padding:16px;background:var(--card);border-radius:18px}
+.goal-recovery p{font-size:12px;color:var(--mut);margin:6px 0 10px;line-height:1.45}
+.goal-recovery small{display:block;color:var(--mut);margin:8px 0}
+.nova-meta-overview{display:flex;gap:20px;padding:14px 0;border-bottom:1px solid var(--line)}
+.nova-meta-overview>div{flex:1}.nova-meta-overview small{font-size:9px;color:var(--mut);display:block}.nova-meta-overview strong{font-size:23px}
+.nova-badges-grid{display:flex;flex-direction:column;gap:0}.nova-badge{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.nova-badge-mark{font-size:20px}.nova-badge small{display:block;color:var(--mut);font-size:11px;margin-top:3px}.nova-badge-state{margin-left:auto;font-size:10px;color:var(--mut)}
+.space-panel{padding:0;border:0;border-radius:0;background:none;box-shadow:none;margin:22px 0}
+.space-panel h3{font-size:16px}.nova-badges-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+@media(min-width:700px){.goal-editor{max-width:620px}}
+
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -486,7 +544,7 @@ const mon=d=>{const x=sd(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const parseK=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const NAMES={home:'Inicio',novaMetas:'Nova-Metas',plan:'Planificador',notes:'Notas',lists:'Mis listas',space:'Espacio',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
+const NAMES={home:'Inicio',novaMetas:'Mi progreso',goalEdit:'Editar objetivo',plan:'Planificador',notes:'Notas',lists:'Mis listas',space:'Espacio',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const todosOn=k=>S.todos.filter(t=>t.due===k).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
@@ -710,13 +768,12 @@ GymRat:['Definir la rutina de esta semana','Completar la primera sesión','Regis
 Runner:['Definir el entrenamiento inicial','Completar una sesión suave','Registrar distancia y tiempo']
 };return [first,...(map[profile]||map.Personal)].filter(Boolean).map((title,i)=>({id:uuid(),title,done:false,order:i+1}))}
 function objectivesHomeBlock(){
- const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),next=active.flatMap(g=>(g.actions||[]).filter(a=>!a.done).map(a=>({g,a}))).slice(0,1),total=active.length;
- const done=all.filter(g=>g.status==='completed').length;
- let html='<section class="objectives-home"><div class="objectives-head"><div><h2>Mis objetivos</h2><p>Un paso concreto a la vez.</p></div><button class="pri sm" data-goal-new>+ Crear objetivo</button></div>';
- if(next.length){const n=next[0];html+='<button class="next-action" data-open-goal="'+esc(n.g.id)+'"><span class="next-kicker">TU SIGUIENTE PASO</span><b>'+esc(n.a.title)+'</b><small>'+esc(n.g.title)+' · '+esc(n.g.profile||'Personal')+'</small><span class="next-link">Ver objetivo →</span></button>'}
- else if(total===0){html+='<div class="objectives-empty"><b>¿Qué quieres conseguir?</b><p>Cuéntaselo a Nova List. Te ayudará a convertirlo en pasos pequeños y medibles.</p><button class="pri sm" data-goal-new>Crear mi primer objetivo</button></div>'}
- html+='<div class="objectives-summary"><span>'+total+' objetivos activos</span><span>'+done+' completados</span></div>';
- if(active.length){html+='<div class="objective-cards">'+active.slice(0,3).map(g=>{const p=objectiveProgress(g),remaining=(g.actions||[]).filter(a=>!a.done).length;return '<button class="objective-card" data-open-goal="'+esc(g.id)+'"><span class="objective-card-top"><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+'</small></span><strong>'+p+'%</strong><span class="objective-track"><i style="width:'+p+'%"></i></span><small>'+(Number(g.target)>0?(Number(g.current)||0)+' / '+g.target+' '+esc(g.unit||'') : remaining+' pasos pendientes')+'</small></button>'}).join('')+'</div>'}
+ const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),next=active.flatMap(g=>(g.actions||[]).filter(a=>!a.done).map(a=>({g,a}))).slice(0,1),total=active.length,done=all.filter(g=>g.status==='completed').length;
+ let html='<section class="objectives-home"><div class="objectives-head"><div><h2>Objetivos</h2><p>Avanza con un paso a la vez.</p></div><button class="pri sm" data-goal-new>+ Nuevo</button></div>';
+ if(next.length){const n=next[0];html+='<button class="next-action" data-open-goal="'+esc(n.g.id)+'"><span class="next-kicker">SIGUIENTE PASO</span><b>'+esc(n.a.title)+'</b><small>'+esc(n.g.title)+'</small><span class="next-link">Continuar →</span></button>'}
+ else if(!total){html+='<div class="objectives-empty"><b>¿Qué te gustaría lograr?</b><p>Escribe tu objetivo y Nova List te ayudará a dar el primer paso.</p><button class="pri sm" data-goal-new>Crear objetivo</button></div>'}
+ html+='<div class="objectives-summary"><span>'+total+' activos</span><span>'+done+' completados</span></div>';
+ if(active.length)html+='<div class="objective-cards">'+active.slice(0,4).map(g=>{const p=objectiveProgress(g);return '<button class="objective-card" data-open-goal="'+esc(g.id)+'"><span class="objective-card-top"><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+'</small></span><strong>'+p+'%</strong><span class="objective-track"><i style="width:'+p+'%"></i></span><small>'+(g.actions||[]).filter(a=>!a.done).length+' pasos pendientes</small></button>'}).join('')+'</div>';
  html+='</section>';return html;
 }
 
@@ -732,8 +789,7 @@ function getNovaBadges(){const goals=readObjectives();return NOVA_BADGES.map(b=>
 function novaBadgesCount(){return getNovaBadges().filter(x=>x.unlocked).length}
 function novaMetasView(){
  const goals=readObjectives(),active=goals.filter(g=>g.status!=='completed'),completed=goals.filter(g=>g.status==='completed'),badges=getNovaBadges(),unlocked=badges.filter(b=>b.unlocked).length,steps=goals.reduce((n,g)=>n+(g.actions||[]).filter(a=>a.done).length,0);
- const badgeCards=badges.map(b=>'<div class="nova-badge '+(b.unlocked?'unlocked':'locked')+'"><span class="nova-badge-mark">'+b.icon+'</span><div><b>'+b.name+'</b><small>'+b.desc+'</small></div><span class="nova-badge-state">'+(b.unlocked?'Conseguida':'Por conseguir')+'</span></div>').join('');
- return page('Nova-Metas','<p class="space-intro">Tu espacio para ver lo que estás construyendo. Cada avance cuenta.</p><div class="nova-meta-overview"><div><small>OBJETIVOS ACTIVOS</small><strong>'+active.length+'</strong></div><div><small>METAS CUMPLIDAS</small><strong>'+completed.length+'</strong></div><div><small>PASOS COMPLETADOS</small><strong>'+steps+'</strong></div></div><section class="space-panel"><div class="nova-badges-head"><div><h3>Insignias</h3><p>'+unlocked+' de '+badges.length+' reconocimientos desbloqueados</p></div><span class="nova-badge-count">'+unlocked+'/'+badges.length+'</span></div><div class="nova-badges-grid">'+badgeCards+'</div></section><section class="space-panel"><h3>Tu recorrido</h3>'+(goals.length?goals.slice(0,6).map(g=>'<div class="nova-meta-row"><span class="nova-meta-dot">'+(g.status==='completed'?'✓':'·')+'</span><div><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+' · '+(g.status==='completed'?'Completado':objectiveProgress(g)+'% de avance')+'</small></div></div>').join(''):'<p class="empty">Cuando crees tu primer objetivo, aquí aparecerá tu recorrido.</p>')+'</section><button class="pri" data-goal-new>+ Crear objetivo</button>');
+ return page('Mi progreso','<p class="space-intro">Un resumen sencillo de lo que has avanzado.</p><div class="nova-meta-overview"><div><small>ACTIVOS</small><strong>'+active.length+'</strong></div><div><small>CUMPLIDOS</small><strong>'+completed.length+'</strong></div><div><small>PASOS</small><strong>'+steps+'</strong></div></div><section class="space-panel"><div class="nova-badges-head"><div><h3>Logros</h3><p class="lead">'+unlocked+' de '+badges.length+' desbloqueados</p></div></div><div class="nova-badges-grid">'+badges.map(b=>'<div class="nova-badge '+(b.unlocked?'unlocked':'locked')+'"><span class="nova-badge-mark">'+b.icon+'</span><div><b>'+b.name+'</b><small>'+b.desc+'</small></div><span class="nova-badge-state">'+(b.unlocked?'Conseguido':'Pendiente')+'</span></div>').join('')+'</div></section>');
 }
 function startObjectiveReminderLoop(){if(window.__novaObjectiveLoop)return;window.__novaObjectiveLoop=true;setInterval(()=>{if(!('Notification'in window)||Notification.permission!=='granted')return;const goals=readObjectives(),now=new Date(),day=key(now),clock=now.toTimeString().slice(0,5);let changed=false;goals.forEach(g=>{if(g.status==='completed'||!g.reminderTime||g.reminderTime!==clock||g.lastReminderDay===day)return;const a=(g.actions||[]).find(x=>!x.done);if(!a)return;new Notification('Tu siguiente paso · Nova List',{body:a.title+' — '+g.title,icon:'/nova-icon.png'});g.lastReminderDay=day;changed=true});if(changed)writeObjectives(goals)},30000)}
 
@@ -819,13 +875,16 @@ ${p.id==='gymrat'?'<section class="space-panel"><div class="space-panel-head"><h
    +items(a)+(ed?`<div class="add"><input placeholder="Agregar tarea" maxlength="200"><button data-addt="0" aria-label="Agregar tarea">Agregar</button></div>`:'')
    +`<p style="margin-top:32px"><button class="pri" data-back>Listo</button></p><p style="margin-top:28px"><button class="n2t" data-dellist>Eliminar esta lista</button></p>`)},
  novaMetas:()=>novaMetasView(),
+  goalEdit:()=>V.goalEdit(),
  settings:()=>{const sk=document.documentElement.dataset.skin||'modern';return page('Ajustes',`<section class="premium-card"><span class="premium-kicker">NOVA LIST</span><h3>Premium</h3><p>Una experiencia más personal, diseñada para adaptarse a tu forma de organizarte.</p><button class="pri" data-premium-beta>Explorar Premium Beta</button><p class="premium-note">Versión de prueba · No realiza cobros</p></section><p><button class="n2t" data-changename>Cambiar nombre</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en este dispositivo.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p class="premium-note">Entorno de prueba local · No requiere cuenta</p>`)},
 about:()=>page('Acerca de',`<p style="line-height:1.55">Nova-List es una app de INCOROVA para ordenar notas, pendientes y planes en un solo lugar.</p>`)
 };
 
 
-V.goalNew=()=>page('Crear objetivo','<p class="lead">Empieza con lo esencial. Puedes ajustar el plan después.</p><div class="goal-form"><label for="goalTitle">¿Qué quieres conseguir?</label><input id="goalTitle" maxlength="100" placeholder="Ej. Correr 10 kilómetros"><label for="goalProfile">¿En qué espacio?</label><select id="goalProfile">'+OBJECTIVE_PROFILES.map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select><label for="goalFirstStep">¿Cuál es el primer paso?</label><input id="goalFirstStep" maxlength="100" placeholder="Ej. Preparar mis tenis para correr"><div class="goal-fields"><div><label for="goalTarget">Meta numérica (opcional)</label><input id="goalTarget" type="number" min="0" step="any" placeholder="Ej. 10"></div><div><label for="goalUnit">Unidad</label><input id="goalUnit" maxlength="12" placeholder="km, Q, horas..."></div></div><label for="goalDue">¿Para cuándo?</label><input id="goalDue" type="date" min="'+key(new Date())+'"><label for="goalReminder">Recordatorio diario (opcional)</label><input id="goalReminder" type="time"><p class="goal-hint">Nova List preparará pequeños pasos iniciales. Podrás modificarlos cuando quieras.</p><button class="pri" data-goal-create>Crear mi plan</button></div>');
-V.goal=()=>{const g=readObjectives().find(x=>x.id===S.goalId);if(!g){S.view='home';return V.home()}const p=objectiveProgress(g),actions=g.actions||[],left=actions.filter(a=>!a.done).length;return page(esc(g.title),'<div class="goal-detail"><div class="goal-progress-card"><span>'+esc(g.profile||'Personal')+'</span><strong>'+p+'%</strong><div class="objective-track"><i style="width:'+p+'%"></i></div><small>'+(Number(g.target)>0?(Number(g.current)||0)+' de '+g.target+' '+esc(g.unit||'')+' · '+(g.due?('Fecha objetivo '+fmtD(g.due)):'Sin fecha límite'):actions.filter(a=>a.done).length+' de '+actions.length+' pasos completados')+'</small></div><h3 class="sec">Tu siguiente paso</h3>'+((actions.find(a=>!a.done))?'<div class="next-action"><b>'+esc(actions.find(a=>!a.done).title)+'</b><small>Hazlo pequeño. Lo importante es comenzar.</small></div>':'<p class="empty">Has completado todos los pasos de este plan.</p>')+'<h3 class="sec">Plan de acción</h3>'+actions.map(a=>'<div class="goal-step"><button class="chk '+(a.done?'on':'')+'" data-goal-action="'+esc(a.id)+'" aria-label="Marcar paso"></button><span class="'+(a.done?'goal-step-done':'')+'">'+esc(a.title)+'</span></div>').join('')+'<section class="goal-checkin"><h3>Registrar progreso</h3>'+(Number(g.target)>0?'<p class="lead">Actualiza tu resultado. No necesitas escribir una explicación.</p><div class="goal-fields"><input id="goalProgressValue" type="number" min="0" step="any" value="'+(Number(g.current)||0)+'" aria-label="Progreso actual"><input value="'+esc(g.unit||'')+'" disabled aria-label="Unidad"></div><button class="pri sm" data-goal-checkin>Guardar avance</button>':'<p class="lead">Completa los pasos de tu plan para medir el avance.</p>')+'</section><section class="goal-recovery"><b>¿Te atrasaste?</b><p>No pasa nada. Ajusta el plan y continúa desde el siguiente paso.</p><button class="gpill" data-goal-adjust>Reorganizar mi plan</button>'+(g.reminderTime?'<small>Recordatorio diario: '+esc(g.reminderTime)+'</small>':'')+'<button class="n2t" data-goal-notifications>Activar notificaciones</button></section><button class="n2t" data-goal-delete="'+esc(g.id)+'">Eliminar objetivo</button></div>')};
+V.goalNew=()=>page('Nuevo objetivo','<p class="lead">Solo necesitamos saber qué quieres conseguir. Lo demás lo puedes cambiar después.</p><div class="goal-form"><label for="goalTitle">Quiero conseguir...</label><input id="goalTitle" maxlength="100" placeholder="Ej. Correr 10 kilómetros"><label for="goalProfile">Elige una guía (opcional)</label><select id="goalProfile">'+OBJECTIVE_PROFILES.map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select><label for="goalFirstStep">Mi primer paso será...</label><input id="goalFirstStep" maxlength="100" placeholder="Ej. Salir a caminar 15 minutos"><details class="goal-advanced"><summary>Agregar fecha, cantidad o recordatorio (opcional)</summary><div class="goal-fields"><div><label for="goalTarget">Cantidad objetivo</label><input id="goalTarget" type="number" min="0" step="any" placeholder="Ej. 10"></div><div><label for="goalUnit">Unidad</label><input id="goalUnit" maxlength="12" placeholder="km, Q, libros..."></div></div><label for="goalDue">Fecha objetivo</label><input id="goalDue" type="date" min="'+key(new Date())+'"><label for="goalReminder">Recordatorio</label><input id="goalReminder" type="time"></details><p class="goal-hint">Nova List propondrá algunos pasos. Podrás editar o eliminar cualquiera.</p><button class="pri" data-goal-create>Crear objetivo</button></div>');
+V.goal=()=>{const g=readObjectives().find(x=>x.id===S.goalId);if(!g){S.view='home';return V.home()}const p=objectiveProgress(g),actions=g.actions||[],next=actions.find(a=>!a.done);return page(esc(g.title),'<div class="goal-detail"><div class="goal-progress-card"><span>'+esc(g.profile||'Personal')+'</span><strong>'+p+'%</strong><div class="objective-track"><i style="width:'+p+'%"></i></div><small>'+actions.filter(a=>a.done).length+' de '+actions.length+' pasos completados'+(g.due?' · Fecha '+fmtD(g.due):'')+'</small></div><div class="goal-detail-actions"><button class="pri sm" data-goal-edit-open>Editar objetivo</button><button class="n2t" data-goal-notifications>Recordatorio</button></div><h3 class="sec">Tu siguiente paso</h3>'+(next?'<div class="next-action"><span class="next-kicker">CUANDO LO HAGAS, MÁRCALO</span><b>'+esc(next.title)+'</b><button class="gpill" data-goal-action="'+esc(next.id)+'">Marcar como hecho</button></div>':'<p class="empty">Has completado todos los pasos de este plan.</p>')+'<details class="goal-advanced"><summary>Ver todos los pasos ('+actions.length+')</summary>'+actions.map(a=>'<div class="goal-step"><button class="chk '+(a.done?'on':'')+'" data-goal-action="'+esc(a.id)+'" aria-label="Marcar paso"></button><span class="'+(a.done?'goal-step-done':'')+'">'+esc(a.title)+'</span></div>').join('')+'</details>'+(Number(g.target)>0?'<details class="goal-advanced"><summary>Registrar cantidad</summary><p class="lead">Llevas '+(Number(g.current)||0)+' de '+g.target+' '+esc(g.unit||'')+'.</p><div class="goal-fields"><input id="goalProgressValue" type="number" min="0" step="any" value="'+(Number(g.current)||0)+'" aria-label="Progreso actual"><button class="pri sm" data-goal-checkin>Guardar</button></div></details>':'')+'<section class="goal-recovery"><b>¿Cambió tu semana?</b><p>Puedes reorganizar el plan sin perder lo que ya avanzaste.</p><button class="n2t" data-goal-adjust>Reorganizar pasos</button>'+(g.reminderTime?'<small>Recordatorio: '+esc(g.reminderTime)+'</small>':'')+'</section><button class="n2t" data-goal-delete="'+esc(g.id)+'">Eliminar objetivo</button></div>')};
+V.goalEdit=()=>{const g=readObjectives().find(x=>x.id===S.goalId);if(!g){S.view='home';return V.home()}const draft=S.goalEditDraft||g;return page('Editar objetivo','<p class="lead">Cambia lo que necesites. Los pasos sugeridos también son tuyos.</p><div class="goal-editor"><label for="goalEditTitle">Nombre del objetivo</label><input id="goalEditTitle" maxlength="100" value="'+esc(draft.title)+'"><label for="goalEditProfile">Guía</label><select id="goalEditProfile">'+OBJECTIVE_PROFILES.map(x=>'<option value="'+x+'"'+(draft.profile===x?' selected':'')+'>'+x+'</option>').join('')+'</select><label>Mis pasos</label><div id="goalEditSteps">'+(draft.actions||[]).map(a=>'<div class="goal-edit-step"><input data-goal-edit-step="'+esc(a.id)+'" maxlength="120" value="'+esc(a.title)+'"><button type="button" data-goal-remove-step="'+esc(a.id)+'" aria-label="Eliminar paso">×</button></div>').join('')+'</div><div class="goal-editor-add"><input id="goalNewStep" maxlength="120" placeholder="Agregar otro paso"><button type="button" data-goal-add-step>+ Agregar</button></div><details class="goal-advanced"><summary>Más ajustes</summary><label for="goalEditDue">Fecha objetivo</label><input id="goalEditDue" type="date" value="'+esc(draft.due||'')+'"><label for="goalEditReminder">Recordatorio</label><input id="goalEditReminder" type="time" value="'+esc(draft.reminderTime||'')+'"><div class="goal-fields"><div><label for="goalEditTarget">Cantidad objetivo</label><input id="goalEditTarget" type="number" min="0" step="any" value="'+(Number(draft.target)||'')+'"></div><div><label for="goalEditUnit">Unidad</label><input id="goalEditUnit" maxlength="12" value="'+esc(draft.unit||'')+'"></div></div></details><div class="acts"><button class="pri" data-goal-save-edit>Guardar cambios</button><button class="n2t" data-open-goal="'+esc(g.id)+'">Cancelar</button></div></div>')};
+
 
 function render(anim){
   if(S.onb){onbMount();return}
@@ -861,6 +920,11 @@ document.addEventListener('click',async e=>{
   const D=t.dataset,has=a=>t.hasAttribute(a);
 
   if(has('data-goal-new'))return go('goalNew');
+  if(has('data-goal-edit-open')){const g=readObjectives().find(x=>x.id===S.goalId);if(!g)return;S.goalEditDraft=JSON.parse(JSON.stringify(g));return go('goalEdit')}
+  if(has('data-goal-add-step')){const v=($('#goalNewStep')?.value||'').trim();if(!v)return $('#goalNewStep')?.focus();const d=S.goalEditDraft||{};d.actions=d.actions||[];d.actions.push({id:uuid(),title:v,done:false,order:d.actions.length+1});S.goalEditDraft=d;return keep()}
+  if(D.goalRemoveStep){const d=S.goalEditDraft||{};d.actions=(d.actions||[]).filter(a=>a.id!==D.goalRemoveStep);S.goalEditDraft=d;return keep()}
+  if(has('data-goal-save-edit')){const d=S.goalEditDraft,all=readObjectives(),g=all.find(x=>x.id===S.goalId);if(!d||!g)return;const title=($('#goalEditTitle')?.value||'').trim();if(!title)return $('#goalEditTitle')?.focus();d.title=title;d.profile=$('#goalEditProfile')?.value||'Personal';d.due=$('#goalEditDue')?.value||'';d.reminderTime=$('#goalEditReminder')?.value||'';d.target=Number($('#goalEditTarget')?.value||0);d.unit=($('#goalEditUnit')?.value||'').trim();d.actions=(d.actions||[]).map(a=>({...a,title:(document.querySelector('[data-goal-edit-step="'+a.id+'"]')?.value||'').trim()})).filter(a=>a.title);if(!d.actions.length)return notify('Agrega al menos un paso.');Object.assign(g,d);g.status=Number(g.target)>0?(Number(g.current)>=Number(g.target)?'completed':'active'):(g.actions.every(a=>a.done)?'completed':'active');writeObjectives(all);S.goalEditDraft=null;flash();return go('goal')}
+
   if(D.openGoal){S.goalId=D.openGoal;return go('goal')}
   if(has('data-goal-create')){
     const title=($('#goalTitle')?.value||'').trim(),profile=$('#goalProfile')?.value||'Personal',first=($('#goalFirstStep')?.value||'').trim(),target=Number($('#goalTarget')?.value||0),unit=($('#goalUnit')?.value||'').trim(),due=$('#goalDue')?.value||'',reminderTime=$('#goalReminder')?.value||'';
