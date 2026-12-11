@@ -971,6 +971,25 @@ async function loadCloud(){
         localStorage.setItem('nova_premium_beta_profile_'+S.user.id,JSON.stringify(Array.isArray(premiumState.profiles)?premiumState.profiles:[]));
         localStorage.setItem(SPACE_STORE+'_'+S.user.id,JSON.stringify(premiumState.workspace||{}));
         localStorage.setItem(OBJECTIVE_STORE+'_'+S.user.id,JSON.stringify(Array.isArray(premiumState.objectives)?premiumState.objectives:[]));
+      }else{
+        // Migra al perfil autenticado los datos locales que creó la beta anterior.
+        const parseLegacy=(key,fallback)=>{try{const value=JSON.parse(localStorage.getItem(key)||'null');return value??fallback}catch(_){return fallback}};
+        const legacyProfiles=parseLegacy('nova_premium_beta_profile_beta-local',parseLegacy('nova_premium_beta_profile_guest',[]));
+        const legacyWorkspace=parseLegacy(SPACE_STORE,{});
+        const legacyObjectives=parseLegacy(OBJECTIVE_STORE,[]);
+        localStorage.setItem('nova_premium_beta_profile_'+S.user.id,JSON.stringify(Array.isArray(legacyProfiles)?legacyProfiles:[]));
+        localStorage.setItem(SPACE_STORE+'_'+S.user.id,JSON.stringify(legacyWorkspace&&typeof legacyWorkspace==='object'?legacyWorkspace:{}));
+        localStorage.setItem(OBJECTIVE_STORE+'_'+S.user.id,JSON.stringify(Array.isArray(legacyObjectives)?legacyObjectives:[]));
+        if((Array.isArray(legacyProfiles)&&legacyProfiles.length)||(legacyWorkspace&&Object.keys(legacyWorkspace).length)||(Array.isArray(legacyObjectives)&&legacyObjectives.length)){
+          const {error:migrationError}=await sb.from('nova_user_spaces').upsert({
+            user_id:S.user.id,
+            profiles:Array.isArray(legacyProfiles)?legacyProfiles:[],
+            workspace:legacyWorkspace&&typeof legacyWorkspace==='object'?legacyWorkspace:{},
+            objectives:Array.isArray(legacyObjectives)?legacyObjectives:[],
+            updated_at:new Date().toISOString()
+          },{onConflict:'user_id'});
+          if(migrationError)throw migrationError;
+        }
       }
     }
     if(!c.error){
