@@ -406,6 +406,26 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .goal-detail .sec{margin-top:24px}.goal-step{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:13px}.goal-step .chk{margin:0}.goal-step-done{text-decoration:line-through;color:var(--mut)}.goal-checkin,.goal-recovery{margin-top:22px;padding:16px;border:1px solid var(--gb);border-radius:20px;background:var(--glass)}.goal-checkin h3{font-size:15px;margin-bottom:8px}.goal-checkin .goal-fields{margin-bottom:12px}.goal-checkin .goal-fields input{margin:0;padding:10px;border:1px solid var(--line);border-radius:12px}.goal-recovery b{font-size:14px}.goal-recovery p,.goal-recovery small{display:block;font-size:11px;color:var(--mut);line-height:1.5;margin:6px 0 10px}.goal-recovery .n2t{display:block;margin-top:10px}
 @media(max-width:420px){.objectives-head{align-items:flex-start;flex-direction:column}.goal-fields{grid-template-columns:1fr}}
 
+
+/* NOVA-METAS · reconocimientos discretos */
+.nova-meta-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 24px}
+.nova-meta-overview>div{padding:13px 10px;border:1px solid var(--gb);border-radius:16px;background:var(--glass);min-width:0}
+.nova-meta-overview small{display:block;font-size:9px;letter-spacing:.07em;color:var(--mut);line-height:1.35;min-height:25px}
+.nova-meta-overview strong{display:block;font-size:25px;letter-spacing:-.05em;margin-top:5px}
+.nova-badges-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.nova-badges-head h3{margin:0 0 4px}.nova-badges-head p{font-size:10px;color:var(--mut);margin:0}
+.nova-badge-count{font-size:12px;font-weight:750;padding:7px 10px;border:1px solid var(--line);border-radius:99px}
+.nova-badges-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.nova-badge{display:grid;grid-template-columns:40px 1fr auto;align-items:center;gap:10px;padding:12px 10px;border:1px solid var(--gb);border-radius:16px;background:var(--glass)}
+.nova-badge-mark{width:36px;height:36px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;font-size:19px;font-weight:600}
+.nova-badge.unlocked .nova-badge-mark{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.nova-badge.locked{opacity:.56}
+.nova-badge b{display:block;font-size:12px}.nova-badge small{display:block;color:var(--mut);font-size:10px;line-height:1.4;margin-top:3px}
+.nova-badge-state{font-size:9px;color:var(--mut);white-space:nowrap}
+.nova-meta-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}
+.nova-meta-row:last-child{border-bottom:0}.nova-meta-dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--fg);color:var(--bg);font-size:13px}
+.nova-meta-row b{display:block;font-size:12px}.nova-meta-row small{display:block;color:var(--mut);font-size:10px;margin-top:3px}
+
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -459,14 +479,14 @@ const soon=()=>{const e=endToday(),l=e+1728e5;return S.todos.filter(t=>{if(!t.du
 const stat=n=>{const a=S.todos.filter(t=>t.list===n),d=a.filter(t=>t.done).length;return{total:a.length,done:d,p:a.length?Math.round(d/a.length*100):0}};
 const bar=p=>`<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%;background:hsl(${p*1.2} 75% 45%)"></i></div>`;
 const fmtD=d=>{const [y,m,x]=d.split('-').map(Number);return new Date(y,m-1,x).toLocaleDateString('es',{day:'numeric',month:'short'})};
-const opts=[['lists','Mis listas',-22],['settings','Ajustes',-11],['about','Acerca de',0]];
+const opts=[['novaMetas','Nova-Metas',-22],['lists','Mis listas',-11],['settings','Ajustes',0],['about','Acerca de',11]];
 const norm=t=>({id:t.id,title:t.title||'',list:t.list||'',sec:t.sec||'',due:t.due||'',time:(t.time||'').slice(0,5),done:!!t.done});
 const mapList=l=>({id:l.id,name:l.name,secs:Array.isArray(l.secs)?l.secs:[]});
 const mon=d=>{const x=sd(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const parseK=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const NAMES={home:'Inicio',plan:'Planificador',notes:'Notas',lists:'Mis listas',space:'Espacio',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
+const NAMES={home:'Inicio',novaMetas:'Nova-Metas',plan:'Planificador',notes:'Notas',lists:'Mis listas',space:'Espacio',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const todosOn=k=>S.todos.filter(t=>t.due===k).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
@@ -698,6 +718,22 @@ function objectivesHomeBlock(){
  html+='<div class="objectives-summary"><span>'+total+' objetivos activos</span><span>'+done+' completados</span></div>';
  if(active.length){html+='<div class="objective-cards">'+active.slice(0,3).map(g=>{const p=objectiveProgress(g),remaining=(g.actions||[]).filter(a=>!a.done).length;return '<button class="objective-card" data-open-goal="'+esc(g.id)+'"><span class="objective-card-top"><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+'</small></span><strong>'+p+'%</strong><span class="objective-track"><i style="width:'+p+'%"></i></span><small>'+(Number(g.target)>0?(Number(g.current)||0)+' / '+g.target+' '+esc(g.unit||'') : remaining+' pasos pendientes')+'</small></button>'}).join('')+'</div>'}
  html+='</section>';return html;
+}
+
+const NOVA_BADGES=[
+{id:'first_goal',name:'Primer horizonte',desc:'Creaste tu primer objetivo.',icon:'✧',test:g=>g.length>=1},
+{id:'first_step',name:'Primer paso',desc:'Completaste tu primera acción.',icon:'↗',test:g=>g.some(x=>(x.actions||[]).some(a=>a.done))},
+{id:'three_steps',name:'En movimiento',desc:'Completaste tres acciones.',icon:'≋',test:g=>g.reduce((n,x)=>n+(x.actions||[]).filter(a=>a.done).length,0)>=3},
+{id:'first_win',name:'Meta cumplida',desc:'Completaste tu primer objetivo.',icon:'◇',test:g=>g.some(x=>x.status==='completed')},
+{id:'five_checkins',name:'Con intención',desc:'Registraste cinco avances.',icon:'◷',test:g=>g.reduce((n,x)=>n+(x.checkins||[]).length,0)>=5},
+{id:'comeback',name:'De vuelta al camino',desc:'Retomaste una meta después de reorganizarla.',icon:'↺',test:g=>g.some(x=>x.adjustedAt&&x.actions?.some(a=>a.done&&a.doneAt>x.adjustedAt))}
+];
+function getNovaBadges(){const goals=readObjectives();return NOVA_BADGES.map(b=>({...b,unlocked:!!b.test(goals)}))}
+function novaBadgesCount(){return getNovaBadges().filter(x=>x.unlocked).length}
+function novaMetasView(){
+ const goals=readObjectives(),active=goals.filter(g=>g.status!=='completed'),completed=goals.filter(g=>g.status==='completed'),badges=getNovaBadges(),unlocked=badges.filter(b=>b.unlocked).length,steps=goals.reduce((n,g)=>n+(g.actions||[]).filter(a=>a.done).length,0);
+ const badgeCards=badges.map(b=>'<div class="nova-badge '+(b.unlocked?'unlocked':'locked')+'"><span class="nova-badge-mark">'+b.icon+'</span><div><b>'+b.name+'</b><small>'+b.desc+'</small></div><span class="nova-badge-state">'+(b.unlocked?'Conseguida':'Por conseguir')+'</span></div>').join('');
+ return page('Nova-Metas','<p class="space-intro">Tu espacio para ver lo que estás construyendo. Cada avance cuenta.</p><div class="nova-meta-overview"><div><small>OBJETIVOS ACTIVOS</small><strong>'+active.length+'</strong></div><div><small>METAS CUMPLIDAS</small><strong>'+completed.length+'</strong></div><div><small>PASOS COMPLETADOS</small><strong>'+steps+'</strong></div></div><section class="space-panel"><div class="nova-badges-head"><div><h3>Insignias</h3><p>'+unlocked+' de '+badges.length+' reconocimientos desbloqueados</p></div><span class="nova-badge-count">'+unlocked+'/'+badges.length+'</span></div><div class="nova-badges-grid">'+badgeCards+'</div></section><section class="space-panel"><h3>Tu recorrido</h3>'+(goals.length?goals.slice(0,6).map(g=>'<div class="nova-meta-row"><span class="nova-meta-dot">'+(g.status==='completed'?'✓':'·')+'</span><div><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+' · '+(g.status==='completed'?'Completado':objectiveProgress(g)+'% de avance')+'</small></div></div>').join(''):'<p class="empty">Cuando crees tu primer objetivo, aquí aparecerá tu recorrido.</p>')+'</section><button class="pri" data-goal-new>+ Crear objetivo</button>');
 }
 function startObjectiveReminderLoop(){if(window.__novaObjectiveLoop)return;window.__novaObjectiveLoop=true;setInterval(()=>{if(!('Notification'in window)||Notification.permission!=='granted')return;const goals=readObjectives(),now=new Date(),day=key(now),clock=now.toTimeString().slice(0,5);let changed=false;goals.forEach(g=>{if(g.status==='completed'||!g.reminderTime||g.reminderTime!==clock||g.lastReminderDay===day)return;const a=(g.actions||[]).find(x=>!x.done);if(!a)return;new Notification('Tu siguiente paso · Nova List',{body:a.title+' — '+g.title,icon:'/nova-icon.png'});g.lastReminderDay=day;changed=true});if(changed)writeObjectives(goals)},30000)}
 
