@@ -678,7 +678,7 @@ const sb=null;
 /* ---------- estado y utilidades ---------- */
 const $=s=>document.querySelector(s);
 const DEF=['Personal','Trabajo','Compras'];
-const DEFL=[{k:'cal',s:'S'},{k:'lists',s:'S'},{k:'today',s:'W'},{k:'soon',s:'W'}];
+const DEFL=[{k:'cal',s:'S'},{k:'agenda',s:'W'},{k:'goals',s:'W'},{k:'spaces',s:'W'}];
 const now=new Date();
 const BETA_LOCAL=true;
 const BETA_STORE='nova_premium_beta_workspace_v1';
@@ -1114,7 +1114,11 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
    soon:()=>`<button class="wbody wl" data-go="soon"><span>Próximamente</span><em>${soon().length}</em></button>`,
    clock:()=>`<div class="wbody"><span class="w-caption">Hora actual</span><strong class="w-clock" data-live-clock>${new Date().toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'})}</strong><span class="w-caption">${new Date().toLocaleDateString('es-GT',{weekday:'long',day:'numeric',month:'long'})}</span></div>`,
    stats:()=>{const a=today(),done=a.filter(t=>t.done).length,p=a.length?Math.round(done/a.length*100):0;return `<div class="wbody"><span class="h">Rendimiento de hoy</span><strong class="wstat">${done}/${a.length}</strong><span class="w-caption">${a.length?p+'% de las tareas de hoy completadas':'Agrega tareas para medir tu progreso'}</span>${bar(p)}</div>`},
-   tips:()=>{const pending=today().filter(t=>!t.done).length,late=overdue().length;const tip=late?'Empieza por una tarea vencida y define el siguiente paso concreto.':pending>2?'Elige las 3 tareas más importantes y trabaja en una antes de revisar mensajes.':pending?'Completa tu pendiente principal y reserva unos minutos para planificar mañana.':'Revisa tus objetivos y prepara la primera tarea del siguiente día.';return `<div class="wbody"><span class="h">Recomendación del día</span><span class="w-tip">${tip}</span><span class="w-caption">Sugerencia automática según tus pendientes</span></div>`}
+   tips:()=>{const pending=today().filter(t=>!t.done).length,late=overdue().length;const tip=late?'Empieza por una tarea vencida y define el siguiente paso concreto.':pending>2?'Elige las 3 tareas más importantes y trabaja en una antes de revisar mensajes.':pending?'Completa tu pendiente principal y reserva unos minutos para planificar mañana.':'Revisa tus objetivos y prepara la primera tarea del siguiente día.';return `<div class="wbody"><span class="h">Recomendación del día</span><span class="w-tip">${tip}</span><span class="w-caption">Sugerencia automática según tus pendientes</span></div>`},
+   agenda:()=>{const list=S.todos.filter(t=>!t.done&&t.due).sort((a,b)=>(a.due+(a.time||'99')).localeCompare(b.due+(b.time||'99'))).slice(0,4);return `<div class="wbody"><div class="h"><span>Agenda próxima</span><button class="n2t" data-go="plan">Ver planificador</button></div>${list.length?list.map(t=>`<div class="r"><span>${esc(t.title)}</span><em>${fmtD(t.due)}${t.time?' · '+esc(t.time):''}</em></div>`).join(''):'<span class="w-caption">No tienes actividades pendientes con fecha.</span>'}<button class="n2t" data-go="new">+ Agregar actividad</button></div>`},
+   goals:()=>{const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),done=all.filter(g=>g.status==='completed');return `<button class="wbody" data-go="novaMetas"><span class="h"><span>Objetivos</span><em>${active.length} activos</em></span><strong class="wstat">${done.length} cumplidos</strong><span class="w-caption">${active.length?active.slice(0,2).map(g=>esc(g.title)).join(' · '):'Define un objetivo para comenzar.'}</span></button>`},
+   spaces:()=>{const selected=getSelectedSpaces();return `<div class="wbody"><div class="h"><span>Mis espacios Premium</span><em>${selected.length}</em></div>${selected.length?selected.map(n=>{const p=SPACE_PROFILES[n];return `<button class="r" data-open-space="${p.id}"><span>${esc(n)}</span><em>Abrir ›</em></button>`}).join(''):'<span class="w-caption">Activa tus espacios Premium para verlos aquí.</span>'}<button class="n2t" data-premium-beta>Personalizar espacios</button></div>`},
+   quick:()=>`<button class="wbody" data-go="new"><span class="h">Captura rápida</span><strong class="wstat">+ Nueva tarea</strong><span class="w-caption">Agrega una acción sin salir del Inicio.</span></button>`
   };
   W.note=w=>{const n=S.notes.find(x=>x.id===w.id);if(!n)return '';const l=noteLines(n);
     return `<button class="wbody" data-wk="${esc(n.id)}"><span class="h"><span>${esc(l[0]||'Nota')}</span><span aria-hidden="true">›</span></span><span class="w-txt">${esc(l.slice(1).join('\n'))}</span></button>`};
@@ -1125,7 +1129,7 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
     <button class="r" data-ol="${li}"><span>${esc(t.list)}${t.sec?' › '+esc(t.sec):''}</span><em>${s.done}/${s.total} · ${s.p}%</em></button>${bar(s.p)}
     ${more.map(x=>`<span class="w-caption">• ${esc(x.title)}</span>`).join('')}</div>`};
   const ctl=i=>`<div class="wctl"><button data-wsz="${i}" aria-label="Expandir o reducir panel" title="Expandir o reducir">⤢</button><button data-wremove="${i}" aria-label="Quitar panel" title="Quitar panel">×</button></div>`;
-  const available=[['cal','Calendario'],['lists','Mis listas'],['today','Hoy'],['soon','Próximamente'],['clock','Reloj'],['stats','Estadísticas del día'],['tips','Recomendación del día']];
+  const available=[['cal','Calendario'],['agenda','Agenda próxima'],['goals','Objetivos'],['spaces','Espacios Premium'],['quick','Captura rápida'],['lists','Mis listas'],['today','Hoy'],['soon','Próximamente'],['clock','Reloj'],['stats','Estadísticas del día'],['tips','Recomendación del día']];
   const addSheet=S.addPanel?(()=>{const sub=S.addPanel,row=(a,t)=>`<button class="srow" ${a}><span class="srt">${esc(t)}</span><i>+</i></button>`;
     const rows=sub==='note'?S.notes.filter(n=>!S.layout.some(w=>w.k==='note'&&w.id===n.id)).map(n=>row('data-addnote="'+esc(n.id)+'"',noteLines(n)[0]||'Nota vacía')).join('')||'<p class="empty">No hay notas para agregar.</p>'
      :sub==='task'?S.todos.filter(t=>!S.layout.some(w=>w.k==='task'&&w.id===t.id)).map(t=>row('data-addtask="'+esc(t.id)+'"',t.title+' · '+t.list)).join('')||'<p class="empty">No hay tareas para agregar.</p>'
@@ -1451,7 +1455,7 @@ document.addEventListener('click',async e=>{
   if(has('data-hreset')){S.layout=DEFL.map(d=>({...d}));S.homeIds=[];S.addPanel=false;saveHome();return keep()}
    if(has('data-addpanel-open')){S.addPanel=true;return keep()}
    if(has('data-addpanel-close')){S.addPanel=false;return keep()}
-   if(D.addpanel){if(!S.layout.some(w=>w.k===D.addpanel)&&['cal','lists','today','soon','clock','stats','tips'].includes(D.addpanel)){S.layout.push({k:D.addpanel,s:['cal','lists'].includes(D.addpanel)?'S':'W'});S.addPanel=false;saveHome();return keep()}}
+   if(D.addpanel){if(!S.layout.some(w=>w.k===D.addpanel)&&['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick'].includes(D.addpanel)){S.layout.push({k:D.addpanel,s:['cal','lists'].includes(D.addpanel)?'S':'W'});S.addPanel=false;saveHome();return keep()}}
    if(D.wremove!==undefined){const w=S.layout[+D.wremove];if(!w)return;S.layout.splice(+D.wremove,1);saveHome();return keep()}
   if(has('data-pickl')){if(!S.homeIds.length)S.homeIds=homeLists().map(l=>l.id);S.pickL=true;return keep()}
   if(has('data-pickx')){S.pickL=false;saveHome();return keep()}
@@ -1596,7 +1600,7 @@ document.addEventListener('pointerup',e=>{if(!px)return;const dx=e.clientX-px.x,
 document.addEventListener('keydown',e=>{if(S.view==='notes'&&S.nview==='book'&&!e.target.matches('input,textarea,select')){if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)}});
 
 /* ---------- panel personalizable ---------- */
-const BASE=['cal','lists','today','soon','clock','stats','tips'];
+const BASE=['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick'];
 const wkey=w=>w.id?w.k+':'+w.id:w.k;
 function applySkin(v,save){
   if(!['modern','retro'].includes(v))v='modern';
