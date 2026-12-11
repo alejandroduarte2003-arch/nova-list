@@ -395,6 +395,17 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .gym-folder summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 2px;cursor:pointer;font-size:14px;font-weight:700}.gym-folder summary::-webkit-details-marker{display:none}.gym-folder summary:after{content:'+';font-size:19px;color:var(--mut);font-weight:400}.gym-folder[open] summary:after{content:'−'}.gym-folder summary small{margin-left:auto;margin-right:12px;color:var(--mut);font-size:10px;font-weight:500}
 .gym-folder-body{padding:0 0 14px}.gym-day-fields,.gym-exercise-add{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;margin:0 0 9px}.gym-day-fields input,.gym-exercise-add input{min-width:0;margin:0;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:12px}.gym-exercise-add{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px}.gym-exercise-add button{border-radius:10px;background:var(--fg);color:var(--bg);font-size:20px;text-align:center}.gym-folder-body .space-muted{font-size:10px;padding:5px 0}
 @media(max-width:390px){.space-panel-head{align-items:flex-start;flex-direction:column;gap:3px}.gym-day-fields{grid-template-columns:1fr 100px}.gym-exercise-add{grid-template-columns:1fr 1fr 34px}}
+
+/* objetivos NOVA: capa minimalista integrada al sistema visual existente */
+.objectives-home{margin:28px 0 30px}.objectives-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.objectives-head h2{font-size:22px;letter-spacing:-.04em}.objectives-head p{font-size:12px;color:var(--mut);margin-top:4px}.objectives-head .pri{white-space:nowrap}
+.next-action{display:flex;flex-direction:column;align-items:flex-start;width:100%;padding:18px;border:1px solid var(--gb);border-radius:22px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(190%);backdrop-filter:blur(24px) saturate(190%);box-shadow:0 10px 28px var(--sh),inset 0 1px 0 var(--hl);text-align:left;gap:7px}.next-kicker{font-size:10px;letter-spacing:.14em;font-weight:800;color:var(--mut)}.next-action b{font-size:16px}.next-action small{font-size:11px;color:var(--mut)}.next-link{font-size:12px;font-weight:700;margin-top:3px}
+.objectives-empty{padding:18px;border:1px solid var(--gb);border-radius:22px;background:var(--glass)}.objectives-empty b{font-size:15px}.objectives-empty p{font-size:12px;color:var(--mut);line-height:1.5;margin:6px 0 14px}
+.objectives-summary{display:flex;justify-content:space-between;color:var(--mut);font-size:11px;margin:16px 2px 9px}.objective-cards{display:grid;grid-template-columns:1fr;gap:9px}.objective-card{display:grid;grid-template-columns:1fr auto;gap:8px 12px;width:100%;padding:15px 16px;border:1px solid var(--gb);border-radius:19px;background:var(--glass);box-shadow:0 8px 22px var(--sh),inset 0 1px 0 var(--hl);text-align:left}.objective-card-top{display:flex;flex-direction:column;gap:3px;min-width:0}.objective-card-top b{font-size:13px;overflow-wrap:anywhere}.objective-card-top small,.objective-card>small{font-size:10px;color:var(--mut)}.objective-card>strong{font-size:20px;letter-spacing:-.04em}.objective-track{grid-column:1/-1;height:5px;border-radius:10px;background:var(--line);overflow:hidden}.objective-track i{display:block;height:100%;border-radius:10px;background:var(--fg);transition:width .3s}.objective-card>small{grid-column:1/-1}
+.goal-form,.goal-detail{margin-top:10px}.goal-form{padding:18px;border:1px solid var(--gb);border-radius:22px;background:var(--glass);box-shadow:0 10px 28px var(--sh),inset 0 1px 0 var(--hl)}.goal-form label{display:block;font-size:11px;font-weight:700;color:var(--mut);margin:12px 0 3px}.goal-form input,.goal-form select{margin:0 0 5px;padding:11px 0;font-size:15px}.goal-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.goal-fields input{min-width:0}.goal-hint{font-size:11px;line-height:1.5;color:var(--mut);margin:12px 0 16px}.goal-form .pri{width:100%}
+.goal-progress-card{padding:18px;border:1px solid var(--gb);border-radius:22px;background:var(--glass);box-shadow:0 10px 28px var(--sh),inset 0 1px 0 var(--hl)}.goal-progress-card>span{font-size:11px;color:var(--mut)}.goal-progress-card>strong{display:block;font-size:34px;letter-spacing:-.05em;margin:6px 0}.goal-progress-card .objective-track{margin:8px 0}.goal-progress-card small{font-size:11px;color:var(--mut)}
+.goal-detail .sec{margin-top:24px}.goal-step{display:flex;align-items:center;gap:12px;padding:14px 2px;border-bottom:1px solid var(--line);font-size:13px}.goal-step .chk{margin:0}.goal-step-done{text-decoration:line-through;color:var(--mut)}.goal-checkin,.goal-recovery{margin-top:22px;padding:16px;border:1px solid var(--gb);border-radius:20px;background:var(--glass)}.goal-checkin h3{font-size:15px;margin-bottom:8px}.goal-checkin .goal-fields{margin-bottom:12px}.goal-checkin .goal-fields input{margin:0;padding:10px;border:1px solid var(--line);border-radius:12px}.goal-recovery b{font-size:14px}.goal-recovery p,.goal-recovery small{display:block;font-size:11px;color:var(--mut);line-height:1.5;margin:6px 0 10px}.goal-recovery .n2t{display:block;margin-top:10px}
+@media(max-width:420px){.objectives-head{align-items:flex-start;flex-direction:column}.goal-fields{grid-template-columns:1fr}}
+
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -662,6 +673,34 @@ const items=(a,empty)=>a.length?a.map(t=>`<div class="item" id="task-${esc(t.id)
 const page=(t,b)=>head()+`<div><button class="back" data-back>← ${NAMES[S.hist[S.hist.length-1]]||'Inicio'}</button><h2 class="t">${t}</h2>${b}</div>`;
 const listSel=(id='tl',allowCreate=false)=>`<div class="todo-field"><label for="${id}">Lista</label><select id="${id}"><option value="" disabled ${S.pre?.list?'':'selected'}>Selecciona la lista</option>${S.lists.map(l=>`<option value="${esc(l.name)}"${S.pre?.list===l.name?' selected':''}>${esc(l.name)}</option>`).join('')}</select>${allowCreate?`<button type="button" class="n2t" data-toggle-newlist style="margin-top:8px">+ Crear nueva lista</button><div id="newlist-inline" hidden style="margin-top:10px"><input id="newlist-name" maxlength="40" placeholder="Nombre de la lista" style="margin:0 0 8px"><button type="button" class="gpill" data-create-inline-list>Guardar lista</button></div>`:''}</div>`;
 
+
+/* ---------- motor de objetivos NOVA ---------- */
+const OBJECTIVE_STORE='nova_objectives_workspace_v1';
+const OBJECTIVE_PROFILES=['Personal','Estudiante','Emprendedor','Empresario','Trabajador','GymRat','Runner'];
+function readObjectives(){try{const x=JSON.parse(localStorage.getItem(OBJECTIVE_STORE)||'[]');return Array.isArray(x)?x:[]}catch(_){return []}}
+function writeObjectives(x){try{localStorage.setItem(OBJECTIVE_STORE,JSON.stringify(x));return true}catch(e){console.error(e);notify('No se pudo guardar el objetivo en este dispositivo.');return false}}
+function objectiveProgress(g){if(Number(g.target)>0)return Math.max(0,Math.min(100,Math.round((Number(g.current)||0)/Number(g.target)*100)));const a=g.actions||[],done=a.filter(x=>x.done).length;return a.length?Math.round(done/a.length*100):0}
+function objectiveSteps(profile,first){const map={
+Personal:['Definir cuándo y dónde empezar','Completar una primera sesión','Revisar el avance de la semana'],
+Estudiante:['Dividir el tema en partes pequeñas','Completar una sesión de estudio','Hacer un repaso breve'],
+Emprendedor:['Definir el siguiente entregable','Realizar una acción para conseguir clientes','Revisar costos y resultados'],
+Empresario:['Definir el indicador principal','Revisar el resultado actual','Elegir una acción de mejora'],
+Trabajador:['Identificar el siguiente paso profesional','Reservar tiempo para desarrollarlo','Revisar el avance semanal'],
+GymRat:['Definir la rutina de esta semana','Completar la primera sesión','Registrar el rendimiento'],
+Runner:['Definir el entrenamiento inicial','Completar una sesión suave','Registrar distancia y tiempo']
+};return [first,...(map[profile]||map.Personal)].filter(Boolean).map((title,i)=>({id:uuid(),title,done:false,order:i+1}))}
+function objectivesHomeBlock(){
+ const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),next=active.flatMap(g=>(g.actions||[]).filter(a=>!a.done).map(a=>({g,a}))).slice(0,1),total=active.length;
+ const done=all.filter(g=>g.status==='completed').length;
+ let html='<section class="objectives-home"><div class="objectives-head"><div><h2>Mis objetivos</h2><p>Un paso concreto a la vez.</p></div><button class="pri sm" data-goal-new>+ Crear objetivo</button></div>';
+ if(next.length){const n=next[0];html+='<button class="next-action" data-open-goal="'+esc(n.g.id)+'"><span class="next-kicker">TU SIGUIENTE PASO</span><b>'+esc(n.a.title)+'</b><small>'+esc(n.g.title)+' · '+esc(n.g.profile||'Personal')+'</small><span class="next-link">Ver objetivo →</span></button>'}
+ else if(total===0){html+='<div class="objectives-empty"><b>¿Qué quieres conseguir?</b><p>Cuéntaselo a Nova List. Te ayudará a convertirlo en pasos pequeños y medibles.</p><button class="pri sm" data-goal-new>Crear mi primer objetivo</button></div>'}
+ html+='<div class="objectives-summary"><span>'+total+' objetivos activos</span><span>'+done+' completados</span></div>';
+ if(active.length){html+='<div class="objective-cards">'+active.slice(0,3).map(g=>{const p=objectiveProgress(g),remaining=(g.actions||[]).filter(a=>!a.done).length;return '<button class="objective-card" data-open-goal="'+esc(g.id)+'"><span class="objective-card-top"><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+'</small></span><strong>'+p+'%</strong><span class="objective-track"><i style="width:'+p+'%"></i></span><small>'+(Number(g.target)>0?(Number(g.current)||0)+' / '+g.target+' '+esc(g.unit||'') : remaining+' pasos pendientes')+'</small></button>'}).join('')+'</div>'}
+ html+='</section>';return html;
+}
+function startObjectiveReminderLoop(){if(window.__novaObjectiveLoop)return;window.__novaObjectiveLoop=true;setInterval(()=>{if(!('Notification'in window)||Notification.permission!=='granted')return;const goals=readObjectives(),now=new Date(),day=key(now),clock=now.toTimeString().slice(0,5);let changed=false;goals.forEach(g=>{if(g.status==='completed'||!g.reminderTime||g.reminderTime!==clock||g.lastReminderDay===day)return;const a=(g.actions||[]).find(x=>!x.done);if(!a)return;new Notification('Tu siguiente paso · Nova List',{body:a.title+' — '+g.title,icon:'/nova-icon.png'});g.lastReminderDay=day;changed=true});if(changed)writeObjectives(goals)},30000)}
+
 /* ---------- vistas ---------- */
 const V={
 home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="bdg" data-late role="link" aria-label="Ver ${o} tareas vencidas">${o>99?'99+':o}</span>`:'';
@@ -691,7 +730,7 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
     return `<button class="sheet-bg" data-addpanel-close aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>${sub===true?'Agregar panel':'Elige '+(sub==='note'?'una nota':'una tarea')}</b>${rows}${sub===true?'':'<button data-addpanel-open>← Volver</button>'}<button data-addpanel-close>Cancelar</button></div>`})():'';
   const ch=S.pickL?`<button class="sheet-bg" data-pickx aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>Elige hasta 5 listas para tu panel (${S.homeIds.length}/5)</b>${S.lists.map(l=>`<button class="srow" data-hl="${esc(l.id)}">${esc(l.name)}<i>${S.homeIds.includes(l.id)?'✓':''}</i></button>`).join('')}<button class="pri" data-pickx>Listo</button></div>`:'';
   return head()+(ed?`<div class="edbar"><span>Mueve y ajusta tus paneles</span><div><button class="gpill" data-hreset>Restablecer</button><button class="gpill" data-hdone>Listo</button></div></div>`:'')
-   +`<div class="hgrid ${ed?'edit':''}">${S.layout.map((w,i)=>{const c=W[w.k]?W[w.k](w):'';return c?`<div class="wdg w-${w.k} ${w.s==='W'?'w2':''}" data-widget="${esc(wkey(w))}">${ed?ctl(i):''}${c}</div>`:''}).join('')}</div>`+(ed?`<button class="gpill w-add" data-addpanel-open>+ Agregar panel</button>`:'')+ch+addSheet},
+   +objectivesHomeBlock()++`<div class="hgrid ${ed?'edit':''}">${S.layout.map((w,i)=>{const c=W[w.k]?W[w.k](w):'';return c?`<div class="wdg w-${w.k} ${w.s==='W'?'w2':''}" data-widget="${esc(wkey(w))}">${ed?ctl(i):''}${c}</div>`:''}).join('')}</div>`+(ed?`<button class="gpill w-add" data-addpanel-open>+ Agregar panel</button>`:'')+ch+addSheet},
 today:()=>{const o=overdue();return page('Hoy',(o.length?`<h3 class="sec late" style="margin-top:0">Vencidos</h3>${items(o)}`:'')+`<h3 class="sec" ${o.length?'':'style="margin-top:0"'}>Para hoy</h3>`+items(today(),'No tienes más pendientes para hoy.'))},
 soon:()=>page('Próximamente',items(soon(),'Nada vence en las próximas 48 horas.')),
 notes:()=>{if(S.nview==='grid')return V.notesGrid();
@@ -747,6 +786,10 @@ ${p.id==='gymrat'?'<section class="space-panel"><div class="space-panel-head"><h
 about:()=>page('Acerca de',`<p style="line-height:1.55">Nova-List es una app de INCOROVA para ordenar notas, pendientes y planes en un solo lugar.</p>`)
 };
 
+
+V.goalNew=()=>page('Crear objetivo','<p class="lead">Empieza con lo esencial. Puedes ajustar el plan después.</p><div class="goal-form"><label for="goalTitle">¿Qué quieres conseguir?</label><input id="goalTitle" maxlength="100" placeholder="Ej. Correr 10 kilómetros"><label for="goalProfile">¿En qué espacio?</label><select id="goalProfile">'+OBJECTIVE_PROFILES.map(x=>'<option value="'+x+'">'+x+'</option>').join('')+'</select><label for="goalFirstStep">¿Cuál es el primer paso?</label><input id="goalFirstStep" maxlength="100" placeholder="Ej. Preparar mis tenis para correr"><div class="goal-fields"><div><label for="goalTarget">Meta numérica (opcional)</label><input id="goalTarget" type="number" min="0" step="any" placeholder="Ej. 10"></div><div><label for="goalUnit">Unidad</label><input id="goalUnit" maxlength="12" placeholder="km, Q, horas..."></div></div><label for="goalDue">¿Para cuándo?</label><input id="goalDue" type="date" min="'+key(new Date())+'"><label for="goalReminder">Recordatorio diario (opcional)</label><input id="goalReminder" type="time"><p class="goal-hint">Nova List preparará pequeños pasos iniciales. Podrás modificarlos cuando quieras.</p><button class="pri" data-goal-create>Crear mi plan</button></div>');
+V.goal=()=>{const g=readObjectives().find(x=>x.id===S.goalId);if(!g){S.view='home';return V.home()}const p=objectiveProgress(g),actions=g.actions||[],left=actions.filter(a=>!a.done).length;return page(esc(g.title),'<div class="goal-detail"><div class="goal-progress-card"><span>'+esc(g.profile||'Personal')+'</span><strong>'+p+'%</strong><div class="objective-track"><i style="width:'+p+'%"></i></div><small>'+(Number(g.target)>0?(Number(g.current)||0)+' de '+g.target+' '+esc(g.unit||'')+' · '+(g.due?('Fecha objetivo '+fmtD(g.due)):'Sin fecha límite'):actions.filter(a=>a.done).length+' de '+actions.length+' pasos completados')+'</small></div><h3 class="sec">Tu siguiente paso</h3>'+((actions.find(a=>!a.done))?'<div class="next-action"><b>'+esc(actions.find(a=>!a.done).title)+'</b><small>Hazlo pequeño. Lo importante es comenzar.</small></div>':'<p class="empty">Has completado todos los pasos de este plan.</p>')+'<h3 class="sec">Plan de acción</h3>'+actions.map(a=>'<div class="goal-step"><button class="chk '+(a.done?'on':'')+'" data-goal-action="'+esc(a.id)+'" aria-label="Marcar paso"></button><span class="'+(a.done?'goal-step-done':'')+'">'+esc(a.title)+'</span></div>').join('')+'<section class="goal-checkin"><h3>Registrar progreso</h3>'+(Number(g.target)>0?'<p class="lead">Actualiza tu resultado. No necesitas escribir una explicación.</p><div class="goal-fields"><input id="goalProgressValue" type="number" min="0" step="any" value="'+(Number(g.current)||0)+'" aria-label="Progreso actual"><input value="'+esc(g.unit||'')+'" disabled aria-label="Unidad"></div><button class="pri sm" data-goal-checkin>Guardar avance</button>':'<p class="lead">Completa los pasos de tu plan para medir el avance.</p>')+'</section><section class="goal-recovery"><b>¿Te atrasaste?</b><p>No pasa nada. Ajusta el plan y continúa desde el siguiente paso.</p><button class="gpill" data-goal-adjust>Reorganizar mi plan</button>'+(g.reminderTime?'<small>Recordatorio diario: '+esc(g.reminderTime)+'</small>':'')+'<button class="n2t" data-goal-notifications>Activar notificaciones</button></section><button class="n2t" data-goal-delete="'+esc(g.id)+'">Eliminar objetivo</button></div>')};
+
 function render(anim){
   if(S.onb){onbMount();return}
   try{$('#app').innerHTML=(V[S.view]||V.home)();window.scrollTo(0,0);if(anim){const a=$('#app');a.classList.remove('in');void a.offsetWidth;a.classList.add('in')}}
@@ -779,6 +822,31 @@ document.addEventListener('click',async e=>{
   if(open&&!(t&&t.classList.contains('opt')))menu.classList.remove('open');
   if(!t)return;
   const D=t.dataset,has=a=>t.hasAttribute(a);
+
+  if(has('data-goal-new'))return go('goalNew');
+  if(D.openGoal){S.goalId=D.openGoal;return go('goal')}
+  if(has('data-goal-create')){
+    const title=($('#goalTitle')?.value||'').trim(),profile=$('#goalProfile')?.value||'Personal',first=($('#goalFirstStep')?.value||'').trim(),target=Number($('#goalTarget')?.value||0),unit=($('#goalUnit')?.value||'').trim(),due=$('#goalDue')?.value||'',reminderTime=$('#goalReminder')?.value||'';
+    if(!title)return $('#goalTitle')?.focus();if(!first)return $('#goalFirstStep')?.focus();if(target<0||!Number.isFinite(target))return notify('Revisa el valor de tu meta.');
+    const g={id:uuid(),title,profile,firstStep:first,target,current:0,unit,due,reminderTime,createdAt:Date.now(),status:'active',actions:objectiveSteps(profile,first),checkins:[]};
+    const all=readObjectives();all.unshift(g);if(!writeObjectives(all))return;S.goalId=g.id;startObjectiveReminderLoop();flash();return go('goal');
+  }
+  if(D.goalAction){
+    const all=readObjectives(),g=all.find(x=>x.id===S.goalId);if(!g)return;const a=(g.actions||[]).find(x=>x.id===D.goalAction);if(!a)return;a.done=!a.done;a.doneAt=a.done?Date.now():null;if((g.actions||[]).length&&g.actions.every(x=>x.done))g.status='completed';else if(g.status==='completed')g.status='active';writeObjectives(all);flash();return keep();
+  }
+  if(has('data-goal-checkin')){
+    const all=readObjectives(),g=all.find(x=>x.id===S.goalId),v=Number($('#goalProgressValue')?.value);if(!g)return;if(!Number.isFinite(v)||v<0)return $('#goalProgressValue')?.focus();g.current=v;g.checkins=g.checkins||[];g.checkins.push({value:v,at:Date.now()});if(Number(g.target)>0&&v>=Number(g.target))g.status='completed';else if(g.status==='completed')g.status='active';writeObjectives(all);flash();return keep();
+  }
+  if(has('data-goal-adjust')){
+    const all=readObjectives(),g=all.find(x=>x.id===S.goalId);if(!g)return;g.status='active';g.adjustedAt=Date.now();if(g.due&&g.due<key(new Date())){const d=parseK(g.due);d.setDate(d.getDate()+1);g.due=key(d)}g.actions=(g.actions||[]).map(a=>({...a,done:!!a.done}));writeObjectives(all);notify('Plan actualizado. Continúa con el siguiente paso.');return keep();
+  }
+  if(has('data-goal-notifications')){
+    if(!('Notification'in window))return notify('Este navegador no admite notificaciones.');const permission=Notification.permission==='granted'?'granted':await Notification.requestPermission();if(permission==='granted'){startObjectiveReminderLoop();notify('Recordatorios activados mientras Nova List esté abierta.')}else notify('No se concedió permiso para notificaciones.');return;
+  }
+  if(D.goalDelete){
+    if(!confirm('¿Eliminar este objetivo y su seguimiento?'))return;writeObjectives(readObjectives().filter(x=>x.id!==D.goalDelete));S.goalId=null;return go('home');
+  }
+
   if(has('data-premium-beta')){startPremiumBetaFlow();return}
   if(D.openSpace){S.spaceId=D.openSpace;return go('space')}
   if(has('data-space-add-task')){const title=($('#spaceTaskTitle')?.value||'').trim();if(!title)return $('#spaceTaskTitle')?.focus();const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const d=getSpaceData(p.id);d.tasks.push({id:uuid(),title,due:$('#spaceTaskDue')?.value||'',done:false,created:Date.now()});saveSpaceData(p.id,d);return keep()}
