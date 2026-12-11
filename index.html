@@ -567,6 +567,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .gym-history>div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
 @media(max-width:380px){.gym-routine-summary{gap:6px;font-size:10px}.gym-routine-summary b{font-size:12px}.gym-ex-row{gap:6px}.gym-ex-update{padding:7px 6px}}
 
+
+.biz-advice-actions{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-top:22px}.biz-advice-actions .pri{width:100%;font-size:13px}.biz-advice-actions .pri:disabled{opacity:.45;cursor:default}.biz-advice-actions .gpill{align-self:flex-start}
 /* SETUP EMPRENDEDOR */
 .biz-shell{margin-top:18px}
 .biz-intro{font-size:14px;line-height:1.55;color:var(--mut);margin-bottom:22px}
@@ -737,7 +739,7 @@ function entrepreneurSetupView(){
  if(tab==='advice'){
   const cats=[...new Set(entrepreneurAdvice.map(x=>x[0]))],q=(S.bizAdviceQuery||'').trim().toLocaleLowerCase('es'),cat=S.bizAdviceCategory||'Todas',chosen=Number.isInteger(S.bizAdviceSelected)?entrepreneurAdvice[S.bizAdviceSelected]:null;
   const menu='<div class="biz-advice-picker"><button class="biz-advice-select" data-biz-advice-toggle><span>'+esc(cat==='Todas'?'Todas las categorías':cat)+'</span><span>⌄</span></button><div class="biz-advice-options '+(S.bizAdviceOpen?'open':'')+'">'+['Todas',...cats].map(c=>'<button data-biz-advice-category="'+esc(c)+'">'+esc(c)+'</button>').join('')+'<button class="biz-advice-done" data-biz-advice-close>Listo</button></div></div>';
-  if(chosen)return page('Consejos para emprender',back+'<article class="biz-panel biz-advice-detail"><small>'+esc(chosen[0])+'</small><h3>'+esc(chosen[1])+'</h3><p>'+esc(chosen[2])+'</p><button class="gpill" data-biz-advice-back>Volver a los consejos</button></article>');
+  if(chosen){const saved=entrepreneurData().bizGoals.some(g=>g.title===chosen[1]&&!g.done);return page('Consejos para emprender',back+'<article class="biz-panel biz-advice-detail"><small>'+esc(chosen[0])+'</small><h3>'+esc(chosen[1])+'</h3><p>'+esc(chosen[2])+'</p><div class="biz-advice-actions"><button class="pri" data-biz-advice-to-goal="'+S.bizAdviceSelected+'" '+(saved?'disabled':'')+'>'+(saved?'Ya está en tus objetivos':'Agregar a objetivos de crecimiento')+'</button><button class="gpill" data-biz-advice-back>Volver a los consejos</button></div></article>')}
   const found=entrepreneurAdvice.map((x,i)=>({x,i})).filter(({x})=>(cat==='Todas'||x[0]===cat)&&(!q||(x.join(' ').toLocaleLowerCase('es').includes(q))));
   return page('Consejos para emprender',back+'<p class="biz-intro">100 consejos prácticos para ayudarte a tomar mejores decisiones en cada etapa del negocio.</p><div class="biz-advice-search"><input id="bizAdviceSearch" value="'+esc(S.bizAdviceQuery||'')+'" placeholder="¿Qué quieres mejorar? Ej. conseguir clientes"><button class="pri" data-biz-advice-search>Buscar</button></div>'+menu+'<p class="biz-muted">'+found.length+' consejos encontrados</p><div class="biz-advice-results">'+(found.map(({x,i})=>'<button class="biz-advice-result" data-biz-advice-pick="'+i+'"><small>'+esc(x[0])+'</small><b>'+esc(x[1])+'</b><span>Leer consejo →</span></button>').join('')||'<p class="empty">No encontramos resultados. Prueba con otras palabras.</p>')+'</div>');
  }
@@ -1150,6 +1152,7 @@ document.addEventListener('click',async e=>{
   if(D.bizAdviceCategory!==undefined){S.bizAdviceCategory=D.bizAdviceCategory;S.bizAdviceOpen=false;S.bizAdviceSelected=null;return keep()}
   if(has('data-biz-advice-search')){S.bizAdviceQuery=$('#bizAdviceSearch')?.value.trim()||'';S.bizAdviceSelected=null;S.bizAdviceOpen=false;return keep()}
   if(D.bizAdvicePick!==undefined){S.bizAdviceSelected=Number(D.bizAdvicePick);S.bizAdviceOpen=false;return keep()}
+  if(D.bizAdviceToGoal!==undefined){const advice=entrepreneurAdvice[Number(D.bizAdviceToGoal)];if(!advice)return;const d=entrepreneurData();if(d.bizGoals.some(g=>g.title===advice[1]&&!g.done))return notify('Este consejo ya está en tus objetivos de crecimiento.');d.bizGoals.unshift({id:uuid(),title:advice[1],description:advice[2],dueAt:'',intensity:'neutral',done:false,lastReminder:0,createdAt:Date.now(),source:'advice'});saveEntrepreneur(d);S.bizSection='goals';S.bizAdviceSelected=null;startSpaceReminderLoop();return keep()}
   if(has('data-biz-advice-back')){S.bizAdviceSelected=null;return keep()}
   if(D.bizOpenNote){const n=S.notes.find(x=>String(x.id)===String(D.bizOpenNote));if(!n)return notify('No se encontró esta nota en Notas rápidas.');S.wk={id:n.id};return go('ws')}
   if(D.bizTab){S.bizSection=D.bizTab;S.bizIdeaId=null;S.bizProductDraft=null;S.bizCostDraft=null;return keep()}
