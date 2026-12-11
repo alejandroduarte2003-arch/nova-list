@@ -696,10 +696,11 @@ const NOVA_PREMIUM_OWNER_ID='0df0cdf2-2e5e-4323-ba66-454aa24c4007';
 const $=s=>document.querySelector(s);
 const DEF=['Personal','Trabajo','Compras'];
 const DEFL=[{k:'cal',s:'S'},{k:'agenda',s:'W'},{k:'goals',s:'W'},{k:'spaces',s:'W'}];
+const FREE_DEFL=[{k:'cal',s:'S'},{k:'lists',s:'W'},{k:'today',s:'S'},{k:'quick',s:'W'}];
 const now=new Date();
 const BETA_LOCAL=false;
 const BETA_STORE='nova_premium_beta_workspace_v1';
-const S={todos:[],notes:[],lists:[],view:'home',spaceId:null,isPremium:false,day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
+const S={todos:[],notes:[],lists:[],view:'home',spaceId:null,isPremium:false,day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:FREE_DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
 let cloudReady=false,booting=false;
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const STAR='<svg class="ostar" id="ostar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>';
@@ -962,6 +963,7 @@ async function loadCloud(){
       sb.from('nova_premium_access').select('access_type,active,current_period_end').eq('user_id',S.user.id).maybeSingle()
     ]);
     S.isPremium=!!(S.user.id===NOVA_PREMIUM_OWNER_ID && premium.data?.active && premium.data.access_type==='owner' && (!premium.data.current_period_end||new Date(premium.data.current_period_end)>new Date()));
+    initHome();
     if(a.error||b.error||c.error)notify('No se pudieron cargar algunos datos.');
     S.todos=(a.data||[]).map(norm);S.notes=b.data||[];S.lists=(c.data||[]).map(mapList);
     if(S.isPremium){
@@ -1177,8 +1179,8 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
    stats:()=>{const a=today(),done=a.filter(t=>t.done).length,p=a.length?Math.round(done/a.length*100):0;return `<div class="wbody"><span class="h">Rendimiento de hoy</span><strong class="wstat">${done}/${a.length}</strong><span class="w-caption">${a.length?p+'% de las tareas de hoy completadas':'Agrega tareas para medir tu progreso'}</span>${bar(p)}</div>`},
    tips:()=>{const pending=today().filter(t=>!t.done).length,late=overdue().length;const tip=late?'Empieza por una tarea vencida y define el siguiente paso concreto.':pending>2?'Elige las 3 tareas más importantes y trabaja en una antes de revisar mensajes.':pending?'Completa tu pendiente principal y reserva unos minutos para planificar mañana.':'Revisa tus objetivos y prepara la primera tarea del siguiente día.';return `<div class="wbody"><span class="h">Recomendación del día</span><span class="w-tip">${tip}</span><span class="w-caption">Sugerencia automática según tus pendientes</span></div>`},
    agenda:()=>{const list=S.todos.filter(t=>!t.done&&t.due).sort((a,b)=>(a.due+(a.time||'99')).localeCompare(b.due+(b.time||'99'))).slice(0,4);return `<div class="wbody"><div class="h"><span>Agenda próxima</span><button class="n2t" data-go="plan">Ver planificador</button></div>${list.length?list.map(t=>`<div class="r"><span>${esc(t.title)}</span><em>${fmtD(t.due)}${t.time?' · '+esc(t.time):''}</em></div>`).join(''):'<span class="w-caption">No tienes actividades pendientes con fecha.</span>'}<button class="n2t" data-go="new">+ Agregar actividad</button></div>`},
-   goals:()=>{if(!S.isPremium)return `<div class="wbody"><span class="h">Objetivos Premium</span><span class="w-caption">Próximamente · enero 2027</span></div>`;const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),done=all.filter(g=>g.status==='completed');return `<button class="wbody" data-go="novaMetas"><span class="h"><span>Objetivos</span><em>${active.length} activos</em></span><strong class="wstat">${done.length} cumplidos</strong><span class="w-caption">${active.length?active.slice(0,2).map(g=>esc(g.title)).join(' · '):'Define un objetivo para comenzar.'}</span></button>`},
-   spaces:()=>{if(!S.isPremium)return `<div class="wbody"><div class="h"><span>Espacios Premium</span><em>Próximamente</em></div><span class="w-caption">Disponible para todos en enero de 2027.</span></div>`;const selected=getSelectedSpaces();return `<div class="wbody"><div class="h"><span>Mis espacios Premium</span><em>${selected.length}</em></div>${selected.length?selected.map(n=>{const p=SPACE_PROFILES[n];return `<button class="r" data-open-space="${p.id}"><span>${esc(n)}</span><em>Abrir ›</em></button>`}).join(''):'<span class="w-caption">Personaliza tus espacios para comenzar.</span>'}<button class="n2t" data-premium-beta>Personalizar espacios</button></div>`},
+   goals:()=>{if(!S.isPremium)return W.stats();const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),done=all.filter(g=>g.status==='completed');return `<button class="wbody" data-go="novaMetas"><span class="h"><span>Objetivos</span><em>${active.length} activos</em></span><strong class="wstat">${done.length} cumplidos</strong><span class="w-caption">${active.length?active.slice(0,2).map(g=>esc(g.title)).join(' · '):'Define un objetivo para comenzar.'}</span></button>`},
+   spaces:()=>{if(!S.isPremium)return W.quick();const selected=getSelectedSpaces();return `<div class="wbody"><div class="h"><span>Mis espacios Premium</span><em>${selected.length}</em></div>${selected.length?selected.map(n=>{const p=SPACE_PROFILES[n];return `<button class="r" data-open-space="${p.id}"><span>${esc(n)}</span><em>Abrir ›</em></button>`}).join(''):'<span class="w-caption">Personaliza tus espacios para comenzar.</span>'}<button class="n2t" data-premium-beta>Personalizar espacios</button></div>`},
    quick:()=>`<button class="wbody" data-go="new"><span class="h">Captura rápida</span><strong class="wstat">+ Nueva tarea</strong><span class="w-caption">Agrega una acción sin salir del Inicio.</span></button>`
   };
   W.note=w=>{const n=S.notes.find(x=>x.id===w.id);if(!n)return '';const l=noteLines(n);
@@ -1194,11 +1196,11 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
   const addSheet=S.addPanel?(()=>{const sub=S.addPanel,row=(a,t)=>`<button class="srow" ${a}><span class="srt">${esc(t)}</span><i>+</i></button>`;
     const rows=sub==='note'?S.notes.filter(n=>!S.layout.some(w=>w.k==='note'&&w.id===n.id)).map(n=>row('data-addnote="'+esc(n.id)+'"',noteLines(n)[0]||'Nota vacía')).join('')||'<p class="empty">No hay notas para agregar.</p>'
      :sub==='task'?S.todos.filter(t=>!S.layout.some(w=>w.k==='task'&&w.id===t.id)).map(t=>row('data-addtask="'+esc(t.id)+'"',t.title+' · '+t.list)).join('')||'<p class="empty">No hay tareas para agregar.</p>'
-     :available.filter(([k])=>!S.layout.some(w=>w.k===k)).map(([k,n])=>`<button class="srow" data-addpanel="${k}">${n}<i>+</i></button>`).join('')+`<button class="srow" data-addpanel-sub="note">Nota rápida<i>›</i></button><button class="srow" data-addpanel-sub="task">Tarea específica<i>›</i></button>`;
+     :available.filter(([k])=>(S.isPremium||!['goals','spaces'].includes(k))&&!S.layout.some(w=>w.k===k)).map(([k,n])=>`<button class="srow" data-addpanel="${k}">${n}<i>+</i></button>`).join('')+`<button class="srow" data-addpanel-sub="note">Nota rápida<i>›</i></button><button class="srow" data-addpanel-sub="task">Tarea específica<i>›</i></button>`;
     return `<button class="sheet-bg" data-addpanel-close aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>${sub===true?'Agregar panel':'Elige '+(sub==='note'?'una nota':'una tarea')}</b>${rows}${sub===true?'':'<button data-addpanel-open>← Volver</button>'}<button data-addpanel-close>Cancelar</button></div>`})():'';
   const ch=S.pickL?`<button class="sheet-bg" data-pickx aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>Elige hasta 5 listas para tu panel (${S.homeIds.length}/5)</b>${S.lists.map(l=>`<button class="srow" data-hl="${esc(l.id)}">${esc(l.name)}<i>${S.homeIds.includes(l.id)?'✓':''}</i></button>`).join('')}<button class="pri" data-pickx>Listo</button></div>`:'';
   return head()+(ed?`<div class="edbar"><span>Mueve y ajusta tus paneles</span><div><button class="gpill" data-hreset>Restablecer</button><button class="gpill" data-hdone>Listo</button></div></div>`:'')
-   +objectivesHomeBlock()+`<div class="hgrid ${ed?'edit':''}">${S.layout.map((w,i)=>{const c=W[w.k]?W[w.k](w):'';return c?`<div class="wdg w-${w.k} ${w.s==='W'?'w2':''}" data-widget="${esc(wkey(w))}">${ed?ctl(i):''}${c}</div>`:''}).join('')}</div>`+(ed?`<button class="gpill w-add" data-addpanel-open>+ Agregar panel</button>`:'')+ch+addSheet},
+   + (S.isPremium?objectivesHomeBlock():'')+`<div class="hgrid ${ed?'edit':''}">${S.layout.map((w,i)=>{const c=W[w.k]?W[w.k](w):'';return c?`<div class="wdg w-${w.k} ${w.s==='W'?'w2':''}" data-widget="${esc(wkey(w))}">${ed?ctl(i):''}${c}</div>`:''}).join('')}</div>`+(ed?`<button class="gpill w-add" data-addpanel-open>+ Agregar panel</button>`:'')+ch+addSheet},
 today:()=>{const o=overdue();return page('Hoy',(o.length?`<h3 class="sec late" style="margin-top:0">Vencidos</h3>${items(o)}`:'')+`<h3 class="sec" ${o.length?'':'style="margin-top:0"'}>Para hoy</h3>`+items(today(),'No tienes más pendientes para hoy.'))},
 soon:()=>page('Próximamente',items(soon(),'Nada vence en las próximas 48 horas.')),
 notes:()=>{if(S.nview==='grid')return V.notesGrid();
@@ -1517,7 +1519,7 @@ document.addEventListener('click',async e=>{
   if(has('data-hreset')){S.layout=DEFL.map(d=>({...d}));S.homeIds=[];S.addPanel=false;saveHome();return keep()}
    if(has('data-addpanel-open')){S.addPanel=true;return keep()}
    if(has('data-addpanel-close')){S.addPanel=false;return keep()}
-   if(D.addpanel){if(!S.layout.some(w=>w.k===D.addpanel)&&['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick'].includes(D.addpanel)){S.layout.push({k:D.addpanel,s:['cal','lists'].includes(D.addpanel)?'S':'W'});S.addPanel=false;saveHome();return keep()}}
+   if(D.addpanel){if(!S.layout.some(w=>w.k===D.addpanel)&&['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick'].includes(D.addpanel)&&(S.isPremium||!['goals','spaces'].includes(D.addpanel))){S.layout.push({k:D.addpanel,s:['cal','lists'].includes(D.addpanel)?'S':'W'});S.addPanel=false;saveHome();return keep()}}
    if(D.wremove!==undefined){const w=S.layout[+D.wremove];if(!w)return;S.layout.splice(+D.wremove,1);saveHome();return keep()}
   if(has('data-pickl')){if(!S.homeIds.length)S.homeIds=homeLists().map(l=>l.id);S.pickL=true;return keep()}
   if(has('data-pickx')){S.pickL=false;saveHome();return keep()}
@@ -1682,7 +1684,9 @@ function initHome(){
   try{loc=JSON.parse(localStorage.getItem('nova_home_'+S.user.id))}catch(e){}
   const useLoc=loc&&loc.t>(md.home_t||0),src=useLoc?{l:loc.layout,i:loc.ids,n:loc.nav}:{l:md.home_layout,i:md.home_lists,n:md.home_nav_order};
   let L=Array.isArray(src.l)?src.l.filter(w=>w&&(BASE.includes(w.k)||(['note','task'].includes(w.k)&&typeof w.id==='string'))).map(w=>({k:w.k,s:w.s==='W'?'W':'S',...(w.id?{id:w.id}:{})})):null;
-  L=L?L.filter((w,i)=>L.findIndex(x=>wkey(x)===wkey(w))===i):DEFL.map(d=>({...d}));
+  L=L?L.filter((w,i)=>L.findIndex(x=>wkey(x)===wkey(w))===i):(S.isPremium?DEFL:FREE_DEFL).map(d=>({...d}));
+  if(!S.isPremium){const replacements={goals:'stats',spaces:'quick'};L=L.map(w=>({...w,k:replacements[w.k]||w.k}));}
+  L=L.filter((w,i)=>L.findIndex(x=>wkey(x)===wkey(w))===i);
   S.layout=L;S.homeIds=Array.isArray(src.i)?src.i.filter(x=>typeof x==='string').slice(0,5):[];
   const validNav=['home','notes','new','plan'];let no=Array.isArray(src.n)?src.n.filter(x=>validNav.includes(x)):[];
   validNav.forEach(x=>{if(!no.includes(x))no.push(x)});S.navOrder=no;
