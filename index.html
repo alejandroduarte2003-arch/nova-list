@@ -340,7 +340,7 @@ const $=s=>document.querySelector(s);
 const DEF=['Personal','Trabajo','Compras'];
 const DEFL=[{k:'cal',s:'S'},{k:'lists',s:'S'},{k:'today',s:'W'},{k:'soon',s:'W'}];
 const now=new Date();
-const S={todos:[],notes:[],lists:[],view:'home',day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
+const S={todos:[],notes:[],lists:[],view:'home',day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,isPremium:false,ob:{step:'welcome',n:0,busy:false}};
 let cloudReady=false,booting=false;
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const STAR='<svg class="ostar" id="ostar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>';
@@ -359,14 +359,14 @@ const soon=()=>{const e=endToday(),l=e+1728e5;return S.todos.filter(t=>{if(!t.du
 const stat=n=>{const a=S.todos.filter(t=>t.list===n),d=a.filter(t=>t.done).length;return{total:a.length,done:d,p:a.length?Math.round(d/a.length*100):0}};
 const bar=p=>`<div class="bar" role="progressbar" aria-valuenow="${p}" aria-valuemin="0" aria-valuemax="100"><i style="width:${p}%;background:hsl(${p*1.2} 75% 45%)"></i></div>`;
 const fmtD=d=>{const [y,m,x]=d.split('-').map(Number);return new Date(y,m-1,x).toLocaleDateString('es',{day:'numeric',month:'short'})};
-const opts=[['lists','Mis listas',-22],['settings','Ajustes',-11],['about','Acerca de',0]];
+const opts=[['lists','Mis listas',-22],['premium','Nova List Premium',-11],['settings','Ajustes',0],['about','Acerca de',11]];
 const norm=t=>({id:t.id,title:t.title||'',list:t.list||'',sec:t.sec||'',due:t.due||'',time:(t.time||'').slice(0,5),done:!!t.done});
 const mapList=l=>({id:l.id,name:l.name,secs:Array.isArray(l.secs)?l.secs:[]});
 const mon=d=>{const x=sd(d);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
 const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
 const parseK=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
 const cap=s=>s[0].toUpperCase()+s.slice(1);
-const NAMES={home:'Inicio',plan:'Planificador',notes:'Notas',lists:'Mis listas',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',about:'Acerca de'};
+const NAMES={home:'Inicio',plan:'Planificador',notes:'Notas',lists:'Mis listas',list:'Lista',today:'Hoy',soon:'Próximamente',new:'Nuevo to-do',day:'Día',ws:'Nota',settings:'Ajustes',premium:'Nova List Premium',about:'Acerca de'};
 const DN=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
 const MN=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const todosOn=k=>S.todos.filter(t=>t.due===k).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
@@ -395,7 +395,7 @@ async function fetchT(t,asc){
 async function loadCloud(){
   initHome();
   try{
-    const [a,b,c]=await Promise.all([fetchT('todos',true),fetchT('notes',false),fetchT('lists',true)]);
+    const [a,b,c,premium]=await Promise.all([fetchT('todos',true),fetchT('notes',false),fetchT('lists',true),sb.from('nova_premium_access').select('access_type,active,current_period_end').eq('user_id',S.user.id).maybeSingle()]);\n    S.isPremium=!!(premium.data?.active && (premium.data.access_type==='owner' || !premium.data.current_period_end || new Date(premium.data.current_period_end)>new Date()));
     if(a.error||b.error||c.error)notify('No se pudieron cargar algunos datos.');
     S.todos=(a.data||[]).map(norm);S.notes=b.data||[];S.lists=(c.data||[]).map(mapList);
     if(!c.error){
@@ -587,8 +587,8 @@ list:()=>{const l=S.lists[S.cur];if(!l){S.view='lists';return V.lists()}
    +(!ed&&!s.total?'<p class="empty" style="margin-top:14px">Aún no hay tareas. Toca "Nueva tarea" para empezar.</p>':'')
    +items(a)+(ed?`<div class="add"><input placeholder="Agregar tarea" maxlength="200"><button data-addt="0" aria-label="Agregar tarea">Agregar</button></div>`:'')
    +`<p style="margin-top:32px"><button class="pri" data-back>Listo</button></p><p style="margin-top:28px"><button class="n2t" data-dellist>Eliminar esta lista</button></p>`)},
-settings:()=>{const sk=document.documentElement.dataset.skin||'modern';return page('Ajustes',`<p><button class="n2t" data-changename>Cambiar nombre</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en tu cuenta.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p style="margin-top:28px"><button class="n2t" data-logout>Cerrar sesión</button></p>`)},
-about:()=>page('Acerca de',`<p style="line-height:1.55">Nova-List es una app de INCOROVA para ordenar notas, pendientes y planes en un solo lugar.</p>`)
+settings:()=>{const sk=document.documentElement.dataset.skin||'modern';return page('Ajustes',`<p><button class="n2t" data-changename>Cambiar nombre</button></p><p style="margin:16px 0"><button class="n2t" data-go="premium">Nova List Premium ${arrow}</button></p><h3 class="sec">Apariencia</h3><p class="lead">Elige cómo se ve Nova-List. Se guarda en tu cuenta.</p><div class="acts" style="margin-top:0"><button class="skinbtn${sk==='modern'?' on':''}" data-skin="modern">Moderna</button><button class="skinbtn${sk==='retro'?' on':''}" data-skin="retro">RETRO (R-TRO)</button></div><p style="margin-top:28px"><button class="n2t" data-logout>Cerrar sesión</button></p>`)},
+premium:()=>page('Nova List Premium',S.isPremium?`<section style="border:1px solid var(--line);border-radius:20px;padding:20px;margin:12px 0 24px"><div style="font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:800">Acceso activo</div><h3 style="font-size:22px;margin:10px 0 8px">Premium desbloqueado</h3><p class="lead">Esta cuenta tiene acceso completo a las funciones Premium.</p></section><h3 class="sec">Personalización y recompensas</h3><p class="lead">Aquí se integrarán los fondos, temas y estilos visuales que se desbloquean al cumplir objetivos. El progreso y los elementos elegidos se guardarán en tu cuenta.</p><p style="margin-top:22px"><button class="n2t" data-go="settings">Volver a ajustes</button></p>`:`<section style="border:1px solid var(--line);border-radius:20px;padding:22px;margin:12px 0 24px"><h3 style="font-size:22px;margin-bottom:10px">Próximamente enero 2027</h3><p class="lead">Nova List Premium estará disponible mediante una suscripción mensual.</p></section>`),\nabout:()=>page('Acerca de',`<p style="line-height:1.55">Nova-List es una app de INCOROVA para ordenar notas, pendientes y planes en un solo lugar.</p>`)
 };
 
 function render(anim){
