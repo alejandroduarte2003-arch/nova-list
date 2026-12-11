@@ -730,7 +730,7 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
     return `<button class="sheet-bg" data-addpanel-close aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>${sub===true?'Agregar panel':'Elige '+(sub==='note'?'una nota':'una tarea')}</b>${rows}${sub===true?'':'<button data-addpanel-open>← Volver</button>'}<button data-addpanel-close>Cancelar</button></div>`})():'';
   const ch=S.pickL?`<button class="sheet-bg" data-pickx aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>Elige hasta 5 listas para tu panel (${S.homeIds.length}/5)</b>${S.lists.map(l=>`<button class="srow" data-hl="${esc(l.id)}">${esc(l.name)}<i>${S.homeIds.includes(l.id)?'✓':''}</i></button>`).join('')}<button class="pri" data-pickx>Listo</button></div>`:'';
   return head()+(ed?`<div class="edbar"><span>Mueve y ajusta tus paneles</span><div><button class="gpill" data-hreset>Restablecer</button><button class="gpill" data-hdone>Listo</button></div></div>`:'')
-   +objectivesHomeBlock()++`<div class="hgrid ${ed?'edit':''}">${S.layout.map((w,i)=>{const c=W[w.k]?W[w.k](w):'';return c?`<div class="wdg w-${w.k} ${w.s==='W'?'w2':''}" data-widget="${esc(wkey(w))}">${ed?ctl(i):''}${c}</div>`:''}).join('')}</div>`+(ed?`<button class="gpill w-add" data-addpanel-open>+ Agregar panel</button>`:'')+ch+addSheet},
+   +objectivesHomeBlock()+`<div class="hgrid ${ed?'edit':''}">${S.layout.map((w,i)=>{const c=W[w.k]?W[w.k](w):'';return c?`<div class="wdg w-${w.k} ${w.s==='W'?'w2':''}" data-widget="${esc(wkey(w))}">${ed?ctl(i):''}${c}</div>`:''}).join('')}</div>`+(ed?`<button class="gpill w-add" data-addpanel-open>+ Agregar panel</button>`:'')+ch+addSheet},
 today:()=>{const o=overdue();return page('Hoy',(o.length?`<h3 class="sec late" style="margin-top:0">Vencidos</h3>${items(o)}`:'')+`<h3 class="sec" ${o.length?'':'style="margin-top:0"'}>Para hoy</h3>`+items(today(),'No tienes más pendientes para hoy.'))},
 soon:()=>page('Próximamente',items(soon(),'Nada vence en las próximas 48 horas.')),
 notes:()=>{if(S.nview==='grid')return V.notesGrid();
@@ -832,7 +832,7 @@ document.addEventListener('click',async e=>{
     const all=readObjectives();all.unshift(g);if(!writeObjectives(all))return;S.goalId=g.id;startObjectiveReminderLoop();flash();return go('goal');
   }
   if(D.goalAction){
-    const all=readObjectives(),g=all.find(x=>x.id===S.goalId);if(!g)return;const a=(g.actions||[]).find(x=>x.id===D.goalAction);if(!a)return;a.done=!a.done;a.doneAt=a.done?Date.now():null;if((g.actions||[]).length&&g.actions.every(x=>x.done))g.status='completed';else if(g.status==='completed')g.status='active';writeObjectives(all);flash();return keep();
+    const all=readObjectives(),g=all.find(x=>x.id===S.goalId);if(!g)return;const a=(g.actions||[]).find(x=>x.id===D.goalAction);if(!a)return;a.done=!a.done;a.doneAt=a.done?Date.now():null;if(Number(g.target)>0){if(Number(g.current)>=Number(g.target))g.status='completed';else g.status='active'}else if((g.actions||[]).length&&g.actions.every(x=>x.done))g.status='completed';else if(g.status==='completed')g.status='active';writeObjectives(all);flash();return keep();
   }
   if(has('data-goal-checkin')){
     const all=readObjectives(),g=all.find(x=>x.id===S.goalId),v=Number($('#goalProgressValue')?.value);if(!g)return;if(!Number.isFinite(v)||v<0)return $('#goalProgressValue')?.focus();g.current=v;g.checkins=g.checkins||[];g.checkins.push({value:v,at:Date.now()});if(Number(g.target)>0&&v>=Number(g.target))g.status='completed';else if(g.status==='completed')g.status='active';writeObjectives(all);flash();return keep();
@@ -1405,6 +1405,7 @@ async function start(session){
 })();
 setInterval(()=>{const c=document.querySelector('[data-live-clock]');if(c)c.textContent=new Date().toLocaleTimeString('es-GT',{hour:'2-digit',minute:'2-digit'});if(S.view==='home'&&S.user&&!S.onb&&!S.entry&&!S.edit&&!S.pickL&&!$('#menu')?.classList.contains('open'))keep()},60000);
 startSpaceReminderLoop();
+startObjectiveReminderLoop();
 </script>
 </body>
 </html>
