@@ -517,6 +517,56 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .gym-reminder-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gym-intensities{display:flex;gap:7px;flex-wrap:wrap}.gym-intensity-note{min-height:18px}
 @media(max-width:420px){.gym-profile-grid{gap:5px}.gym-profile-grid input{font-size:13px;padding:9px 5px}.gym-ex-stats strong{font-size:13px}}
 .gym-progress-widget{display:flex;align-items:center;gap:14px;padding:16px;margin:14px 0 20px;border:1px solid var(--gb);border-radius:20px;background:var(--glass);box-shadow:0 8px 22px var(--sh)}.gym-progress-widget>div:first-child{flex:1;min-width:0}.gym-progress-widget small{display:block;font-size:9px;letter-spacing:.12em;color:var(--mut)}.gym-progress-widget b{display:block;font-size:14px;margin:5px 0}.gym-progress-widget p{font-size:11px;line-height:1.45;color:var(--mut);margin:0}.gym-progress-numbers{display:flex;gap:12px}.gym-progress-numbers span{text-align:center}.gym-progress-numbers strong{display:block;font-size:19px}.gym-progress-numbers small{font-size:9px;letter-spacing:0}.gym-routine-add{padding:15px 0;margin-top:22px;border-top:1px solid var(--line)}.gym-routine-add h4,.gym-routine-exercises h4{font-size:14px;margin-bottom:10px}.gym-routine-exercises{margin-top:20px}.gym-update-weight{font-size:11px;margin-top:8px}.gym-edit-ex-fields{padding:8px 0}.gym-edit-ex-fields[hidden]{display:none}@media(max-width:420px){.gym-progress-widget{align-items:flex-start;flex-direction:column}.gym-progress-numbers{width:100%;justify-content:flex-start}}
+
+/* GymRat · rutina limpia */
+.gym-routine-page{margin:0 0 22px}
+.gym-routine-heading{padding:2px 0 12px}
+.gym-routine-heading>small,.gym-routine-day-heading small{font-size:10px;letter-spacing:.12em;color:var(--mut)}
+.gym-routine-heading h2{font-size:25px;letter-spacing:-.04em;margin:5px 0}
+.gym-routine-heading p{font-size:13px;color:var(--mut);margin:0}
+.gym-routine-summary{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:11px;color:var(--mut)}
+.gym-routine-summary b{color:var(--fg);font-size:14px;margin-right:3px}
+.gym-routine-summary i{height:15px;width:1px;background:var(--line)}
+.gym-day-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:17px 0 22px}
+.gym-day-picker button{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:9px 2px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--mut)}
+.gym-day-picker button span{font-size:13px;font-weight:700}.gym-day-picker button small{font-size:9px}
+.gym-day-picker button.selected{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.gym-day-picker button i{position:absolute;top:5px;right:6px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.gym-routine-current{border-top:1px solid var(--line);padding-top:17px}
+.gym-routine-day-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.gym-routine-day-heading h3{font-size:20px;margin:3px 0 0}
+.gym-routine-day-heading>span,.gym-list-heading>span{font-size:11px;color:var(--mut)}
+.gym-focus-field{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:end}
+.gym-focus-field label,.gym-add-content label,.gym-edit-grid label{font-size:11px;color:var(--mut);font-weight:600}
+.gym-focus-field label{grid-column:1/-1}
+.gym-focus-field input,.gym-add-content input,.gym-edit-grid input{display:block;width:100%;margin-top:5px;padding:10px 11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.gym-focus-field button{padding:10px 12px;border-radius:10px;background:var(--glass2);font-size:11px;font-weight:700}
+.gym-routine-exercises{margin-top:23px}
+.gym-list-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}
+.gym-list-heading h4{font-size:14px;margin:0}
+.gym-ex-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:9px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}
+.gym-ex-main{min-width:0;display:flex;flex-direction:column;gap:4px}
+.gym-ex-main b{font-size:13px;overflow-wrap:anywhere}
+.gym-ex-main span{font-size:11px;color:var(--mut)}
+.gym-ex-main i{font-style:normal;padding:0 2px}
+.gym-ex-update{font-size:10px;font-weight:700;padding:8px 9px;border:1px solid var(--line);border-radius:9px;white-space:nowrap}
+.gym-ex-delete{font-size:18px;color:var(--mut);padding:3px 5px}
+.gym-edit-ex-fields{grid-column:1/-1;padding:10px 0 3px}
+.gym-edit-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.gym-edit-ex-fields[hidden]{display:none}
+.gym-routine-empty{font-size:12px;color:var(--mut);padding:14px 0}
+.gym-add-details{margin-top:18px;border:1px dashed var(--line);border-radius:13px}
+.gym-add-details>summary{list-style:none;cursor:pointer;padding:13px;font-size:12px;font-weight:700}
+.gym-add-details>summary::-webkit-details-marker{display:none}
+.gym-add-details>summary span{font-size:16px;margin-right:7px}
+.gym-add-content{padding:0 13px 14px}
+.gym-add-content>label{display:block}
+.gym-add-content .pri{margin-top:2px}
+.gym-history{grid-column:1/-1;font-size:10px;color:var(--mut)}
+.gym-history summary{cursor:pointer;padding:5px 0}
+.gym-history>div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line)}
+@media(max-width:380px){.gym-routine-summary{gap:6px;font-size:10px}.gym-routine-summary b{font-size:12px}.gym-ex-row{gap:6px}.gym-ex-update{padding:7px 6px}}
+
 /* SETUP EMPRENDEDOR */
 .biz-shell{margin-top:18px}
 .biz-intro{font-size:14px;line-height:1.55;color:var(--mut);margin-bottom:22px}
@@ -654,11 +704,11 @@ function gymRatSetupView(d){
  }
  if(section==='routine'){
   const allRoutines=d.routines||[],routine=allRoutines.find(x=>x.day===day)||{day,name:'',exercises:[]},exercises=Array.isArray(routine.exercises)?routine.exercises:[];
-  const allExercises=allRoutines.flatMap(x=>Array.isArray(x.exercises)?x.exercises:[]),updates=allExercises.reduce((n,x)=>n+(Array.isArray(x.history)?x.history.length:0),0),improved=allExercises.filter(x=>{const h=Array.isArray(x.history)?x.history:[];return h.length>1&&Number(h[h.length-1].weight)>Number(h[0].weight)}).length,scheduled=allRoutines.filter(x=>(x.name||'').trim()||(x.exercises||[]).length).length;
-  const progress='<div class="gym-progress-widget"><div><small>TU PROCESO</small><b>La constancia también cuenta.</b><p>'+ (updates? 'Has registrado '+updates+' actualizaciones en '+allExercises.length+' ejercicios. '+(improved?improved+' ejercicios muestran aumento de peso.':'Cada registro te ayuda a medir tu avance.'):'Cuando registres tus primeras marcas, aquí podrás ver cómo evoluciona tu entrenamiento.')+'</p></div><div class="gym-progress-numbers"><span><strong>'+scheduled+'</strong><small>días activos</small></span><span><strong>'+updates+'</strong><small>registros</small></span></div></div>';
-  const exHtml=exercises.map(x=>{const h=Array.isArray(x.history)?x.history:[],last=h[h.length-1]||{};return '<article class="gym-ex-card"><div class="gym-ex-head"><div><b>'+esc(x.name)+'</b><small>'+esc(last.reps??x.reps??'—')+' repeticiones · '+esc(last.weight??x.weight??0)+' kg</small></div><button class="x" data-gym-ex-remove="'+esc(day)+'|'+esc(x.id)+'" aria-label="Eliminar ejercicio">×</button></div><button class="n2t gym-update-weight" data-gym-edit-ex="'+esc(x.id)+'">Actualizar nuevo peso</button><div class="gym-edit-ex-fields" data-gym-edit-fields="'+esc(x.id)+'" hidden><div class="biz-form-grid"><div class="biz-field"><label>Repeticiones</label><input type="number" min="1" max="100" data-gym-reps="'+esc(x.id)+'" value="'+esc(last.reps??x.reps??10)+'"></div><div class="biz-field"><label>Peso · kg</label><input type="number" min="0" step=".25" data-gym-weight="'+esc(x.id)+'" value="'+esc(last.weight??x.weight??0)+'"></div></div><button class="pri sm" data-gym-update="'+esc(day)+'|'+esc(x.id)+'">Guardar nuevo peso</button></div>'+(h.length?'<details class="gym-history"><summary>Ver evolución · '+h.length+' registros</summary>'+h.slice().reverse().map(v=>'<div><span>'+new Date(v.at).toLocaleDateString('es-GT',{day:'numeric',month:'short',year:'numeric'})+'</span><b>'+esc(v.reps)+' reps · '+esc(v.weight)+' kg</b></div>').join('')+'</details>':'')+'</article>'}).join('');
-  const days=GYM_DAYS.map((x,i)=>{const r=allRoutines.find(v=>v.day===x),active=!!(r&&((r.name||'').trim()||(r.exercises||[]).length));return '<button class="'+(day===x?'selected':'')+'" data-gym-day-select="'+x+'"><small>'+['L','M','X','J','V','S','D'][i]+'</small><b>'+x.slice(0,2)+'</b><i style="'+(active?'background:var(--fg)':'')+'"></i></button>'}).join('');
-  return page('GymRat',panel('02 · RUTINA SEMANAL','Organiza tu entrenamiento','Primero elige el día y escribe qué entrenas. Después agrega tus ejercicios con las repeticiones y el peso que utilizas.',progress+'<div class="gym-day-picker">'+days+'</div><div class="gym-day-title"><div><small>PLAN PARA</small><h3>'+day+'</h3></div><span>'+exercises.length+' ejercicios</span></div>'+field('gymDayFocus','¿Qué entrenas este día?',routine.name,'Ej. Pecho y tríceps')+'<button class="pri sm" data-gym-focus-save="'+day+'">Guardar día de entrenamiento</button><div class="gym-routine-add"><h4>Agregar ejercicio</h4><div class="biz-field"><label for="gymNewExercise">Nombre del ejercicio</label><input id="gymNewExercise" maxlength="80" placeholder="Ej. Press de banca"></div><div class="biz-form-grid"><div class="biz-field"><label for="gymNewReps">Repeticiones</label><input id="gymNewReps" type="number" min="1" max="100" value="10"></div><div class="biz-field"><label for="gymNewWeight">Peso · kg</label><input id="gymNewWeight" type="number" min="0" step=".25" value="0"></div></div><button class="pri sm" data-gym-ex-add="'+day+'">Agregar a '+day+'</button></div><div class="gym-routine-exercises"><h4>Ejercicios de '+day+'</h4>'+(exHtml||'<div class="gym-empty"><p>Aún no hay ejercicios.</p><small>Agrega el primero para completar tu rutina.</small></div>')+'</div>'));
+  const allExercises=allRoutines.flatMap(x=>Array.isArray(x.exercises)?x.exercises:[]),updates=allExercises.reduce((n,x)=>n+(Array.isArray(x.history)?x.history.length:0),0),scheduled=allRoutines.filter(x=>(x.name||'').trim()||(x.exercises||[]).length).length;
+  const progress='<div class="gym-routine-summary"><span><b>'+scheduled+'</b> días planificados</span><i></i><span><b>'+allExercises.length+'</b> ejercicios</span><i></i><span><b>'+updates+'</b> registros</span></div>';
+  const exHtml=exercises.map(x=>{const h=Array.isArray(x.history)?x.history:[],last=h[h.length-1]||{};return '<article class="gym-ex-row"><div class="gym-ex-main"><b>'+esc(x.name)+'</b><span>'+esc(last.reps??x.reps??'—')+' reps <i>·</i> '+esc(last.weight??x.weight??0)+' kg</span></div><button class="gym-ex-update" data-gym-edit-ex="'+esc(x.id)+'">Actualizar</button><button class="gym-ex-delete" data-gym-ex-remove="'+esc(day)+'|'+esc(x.id)+'" aria-label="Eliminar '+esc(x.name)+'">×</button><div class="gym-edit-ex-fields" data-gym-edit-fields="'+esc(x.id)+'" hidden><div class="gym-edit-grid"><label>Repeticiones<input type="number" min="1" max="100" data-gym-reps="'+esc(x.id)+'" value="'+esc(last.reps??x.reps??10)+'"></label><label>Peso (kg)<input type="number" min="0" step=".25" data-gym-weight="'+esc(x.id)+'" value="'+esc(last.weight??x.weight??0)+'"></label></div><button class="pri sm" data-gym-update="'+esc(day)+'|'+esc(x.id)+'">Guardar marca</button></div>'+(h.length>1?'<details class="gym-history"><summary>Historial ('+h.length+')</summary>'+h.slice().reverse().map(v=>'<div><span>'+new Date(v.at).toLocaleDateString('es-GT',{day:'numeric',month:'short',year:'numeric'})+'</span><b>'+esc(v.reps)+' reps · '+esc(v.weight)+' kg</b></div>').join('')+'</details>':'')+'</article>'}).join('');
+  const days=GYM_DAYS.map((x,i)=>{const r=allRoutines.find(v=>v.day===x),active=!!(r&&((r.name||'').trim()||(r.exercises||[]).length));return '<button class="'+(day===x?'selected':'')+'" data-gym-day-select="'+x+'"><span>'+['L','M','X','J','V','S','D'][i]+'</span><small>'+x.slice(0,2)+'</small>'+(active?'<i></i>':'')+'</button>'}).join('');
+  return page('GymRat',back+'<section class="gym-routine-page"><header class="gym-routine-heading"><small>02 · ENTRENAMIENTO</small><h2>Mi semana</h2><p>Organiza cada día y registra tus marcas.</p></header>'+progress+'<nav class="gym-day-picker">'+days+'</nav><div class="gym-routine-current"><div class="gym-routine-day-heading"><div><small>DÍA SELECCIONADO</small><h3>'+day+'</h3></div><span>'+exercises.length+' ejercicios</span></div><div class="gym-focus-field"><label for="gymDayFocus">Enfoque del entrenamiento</label><input id="gymDayFocus" value="'+esc(routine.name||'')+'" placeholder="Ej. Pecho y tríceps"><button data-gym-focus-save="'+day+'">Guardar</button></div><div class="gym-routine-exercises"><div class="gym-list-heading"><h4>Ejercicios</h4><span>'+exercises.length+'</span></div>'+(exHtml||'<p class="gym-routine-empty">Todavía no agregas ejercicios a este día.</p>')+'</div><details class="gym-add-details"><summary><span>＋</span> Agregar ejercicio</summary><div class="gym-add-content"><label>Nombre del ejercicio<input id="gymNewExercise" maxlength="80" placeholder="Ej. Press de banca"></label><div class="gym-edit-grid"><label>Repeticiones<input id="gymNewReps" type="number" min="1" max="100" value="10"></label><label>Peso (kg)<input id="gymNewWeight" type="number" min="0" step=".25" value="0"></label></div><button class="pri sm" data-gym-ex-add="'+day+'">Agregar ejercicio</button></div></details></div></section>');
  }
  if(section==='reminders'){
   const interval=profile.reminderEvery||7,intensity=S.gymSelectedIntensity||profile.reminderIntensity||'leve';
