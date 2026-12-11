@@ -716,7 +716,6 @@ const SPACE_PROFILES={
 Estudiante:{id:'estudiante',symbol:'✦',desc:'Materias, entregas y progreso académico.',taskLabel:'Entregas y actividades',taskPlaceholder:'Ej. Estudiar para el parcial',metricPlaceholder:'Ej. Matemáticas',valueLabel:'Avance actual',unit:'%'},
 Emprendedor:{id:'emprendedor',symbol:'✧',desc:'Proyectos, clientes y objetivos de tu negocio.',taskLabel:'Acciones del negocio',taskPlaceholder:'Ej. Contactar a 3 clientes',metricPlaceholder:'Ej. Ventas de la semana',valueLabel:'Resultado actual',unit:''},
 Empresario:{id:'empresario',symbol:'✦',desc:'Objetivos, proyectos e indicadores de gestión.',taskLabel:'Acciones estratégicas',taskPlaceholder:'Ej. Revisar resultados del mes',metricPlaceholder:'Ej. Ingresos mensuales',valueLabel:'Valor actual',unit:''},
-Trabajador:{id:'trabajador',symbol:'✧',desc:'Turnos, responsabilidades y metas personales.',taskLabel:'Tareas y responsabilidades',taskPlaceholder:'Ej. Preparar reporte',metricPlaceholder:'Ej. Días de puntualidad',valueLabel:'Progreso',unit:'días'},
 GymRat:{id:'gymrat',symbol:'✦',desc:'Rutinas, ejercicios y evolución física.',taskLabel:'Rutina y ejercicios',taskPlaceholder:'Ej. Entrenamiento de pierna',metricPlaceholder:'Ej. Peso en sentadilla',valueLabel:'Marca actual',unit:'kg'},
 Runner:{id:'runner',symbol:'✧',desc:'Entrenamientos, distancias y marcas personales.',taskLabel:'Entrenamientos',taskPlaceholder:'Ej. Carrera suave',metricPlaceholder:'Ej. Distancia semanal',valueLabel:'Resultado actual',unit:'km'}
 };
@@ -1018,7 +1017,7 @@ const listSel=(id='tl',allowCreate=false)=>`<div class="todo-field"><label for="
 
 /* ---------- motor de objetivos NOVA ---------- */
 const OBJECTIVE_STORE='nova_objectives_workspace_v1';
-const OBJECTIVE_PROFILES=['Personal','Estudiante','Emprendedor','Empresario','Trabajador','GymRat','Runner'];
+const OBJECTIVE_PROFILES=['Personal','Estudiante','Emprendedor','Empresario','GymRat','Runner'];
 function readObjectives(){try{const x=JSON.parse(localStorage.getItem(OBJECTIVE_STORE)||'[]');return Array.isArray(x)?x:[]}catch(_){return []}}
 function writeObjectives(x){try{localStorage.setItem(OBJECTIVE_STORE,JSON.stringify(x));return true}catch(e){console.error(e);notify('No se pudo guardar el objetivo en este dispositivo.');return false}}
 function objectiveProgress(g){if(Number(g.target)>0)return Math.max(0,Math.min(100,Math.round((Number(g.current)||0)/Number(g.target)*100)));const a=g.actions||[],done=a.filter(x=>x.done).length;return a.length?Math.round(done/a.length*100):0}
@@ -1027,7 +1026,6 @@ Personal:['Definir cuándo y dónde empezar','Completar una primera sesión','Re
 Estudiante:['Dividir el tema en partes pequeñas','Completar una sesión de estudio','Hacer un repaso breve'],
 Emprendedor:['Definir el siguiente entregable','Realizar una acción para conseguir clientes','Revisar costos y resultados'],
 Empresario:['Definir el indicador principal','Revisar el resultado actual','Elegir una acción de mejora'],
-Trabajador:['Identificar el siguiente paso profesional','Reservar tiempo para desarrollarlo','Revisar el avance semanal'],
 GymRat:['Definir la rutina de esta semana','Completar la primera sesión','Registrar el rendimiento'],
 Runner:['Definir el entrenamiento inicial','Completar una sesión suave','Registrar distancia y tiempo']
 };return [first,...(map[profile]||map.Personal)].filter(Boolean).map((title,i)=>({id:uuid(),title,done:false,order:i+1}))}
@@ -1151,7 +1149,6 @@ Personal:{intro:'Define qué quieres cambiar y los pasos que te acercarán a ell
 Estudiante:{intro:'Organiza una materia o meta académica por sesiones y entregas.',metric:true,label:'Sesiones que quiero completar',unit:'sesiones',placeholder:'Ej. 12'},
 Emprendedor:{intro:'Enfócate en un resultado concreto de tu negocio.',metric:true,label:'Resultado que quiero alcanzar',unitEditable:true,placeholder:'Ej. 10'},
 Empresario:{intro:'Define el indicador que quieres mejorar en tu empresa.',metric:true,label:'Indicador objetivo',unitEditable:true,placeholder:'Ej. 5000'},
-Trabajador:{intro:'Organiza una meta profesional en acciones concretas.',metric:false},
 GymRat:{intro:'Registra tu progreso físico con la medida que realmente importa.',metric:true,label:'Marca que quiero alcanzar',unitOptions:['kg','repeticiones','sesiones','minutos'],placeholder:'Ej. 80'},
 Runner:{intro:'Planifica tus entrenamientos y mide distancia o tiempo.',metric:true,label:'Distancia objetivo',unit:'km',placeholder:'Ej. 5'}
 };
@@ -1416,7 +1413,7 @@ document.addEventListener('click',async e=>{
   if(D.go)return go(D.go,!!t.closest('nav'));
   if(D.day){S.day=D.day;return go('day')}
   if(D.ol!==undefined){S.cur=+D.ol;return go('list')}
-  if(D.done){const x=S.todos.find(i=>i.id===D.done);if(!x)return;x.done=!x.done;keep();await saveTodo(x);return}
+  if(D.done){const x=S.todos.find(i=>i.id===D.done);if(!x)return;x.done=!x.done;if(x.empType){const d=empresarioData();if(x.empType==='followup'){const p=d.projects.find(v=>v.id===x.empProjectId),f=p?.followups?.find(v=>v.id===x.empRecordId);if(f){f.done=x.done;f.status=x.done?'Completado':'Pendiente'}}else if(x.empType==='task'){const t=d.workTasks.find(v=>v.id===x.empRecordId);if(t)t.status=x.done?'Completado':'Pendiente'}else if(x.empType==='meeting'){const m=d.meetings.find(v=>v.id===x.empRecordId);if(m)m.status=x.done?'Finalizada':'Programada'}saveEmpresario(d)}keep();await saveTodo(x);return}
   if(D.del){S.todos=S.todos.filter(i=>i.id!==D.del);keep();await deleteTodo(D.del);return}
   if(D.pfilter){S.planFilter=S.planFilter===D.pfilter?'':D.pfilter;return keep()}
   if(D.organize){S.planMode=D.organize;return keep()}
