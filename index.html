@@ -739,6 +739,15 @@ nav svg{width:22px;height:22px}
 }
 @media(min-width:1200px){#app{max-width:1180px}}
 
+/* Student space refresh */
+.student-level{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0;padding:11px 13px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.student-level label{font-size:12px;color:var(--mut);font-weight:600}.student-level select{flex:1;min-width:140px;max-width:240px;margin:0;padding:7px 4px;border:0;background:transparent;color:var(--fg);font-size:13px}.student-level-save{border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:var(--bg);color:var(--fg);font-size:11px}
+.student-next{padding:19px;border:1px solid var(--line);border-radius:19px;background:var(--card);margin:16px 0}.student-kicker{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--mut);margin-bottom:11px}.student-next>b{display:block;font-size:19px;line-height:1.3}.student-next p{font-size:13px;line-height:1.5;color:var(--mut);margin:7px 0 14px}
+.student-overview{margin:12px 0 20px}.student-overview>div{display:block;padding:13px 15px}.student-overview b{font-size:23px;display:block}.student-overview small{display:block;margin-top:3px}
+.student-actions{display:grid;gap:9px}.student-action{display:grid;grid-template-columns:34px 1fr 18px;grid-template-rows:auto auto;align-items:center;column-gap:10px;text-align:left;padding:15px;border:1px solid var(--line);border-radius:16px;background:transparent;color:var(--fg)}.student-action>span{grid-row:1/3;color:var(--mut);font-size:11px;font-weight:700}.student-action>b{font-size:14px}.student-action>small{font-size:12px;color:var(--mut);margin-top:4px}.student-action>i{grid-column:3;grid-row:1/3;font-style:normal;color:var(--mut)}
+.student-upcoming{display:grid;gap:5px;padding:14px 2px;margin-top:18px;border-top:1px solid var(--line)}.student-upcoming small{font-size:10px;letter-spacing:.1em;color:var(--mut);font-weight:700}.student-upcoming b{font-size:14px}.student-upcoming span,.student-footnote{font-size:12px;color:var(--mut)}.student-footnote{margin-top:18px;line-height:1.5}
+@media(max-width:560px){.student-overview{grid-template-columns:repeat(2,minmax(0,1fr))}.student-level select{max-width:none}.student-action{padding:14px}.student-task{align-items:flex-start}.student-check{margin-top:1px}}
+
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -833,8 +842,13 @@ function studentSetupView(){
  const panel=(kicker,title,lead,body)=>back+'<section class="biz-panel"><div class="gym-section-kicker">'+kicker+'</div><h3>'+title+'</h3><p class="biz-muted lead">'+lead+'</p>'+body+'</section>';
  const field=(id,label,value='',placeholder='',type='text')=>'<div class="biz-field"><label for="'+id+'">'+label+'</label><input id="'+id+'" type="'+type+'" value="'+esc(value)+'" placeholder="'+esc(placeholder)+'"></div>';
  if(section==='home'){
-  const pending=d.studentTasks.filter(x=>!x.done).length,upcoming=d.exams.filter(x=>new Date(x.examDate+'T23:59:59')>=new Date()).length;
-  return page('Estudiante','<p class="biz-intro">Organiza tus entregas, prepárate para tus exámenes y avanza sin dejar todo para el último momento.</p>'+profileGuidanceBlock('Estudiante')+'<div class="student-overview"><div><b>'+pending+'</b><small>Tareas pendientes</small></div><div><b>'+upcoming+'</b><small>Exámenes próximos</small></div></div><div class="biz-menu"><button class="biz-tile" data-student-section="tasks"><span class="biz-symbol">▤</span><b>Tareas o proyectos por entregar</b><small>Organiza entregas, fechas y avances.</small></button><button class="biz-tile" data-student-section="exams"><span class="biz-symbol">✎</span><b>Exámenes</b><small>Planifica tus sesiones y prepara cada parcial.</small></button></div>');
+  const pending=d.studentTasks.filter(x=>!x.done).length;
+  const todayKey=key(new Date());
+  const nextTask=d.studentTasks.filter(x=>!x.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'))[0];
+  const dueToday=d.studentTasks.filter(x=>!x.done&&x.due===todayKey).length;
+  const nextExam=d.exams.filter(x=>x.examDate>=todayKey).sort((a,b)=>a.examDate.localeCompare(b.examDate))[0];
+  const level=d.studentLevel||'secundaria';
+  return page('Estudiante','<p class="biz-intro">Un paso a la vez. Aquí tienes claro qué hacer y cómo avanzar.</p><div class="student-level"><label for="studentLevel">Estoy estudiando</label><select id="studentLevel"><option value="primaria" '+(level==='primaria'?'selected':'')+'>Primaria</option><option value="secundaria" '+(level==='secundaria'?'selected':'')+'>Básicos y diversificado</option><option value="universidad" '+(level==='universidad'?'selected':'')+'>Universidad</option></select><button class="student-level-save" data-student-level-save>Guardar</button></div><section class="student-next"><div class="student-kicker">TU SIGUIENTE PASO</div>'+(nextTask?'<b>'+esc(nextTask.title)+'</b><p>'+esc(nextTask.subject||'Actividad')+' · '+(nextTask.due?fmtD(nextTask.due):'Sin fecha')+'</p><button class="pri sm" data-student-section="tasks">Ver mis entregas</button>':'<b>¿Qué necesitas hacer?</b><p>Agrega tu primera tarea o proyecto.</p><button class="pri sm" data-student-section="tasks">Agregar una entrega</button>')+'</section><div class="student-overview"><div><b>'+pending+'</b><small>Por terminar</small></div><div><b>'+dueToday+'</b><small>Para hoy</small></div></div><div class="student-actions"><button class="student-action" data-student-section="tasks"><span>01</span><b>Entregas y tareas</b><small>Trabajos, deberes y proyectos.</small><i>→</i></button><button class="student-action" data-student-section="exams"><span>02</span><b>Prepararme para un examen</b><small>Divide el estudio en partes pequeñas.</small><i>→</i></button></div>'+(nextExam?'<div class="student-upcoming"><small>PRÓXIMO EXAMEN</small><b>'+esc(nextExam.name)+'</b><span>'+esc(nextExam.subject)+' · '+fmtD(nextExam.examDate)+'</span></div>':'<p class="student-footnote">No necesitas organizar todo hoy. Empieza con lo próximo.</p>'));
  }
  if(section==='tasks'){
   const rows=d.studentTasks.map(x=>'<article class="student-task '+(x.done?'done':'')+'"><button class="student-check '+(x.done?'on':'')+'" data-student-task-done="'+esc(x.id)+'" aria-label="Cambiar estado">'+(x.done?'✓':'')+'</button><div class="student-task-info"><b>'+esc(x.title)+'</b><small>'+esc(x.subject||'Sin materia')+' · '+(x.due?fmtD(x.due):'Sin fecha')+(x.time?' · '+esc(x.time):'')+'</small>'+(x.description?'<p>'+esc(x.description)+'</p>':'')+'</div><button class="x" data-student-task-del="'+esc(x.id)+'" aria-label="Eliminar tarea">×</button></article>').join('');
@@ -1541,6 +1555,7 @@ document.addEventListener('click',async e=>{
     const d=runnerData(),time=$('#runnerReminderTime')?.value||'18:00';d.runnerSettings=d.runnerSettings||{};d.runnerSettings.time=time;d.runnerSettings.intensity=S.runnerIntensity||d.runnerSettings.intensity||'moderado';d.runnerSettings.lastReminderDate='';d.runnerSettings.lastReminderAt=0;saveSpaceData('runner',d);startSpaceReminderLoop();return notify('Recordatorios de Runner guardados.');
   }
   if(has('data-runner-notify')){const ok=await enableSpaceNotifications();if(ok)startSpaceReminderLoop();return}
+  if(has('data-student-level-save')){const d=studentData();d.studentLevel=$('#studentLevel')?.value||'secundaria';studentSave(d);return notify('Nivel de estudio guardado.');}
   if(D.studentSection!==undefined){S.studentSection=D.studentSection;S.studentExamId=null;return keep()}
   if(D.studentExamOpen){S.studentExamId=D.studentExamOpen;return keep()}
   if(has('data-student-exam-back')){S.studentExamId=null;return keep()}
