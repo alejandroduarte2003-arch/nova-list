@@ -1086,16 +1086,16 @@ const listSel=(id='tl',allowCreate=false)=>`<div class="todo-field"><label for="
 /* ---------- motor de objetivos NOVA ---------- */
 const OBJECTIVE_STORE='nova_objectives_workspace_v1';
 const OBJECTIVE_PROFILES=['Personal','Estudiante','Emprendedor','Empresario','GymRat','Runner'];
-function readObjectives(){try{const x=JSON.parse(localStorage.getItem(OBJECTIVE_STORE)||'[]');if(!Array.isArray(x))return [];let migrated=false;const normalized=x.map(g=>{if(!g||g.status==='completed')return g;const actions=Array.isArray(g.actions)?g.actions:[];if(actions.length>=3)return g;const profile=OBJECTIVE_PROFILES.includes(g.profile)?g.profile:'Personal';const template=objectiveSteps(profile,g.firstStep||actions[0]?.title||'Define el primer paso');const extra=template.slice(actions.length);if(!extra.length)return g;migrated=true;return {...g,profile,actions:[...actions,...extra]}});if(migrated)localStorage.setItem(OBJECTIVE_STORE,JSON.stringify(normalized));return normalized}catch(_){return []}}
+function readObjectives(){try{const x=JSON.parse(localStorage.getItem(OBJECTIVE_STORE)||'[]');return Array.isArray(x)?x:[]}catch(_){return []}}
 function writeObjectives(x){try{localStorage.setItem(OBJECTIVE_STORE,JSON.stringify(x));return true}catch(e){console.error(e);notify('No se pudo guardar el objetivo en este dispositivo.');return false}}
 function objectiveProgress(g){if(Number(g.target)>0)return Math.max(0,Math.min(100,Math.round((Number(g.current)||0)/Number(g.target)*100)));const a=g.actions||[],done=a.filter(x=>x.done).length;return a.length?Math.round(done/a.length*100):0}
 function objectiveSteps(profile,first){const map={
-Personal:['Elegir cuándo y dónde empezar','Preparar lo necesario para hacerlo fácil','Completar una primera sesión breve y registrar cómo fue'],
-Estudiante:['Dividir el tema en una parte pequeña','Estudiar esa parte y practicar sin mirar apuntes','Resolver dudas y hacer un repaso corto'],
-Emprendedor:['Definir el resultado más cercano','Hablar con una persona que podría ser cliente','Registrar lo aprendido y decidir el siguiente experimento'],
-Empresario:['Elegir un indicador importante','Detectar una mejora pequeña que pueda influir en él','Aplicar la mejora y revisar el resultado'],
-GymRat:['Elegir los días de entrenamiento posibles','Preparar una rutina inicial adecuada a tu nivel','Completar la primera sesión y registrar cómo te fue'],
-Runner:['Definir una distancia inicial realista','Planificar una salida suave con descanso suficiente','Completar la salida y registrar distancia y sensaciones']
+Personal:['Elegir cuándo y dónde empezar','Completar una sesión breve'],
+Estudiante:['Dividir el tema en una parte pequeña','Completar una sesión de estudio'],
+Emprendedor:['Definir el resultado más cercano','Realizar una acción para hablar con un posible cliente'],
+Empresario:['Elegir un indicador importante','Aplicar una mejora pequeña y medir el resultado'],
+GymRat:['Elegir los días de entrenamiento posibles','Completar la primera sesión planificada'],
+Runner:['Definir una distancia inicial realista','Completar una salida suave y registrar el resultado']
 };return [first,...(map[profile]||map.Personal)].filter(Boolean).map((title,i)=>({id:uuid(),title,done:false,order:i+1}))}
 function objectivesHomeBlock(){
  const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),next=active.flatMap(g=>(g.actions||[]).filter(a=>!a.done).map(a=>({g,a}))).slice(0,1),total=active.length,done=all.filter(g=>g.status==='completed').length;
