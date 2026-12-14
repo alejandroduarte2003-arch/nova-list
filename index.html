@@ -890,6 +890,7 @@ nav svg{width:22px;height:22px}
 <nav aria-label="Principal">
   <span class="nav-liquid" aria-hidden="true"></span>
   <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Inicio</button>
+  <button data-go="lists" class="premium-nav-shortcut" hidden aria-label="Listas y espacios" title="Listas y espacios"><svg viewBox="0 0 24 24"><path d="M5 3.5h12a2 2 0 0 1 2 2V21H7a2 2 0 0 1-2-2z"/><path d="M5 6H4a1 1 0 0 0-1 1v12a2 2 0 0 0 2 2h2"/><path d="M9 9h2l1 1 2-2"/><path d="M9 14h2l1 1 2-2"/><path d="M16 9h1M16 14h1"/></svg>Listas</button>
   <button data-go="notes"><svg viewBox="0 0 24 24"><path d="M5 4h14v10l-5 6H5z"/><path d="M14 20v-6h5"/><path d="M8 9h8M8 13h4"/></svg>Notas rápidas</button>
   <button data-go="new"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6Q12 12 18 12Q12 12 12 18Q12 12 6 12Q12 12 12 6Z"/></svg>Nuevo to-do</button>
   <button data-go="plan"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L15 6l3 3L8 19z"/><path d="M13 8l3 3"/><path d="M19.5 2l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" stroke-width="1.2"/></svg>Planificador</button>
@@ -1622,7 +1623,9 @@ function render(anim){
   try{$('#app').innerHTML=(V[S.view]||V.home)();collapseEntryForms($('#app'));window.scrollTo(0,0);if(anim){const a=$('#app');a.classList.remove('in');void a.offsetWidth;a.classList.add('in')}}
   catch(e){console.error('RENDER:',e);$('#app').innerHTML='<div style="padding-top:60px;text-align:center"><h2>Nova-List</h2><p style="color:var(--mut);margin-top:12px">Ocurrió un problema al cargar la interfaz.</p><button class="pri" style="margin-top:24px" onclick="location.reload()">Recargar</button></div>'}
   applyNavOrder();
-  const grp={home:'home',notes:'notes',ws:'notes',new:'new',plan:'plan'}[S.view];
+  const premiumNav=document.querySelector('nav .premium-nav-shortcut');
+  if(premiumNav){premiumNav.hidden=getSelectedSpaces().length===0;const homeBtn=document.querySelector('nav button[data-go="home"]');if(!premiumNav.hidden&&homeBtn)homeBtn.after(premiumNav);}
+  const grp={home:'home',notes:'notes',ws:'notes',new:'new',plan:'plan',lists:'lists',space:'lists',list:'lists'}[S.view];
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===grp));
   const nav=document.querySelector('nav'),liquid=nav?.querySelector('.nav-liquid');
   if(nav&&liquid){const active=nav.querySelector('button.on');if(active)moveNavLiquid(active,false)}
@@ -2098,8 +2101,9 @@ document.addEventListener('pointercancel',e=>{if(!dragPanel)return;const w=dragP
 /* Ordenar iconos de la barra inferior manteniendo pulsado y arrastrando */
 function applyNavOrder(){
   const nav=document.querySelector('nav');if(!nav||!S.navOrder)return;
-  const buttons=Array.from(nav.querySelectorAll('button[data-go]'));
+  const buttons=Array.from(nav.querySelectorAll('button[data-go]:not(.premium-nav-shortcut)'));
   S.navOrder.forEach(k=>{const b=buttons.find(x=>x.dataset.go===k);if(b)nav.appendChild(b)});
+  const premium=nav.querySelector('.premium-nav-shortcut'),home=nav.querySelector('button[data-go="home"]');if(premium&&!premium.hidden&&home)home.after(premium);
 }
 let navPress=null,navDragBtn=null,navDragStartX=0,navDidDrag=false,navSuppressClick=false;
 const mainNav=document.querySelector('nav');
@@ -2111,7 +2115,7 @@ function clearNavDrag(){
 }
 if(mainNav){
   mainNav.addEventListener('pointerdown',e=>{
-    const b=e.target.closest('button[data-go]');if(!b)return;
+    const b=e.target.closest('button[data-go]');if(!b||b.classList.contains('premium-nav-shortcut'))return;
     navPress={button:b,x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
       navDragBtn=b;navDragStartX=e.clientX;navDidDrag=false;mainNav.classList.add('nav-editing');b.classList.add('nav-dragging');
       if(navigator.vibrate)navigator.vibrate(10);
