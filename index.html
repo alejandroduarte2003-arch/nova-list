@@ -2094,6 +2094,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <div class="auth-divider">o con correo electrónico</div>
 <form id="emailAuthForm" class="email-auth-form"><input id="authEmail" type="email" autocomplete="email" placeholder="Correo electrónico" required><input id="authPassword" type="password" autocomplete="current-password" minlength="8" placeholder="Contraseña (mínimo 8 caracteres)" required><button class="pri" id="emailAuthSubmit" type="submit">Iniciar sesión</button></form>
 <button class="authother" id="authModeToggle" type="button" data-auth-mode="signup">¿No tienes cuenta? Crear cuenta</button>
+<button class="authother" id="authForgot" type="button">Olvidé mi contraseña</button>
 <button class="authother" id="googleOther" type="button">Iniciar sesión con otra cuenta de Google</button>
 <p class="authsmall">Puedes usar cualquier correo válido. La contraseña es opcional si prefieres continuar con Google.</p><p id="authFeedback" class="auth-feedback" role="status" aria-live="polite"></p>
 </div></div><div id="app"></div>
@@ -3176,6 +3177,7 @@ document.addEventListener('click',async e=>{
   if(t.id==='googleLogin')return signInWithGoogle(false);
   if(t.id==='googleOther')return signInWithGoogle(true);
   if(t.id==='authModeToggle')return setEmailAuthMode(D['authMode']);
+  if(t.id==='authForgot')return forgotPassword();
   if(has('data-password-action'))return setOrChangePassword();
   if(has('data-forgot-password'))return forgotPassword();
   if(has('data-logout'))return signOut();
