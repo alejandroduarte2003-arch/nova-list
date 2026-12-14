@@ -213,6 +213,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .wbody .r{display:flex;justify-content:space-between;gap:6px}.wbody em{font-style:normal;color:var(--mut)}
 .wbody.wl{box-sizing:border-box;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-height:72px;font-size:clamp(18px,5vw,22px);font-weight:600;letter-spacing:-.02em}.wbody.wl>span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}.wbody.wl>em{margin-left:4px}.wbody.wl>em{flex:0 0 auto;min-width:1.45em;text-align:center;padding:2px 0;line-height:1.2;font-size:.78em;font-weight:650}
 .wdg .n2t{margin:0 0 14px 18px}.w-clock{font-size:32px;font-weight:800;letter-spacing:-.04em}.w-caption{font-size:12px;color:var(--mut);line-height:1.45}.wstat{font-size:28px;font-weight:800}.w-tip{font-size:13px;line-height:1.5}.w-add{margin-top:18px}
+.space-focus-widget{min-height:104px;display:grid;grid-template-columns:46px minmax(0,1fr) 16px;align-items:center;gap:12px;box-sizing:border-box}
+.space-focus-icon{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--gb);color:var(--fg)}
+.space-focus-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.space-focus-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.space-focus-copy b{font-size:14px;line-height:1.25}
+.space-focus-copy small{font-size:11px;line-height:1.4;color:var(--mut);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.space-focus-arrow{font-size:23px;color:var(--mut);justify-self:end}
+.space-widget-picker-label{padding:14px 4px 5px;font-size:9px;letter-spacing:.14em;font-weight:800;color:var(--mut)}
 .w-clock{font-size:32px;font-weight:800;letter-spacing:-.04em}.w-caption{font-size:12px;color:var(--mut);line-height:1.45}.wstat{font-size:28px;font-weight:800}.w-tip{font-size:13px;line-height:1.5}.w-add{margin-top:18px}
 .edbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;font-size:13px;color:var(--mut);font-weight:600}
 .edbar div{display:flex;gap:8px}
@@ -2586,7 +2594,13 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
    agenda:()=>{const list=S.todos.filter(t=>!t.done&&t.due).sort((a,b)=>(a.due+(a.time||'99')).localeCompare(b.due+(b.time||'99'))).slice(0,4);return `<div class="wbody"><div class="h"><span>Agenda próxima</span><button class="n2t" data-go="plan">Ver planificador</button></div>${list.length?list.map(t=>`<div class="r"><span>${esc(t.title)}</span><em>${fmtD(t.due)}${t.time?' · '+esc(t.time):''}</em></div>`).join(''):'<span class="w-caption">No tienes actividades pendientes con fecha.</span>'}<button class="n2t" data-go="new">+ Agregar actividad</button></div>`},
    goals:()=>{if(!S.isPremium)return W.stats();const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),done=all.filter(g=>g.status==='completed');return `<button class="wbody" data-go="novaMetas"><span class="h"><span>Objetivos</span><em>${active.length} activos</em></span><strong class="wstat">${done.length} cumplidos</strong><span class="w-caption">${active.length?active.slice(0,2).map(g=>esc(g.title)).join(' · '):'Define un objetivo para comenzar.'}</span></button>`},
    spaces:()=>{if(!S.isPremium)return W.quick();const selected=getSelectedSpaces();return `<div class="wbody"><div class="h"><span>Mis espacios Premium</span><em>${selected.length}</em></div>${selected.length?selected.map(n=>{const p=SPACE_PROFILES[n];return `<button class="r" data-open-space="${p.id}"><span>${esc(n)}</span><em>Abrir ›</em></button>`}).join(''):'<span class="w-caption">Personaliza tus espacios para comenzar.</span>'}<button class="n2t" data-premium-beta>Personalizar espacios</button></div>`},
-   quick:()=>`<button class="wbody" data-go="new"><span class="h">Captura rápida</span><strong class="wstat">+ Nueva tarea</strong><span class="w-caption">Agrega una acción sin salir del Inicio.</span></button>`
+   quick:()=>`<button class="wbody" data-go="new"><span class="h">Captura rápida</span><strong class="wstat">+ Nueva tarea</strong><span class="w-caption">Agrega una acción sin salir del Inicio.</span></button>`,
+   space:w=>{const [id,section='home']=String(w.id||'').split(':');const name=Object.keys(SPACE_PROFILES).find(n=>SPACE_PROFILES[n].id===id);if(!name||!getSelectedSpaces().includes(name))return '';const d=getSpaceData(id);let title=name,detail=SPACE_PROFILES[name].desc,icon='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18v12M14 13v22M20 20v8M28 20v8M34 13v22M40 18v12M20 24h8"/></svg>';
+     if(id==='gymrat'&&section==='routine'){const day=GYM_DAYS[(new Date().getDay()+6)%7],routine=(d.routines||[]).find(x=>x.day===day),count=(routine?.exercises||[]).length;title='Entrenamiento de hoy';detail=routine?.rest?'Hoy toca recuperación':(routine?.name||'Rutina por definir')+' · '+count+' ejercicios';}
+     else if(id==='gymrat'&&section==='supplements'){const list=(d.supplements||[]).slice().sort((a,b)=>String(a.time||'99:99').localeCompare(String(b.time||'99:99'))),next=list.find(x=>String(x.time||'')>=new Date().toTimeString().slice(0,5))||list[0];title='Suplementos';detail=list.length?list.length+' registrados'+(next?' · Próxima toma '+next.time:''):'Registra tus suplementos y horarios';icon='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 7h10M21 7v7l-9 15a8 8 0 0 0 7 12h10a8 8 0 0 0 7-12l-9-15V7"/><path d="M16 29h16M19 35h10"/><path d="M24 20c-3 3-3 5 0 7 3-2 3-4 0-7Z"/></svg>';}
+     else if(id==='gymrat'){detail='Rutinas, ejercicios y progreso';}
+     else{const pending=(d.tasks||[]).filter(x=>!x.done).length;detail=pending+' pendientes · '+SPACE_PROFILES[name].desc;}
+     return `<button class="wbody space-focus-widget" data-open-space-widget="${esc(w.id)}"><span class="space-focus-icon">${icon}</span><span class="space-focus-copy"><b>${esc(title)}</b><small>${esc(detail)}</small></span><span class="space-focus-arrow" aria-hidden="true">›</span></button>`}
   };
   W.note=w=>{const n=S.notes.find(x=>x.id===w.id);if(!n)return '';const l=noteLines(n);
     return `<button class="wbody" data-wk="${esc(n.id)}"><span class="h"><span>${esc(l[0]||'Nota')}</span><span aria-hidden="true">›</span></span><span class="w-txt">${esc(l.slice(1).join('\n'))}</span></button>`};
@@ -2598,10 +2612,12 @@ home:()=>{const ed=S.edit,o=overdue().length,hl=homeLists(),bd=o?`<span class="b
     ${more.map(x=>`<span class="w-caption">• ${esc(x.title)}</span>`).join('')}</div>`};
   const ctl=i=>`<div class="wctl"><button data-wsz="${i}" aria-label="Expandir o reducir panel" title="Expandir o reducir">⤢</button><button data-wremove="${i}" aria-label="Quitar panel" title="Quitar panel">×</button></div>`;
   const available=S.isPremium?[['cal','Calendario'],['agenda','Agenda próxima'],['goals','Objetivos'],['spaces','Espacios Premium'],['quick','Captura rápida'],['lists','Mis listas'],['today','Hoy'],['soon','Próximamente'],['clock','Reloj'],['stats','Estadísticas del día'],['tips','Recomendación del día']]:[['cal','Calendario'],['soon','Próximamente'],['today','Tareas del día'],['lists','Mis listas']];
+  const spaceWidgetChoices=S.isPremium?getSelectedSpaces().flatMap(name=>{const p=SPACE_PROFILES[name];if(!p)return [];return p.id==='gymrat'?[{id:'gymrat:home',label:'GymRat · Resumen'},{id:'gymrat:routine',label:'GymRat · Entrenamiento de hoy'},{id:'gymrat:supplements',label:'GymRat · Suplementos'}]:[{id:p.id+':home',label:'Espacio · '+name}]}):[];
+  const spaceWidgetRows=spaceWidgetChoices.filter(x=>!S.layout.some(w=>w.k==='space'&&w.id===x.id)).map(x=>`<button class="srow" data-addspacewidget="${esc(x.id)}"><span class="srt">${esc(x.label)}</span><i>+</i></button>`).join('');
   const addSheet=S.addPanel?(()=>{const sub=S.addPanel,row=(a,t)=>`<button class="srow" ${a}><span class="srt">${esc(t)}</span><i>+</i></button>`;
     const rows=sub==='note'?S.notes.filter(n=>!S.layout.some(w=>w.k==='note'&&w.id===n.id)).map(n=>row('data-addnote="'+esc(n.id)+'"',noteLines(n)[0]||'Nota vacía')).join('')||'<p class="empty">No hay notas para agregar.</p>'
      :sub==='task'?S.todos.filter(t=>!S.layout.some(w=>w.k==='task'&&w.id===t.id)).map(t=>row('data-addtask="'+esc(t.id)+'"',t.title+' · '+t.list)).join('')||'<p class="empty">No hay tareas para agregar.</p>'
-     :available.filter(([k])=>(S.isPremium||!['goals','spaces'].includes(k))&&!S.layout.some(w=>w.k===k)).map(([k,n])=>`<button class="srow" data-addpanel="${k}">${n}<i>+</i></button>`).join('')+`<button class="srow" data-addpanel-sub="note">Nota rápida<i>›</i></button><button class="srow" data-addpanel-sub="task">Tarea específica<i>›</i></button>`;
+     :available.filter(([k])=>(S.isPremium||!['goals','spaces'].includes(k))&&!S.layout.some(w=>w.k===k)).map(([k,n])=>`<button class="srow" data-addpanel="${k}">${n}<i>+</i></button>`).join('')+(spaceWidgetRows?`<div class="space-widget-picker-label">ACCESOS DIRECTOS A TUS ESPACIOS</div>${spaceWidgetRows}`:'')+`<button class="srow" data-addpanel-sub="note">Nota rápida<i>›</i></button><button class="srow" data-addpanel-sub="task">Tarea específica<i>›</i></button>`;
     return `<button class="sheet-bg" data-addpanel-close aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>${sub===true?'Agregar panel':'Elige '+(sub==='note'?'una nota':'una tarea')}</b>${rows}${sub===true?'':'<button data-addpanel-open>← Volver</button>'}<button data-addpanel-close>Cancelar</button></div>`})():'';
   const ch=S.pickL?`<button class="sheet-bg" data-pickx aria-label="Cerrar"></button><div class="sheet" role="dialog"><b>Elige hasta 5 listas para tu panel (${S.homeIds.length}/5)</b>${S.lists.map(l=>`<button class="srow" data-hl="${esc(l.id)}">${esc(l.name)}<i>${S.homeIds.includes(l.id)?'✓':''}</i></button>`).join('')}<button class="pri" data-pickx>Listo</button></div>`:'';
   return head()+(ed?`<div class="edbar"><span>Mueve y ajusta tus paneles</span><div><button class="gpill" data-hreset>Restablecer</button><button class="gpill" data-hdone>Listo</button></div></div>`:'')
@@ -2889,6 +2905,7 @@ document.addEventListener('click',async e=>{
    if(has('data-emp-gmail')){notify('La conexión con Gmail requiere configurar OAuth de Google. No se ha vinculado ninguna cuenta.');return}
 
    if(has('data-premium-beta')){startPremiumBetaFlow();return}
+  if(D.openSpaceWidget){const [id,section='home']=String(D.openSpaceWidget).split(':');const name=Object.keys(SPACE_PROFILES).find(n=>SPACE_PROFILES[n].id===id);if(!S.isPremium||!name||!getSelectedSpaces().includes(name))return notify('Este espacio ya no está disponible en tu perfil.');S.spaceId=id;S.gymSection=id==='gymrat'?section:'home';if(id==='gymrat')S.gymDay=GYM_DAYS[(new Date().getDay()+6)%7];return go('space')}
   if(D.openSpace){S.spaceId=D.openSpace;return go('space')}
   if(has('data-space-add-task')){const title=($('#spaceTaskTitle')?.value||'').trim();if(!title)return $('#spaceTaskTitle')?.focus();const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const d=getSpaceData(p.id);d.tasks.push({id:uuid(),title,due:$('#spaceTaskDue')?.value||'',done:false,created:Date.now()});saveSpaceData(p.id,d);return keep()}
   if(D.spaceTaskDone){const p=Object.values(SPACE_PROFILES).find(x=>x.id===S.spaceId);if(!p)return;const d=getSpaceData(p.id),x=d.tasks.find(t=>t.id===D.spaceTaskDone);if(!x)return;x.done=!x.done;saveSpaceData(p.id,d);return keep()}
@@ -3008,6 +3025,7 @@ document.addEventListener('click',async e=>{
    if(has('data-addpanel-open')){S.addPanel=true;return keep()}
    if(has('data-addpanel-close')){S.addPanel=false;return keep()}
    if(D.addpanel){if(!S.layout.some(w=>w.k===D.addpanel)&&['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick'].includes(D.addpanel)){S.layout.push({k:D.addpanel,s:['cal','lists'].includes(D.addpanel)?'S':'W'});S.addPanel=false;saveHome();return keep()}}
+   if(D.addspacewidget){if(!S.isPremium)return notify('Los accesos a espacios están disponibles en Premium.');if(!S.layout.some(w=>w.k==='space'&&w.id===D.addspacewidget)){S.layout.push({k:'space',id:D.addspacewidget,s:'W'});saveHome()}S.addPanel=false;return keep()}
    if(D.wremove!==undefined){const w=S.layout[+D.wremove];if(!w)return;S.layout.splice(+D.wremove,1);saveHome();return keep()}
   if(has('data-pickl')){if(!S.homeIds.length)S.homeIds=homeLists().map(l=>l.id);S.pickL=true;return keep()}
   if(has('data-pickx')){S.pickL=false;saveHome();return keep()}
@@ -3157,7 +3175,7 @@ document.addEventListener('pointerup',e=>{if(!px)return;const dx=e.clientX-px.x,
 document.addEventListener('keydown',e=>{if(S.view==='notes'&&S.nview==='book'&&!e.target.matches('input,textarea,select')){if(e.key==='ArrowRight')flip(1);if(e.key==='ArrowLeft')flip(-1)}});
 
 /* ---------- panel personalizable ---------- */
-const BASE=['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick'];
+const BASE=['cal','lists','today','soon','clock','stats','tips','agenda','goals','spaces','quick','space'];
 const wkey=w=>w.id?w.k+':'+w.id:w.k;
 function applySkin(v,save){
   if(!['modern','retro'].includes(v))v='modern';
