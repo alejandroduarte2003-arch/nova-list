@@ -1524,7 +1524,9 @@ const saveTodo=t=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&
 const deleteTodo=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('todos').delete().eq('id',id).eq('user_id',S.user.id))};
 const saveNote=n=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('notes').upsert({id:n.id,user_id:S.user.id,text:n.text}))};
 const deleteNote=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('notes').delete().eq('id',id).eq('user_id',S.user.id))};
-async function saveList(l){if(BETA_LOCAL){if(!l.id)l.id=uuid();saveBetaWorkspace();return true}if(!S.user)return false;const row={user_id:S.user.id,name:l.name,secs:l.secs||[]};if(l.id)row.id=l.id;
+function canCreateList(){return S.tierView!=='free'||S.lists.length<2}
+function listLimitMessage(){notify('En Gratis puedes crear hasta 2 listas. Tus listas actuales se conservan; cambia a Premium para crear más.')}
+async function saveList(l){if(!l.id&&!canCreateList()){listLimitMessage();return false}if(BETA_LOCAL){if(!l.id)l.id=uuid();saveBetaWorkspace();return true}if(!S.user)return false;const row={user_id:S.user.id,name:l.name,secs:l.secs||[]};if(l.id)row.id=l.id;
   const d=await run(sb.from('lists').upsert(row).select().single());if(!d)return false;if(d!==true)l.id=d.id;return true}
 const deleteList=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&id&&run(sb.from('lists').delete().eq('id',id).eq('user_id',S.user.id))};
 
@@ -2310,7 +2312,7 @@ document.addEventListener('click',async e=>{
   }
   if(D.delnote){S.notes=S.notes.filter(i=>i.id!==D.delnote);back();await deleteNote(D.delnote);return}
   if(has('data-newlist')){
-    if(S.tierView==='free'&&(S.tierBaseline?.lists||0)<=2&&S.lists.length>=2)return notify('En Gratis puedes crear hasta 2 listas. Cambia a Premium para crear más.');
+    if(!canCreateList())return listLimitMessage();
     const inp=$('#nl'),v=inp.value.trim();if(!v)return inp.focus();
     if(S.lists.some(l=>l.name.toLowerCase()===v.toLowerCase())){notify('Ya existe una lista con ese nombre.');return inp.focus()}
     const list={name:v,secs:[]};if(!await saveList(list))return;
