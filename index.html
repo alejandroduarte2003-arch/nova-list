@@ -963,7 +963,30 @@ nav svg{width:22px;height:22px}
 .student-grade-panel .student-grade-subject-open small{grid-column:1/-1}
 .student-grade-panel .student-grade-subject-card>.student-grade-status{grid-column:1/-1;font-size:10px}
 .student-grade-panel .student-grade-delete{grid-column:1/-1;justify-self:start;font-size:10px;padding:2px 0}
-.entry-form-disclosure{margin:12px 0;padding:0;border:1px solid var(--line,rgba(128,128,128,.22));border-radius:14px;background:var(--card,transparent);overflow:hidden}.entry-form-disclosure>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:13px 15px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text);user-select:none}.entry-form-disclosure>summary::-webkit-details-marker{display:none}.entry-form-disclosure>summary::after{content:'＋';margin-left:auto;font-size:17px;font-weight:400;opacity:.65}.entry-form-disclosure[open]>summary::after{content:'−'}.entry-form-disclosure[open]>:not(summary){margin-left:14px;margin-right:14px}.entry-form-disclosure[open]>:last-child{margin-bottom:14px}.entry-form-disclosure .biz-form-grid:first-child{margin-top:12px}.entry-form-disclosure .pri{margin-top:12px}</style>
+.entry-form-disclosure{margin:12px 0;padding:0;border:1px solid var(--line,rgba(128,128,128,.22));border-radius:14px;background:var(--card,transparent);overflow:hidden}.entry-form-disclosure>summary{list-style:none;display:flex;align-items:center;gap:9px;padding:13px 15px;cursor:pointer;font-size:13px;font-weight:600;color:var(--text);user-select:none}.entry-form-disclosure>summary::-webkit-details-marker{display:none}.entry-form-disclosure>summary::after{content:'＋';margin-left:auto;font-size:17px;font-weight:400;opacity:.65}.entry-form-disclosure[open]>summary::after{content:'−'}.entry-form-disclosure[open]>:not(summary){margin-left:14px;margin-right:14px}.entry-form-disclosure[open]>:last-child{margin-bottom:14px}.entry-form-disclosure .biz-form-grid:first-child{margin-top:12px}.entry-form-disclosure .pri{margin-top:12px}
+/* GymRat · tarjetas superiores más bajas y rectangulares */
+.gym-dashboard-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px;margin:12px 0}
+.gym-today-card,.gym-month-card{padding:11px 13px;border-radius:15px}
+.gym-today-card{min-height:112px;gap:5px}
+.gym-today-card>b{font-size:clamp(15px,1.8vw,19px)}
+.gym-today-card>span{font-size:10px;line-height:1.3}
+.gym-today-card>i{font-size:10px}
+.gym-month-card{gap:6px;justify-content:flex-start}
+.gym-month-head b{font-size:23px;margin-top:2px}
+.gym-month-progress{height:4px}
+.gym-calendar-week,.gym-calendar-days{gap:3px}
+.gym-cal-day,.gym-cal-empty{aspect-ratio:1.45;border-radius:6px;font-size:9px}
+.gym-calendar-legend{gap:10px;margin-top:2px}
+.gym-calendar-legend span{font-size:8px}
+.gym-month-card>p{font-size:9px;line-height:1.25;margin:0}
+@media(min-width:900px){.gym-dashboard-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:10px}.gym-today-card{min-height:112px}}
+@media(max-width:650px){
+ .gym-dashboard-grid{grid-template-columns:1fr;gap:8px}
+ .gym-today-card{min-height:96px}
+ .gym-month-card{gap:6px}
+ .gym-cal-day,.gym-cal-empty{aspect-ratio:2.1;border-radius:5px}
+}
+</style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
 <body>
