@@ -658,6 +658,47 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .gym-calendar{margin-top:4px}.gym-calendar-week,.gym-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.gym-calendar-week{margin-bottom:5px}.gym-calendar-week small{font-size:9px;color:var(--mut);font-weight:700}.gym-cal-day,.gym-cal-empty{aspect-ratio:1;min-width:0;border-radius:50%;display:grid;place-items:center;font-size:10px}.gym-cal-day{border:1px solid var(--line);color:var(--mut)}.gym-cal-day.today{outline:1px solid var(--fg);outline-offset:2px}.gym-cal-day.trained,.gym-calendar-legend i.trained{background:#d9efdf;border-color:#b7d9c0;color:#205d34}.gym-cal-day.rested,.gym-calendar-legend i.rested{background:#f3e7cf;border-color:#e6d4ad;color:#70552b}.gym-calendar-legend{display:flex;gap:14px;margin-top:10px}.gym-calendar-legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--mut)}.gym-calendar-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.gym-checkin-actions{display:flex;gap:8px;flex:none}.gym-checkin.gym-train{background:#d9efdf;color:#205d34}.gym-checkin.gym-rest{background:#f3e7cf;color:#70552b}.gym-checkin.selected{box-shadow:0 0 0 2px var(--fg);}.gym-checkin-actions .gym-checkin{padding:12px 15px}.gym-checkin-card>div:first-child{flex:1;min-width:0}@media(max-width:430px){.gym-checkin-card{align-items:flex-start;flex-direction:column}.gym-checkin-actions{width:100%}.gym-checkin-actions .gym-checkin{flex:1}}
 
 
+
+/* GymRat · dashboard más compacto */
+.gym-dashboard-grid{gap:9px;margin:12px 0}
+.gym-today-card,.gym-month-card{padding:13px;border-radius:17px}
+.gym-today-card{gap:6px;min-height:148px}
+.gym-today-card>b{font-size:clamp(16px,2vw,21px)}
+.gym-today-card>span{font-size:11px;line-height:1.35}
+.gym-month-card{gap:9px}
+.gym-month-head b{font-size:25px;margin-top:3px}
+.gym-month-circles{gap:3px}
+.gym-month-circles span{font-size:7px}
+.gym-month-card>p{font-size:9px;line-height:1.3;margin:0}
+.gym-checkin-card{padding:12px 14px;margin:9px 0;border-radius:17px;gap:10px}
+.gym-checkin-card b{font-size:13px;margin:3px 0}
+.gym-checkin-card p{font-size:10px;line-height:1.3}
+.gym-checkin{padding:10px 14px;font-size:11px}
+.gym-checkin-actions{display:flex;gap:7px;flex:none}
+.gym-motivation{font-size:11px;padding:2px 2px 12px}
+.gym-quick-actions{gap:7px}
+.gym-quick-actions button{padding:11px 12px;border-radius:14px}
+.gym-quick-actions b{font-size:12px}
+.gym-quick-actions small{font-size:9px;line-height:1.3;margin-top:3px}
+@media(min-width:900px){.gym-dashboard-grid{gap:10px;margin:12px 0}.gym-today-card{min-height:155px}}
+@media(max-width:650px){
+ .gym-dashboard-grid{grid-template-columns:1fr;gap:8px}
+ .gym-today-card{min-height:118px}
+ .gym-month-card{gap:8px}
+ .gym-checkin-card{align-items:center;flex-direction:row}
+ .gym-checkin-actions{width:auto}
+ .gym-checkin{width:auto}
+ .gym-quick-actions{gap:7px}
+ .gym-quick-actions button{padding:10px;border-radius:13px}
+}
+@media(max-width:380px){
+ .gym-today-card,.gym-month-card{padding:11px}
+ .gym-checkin-card{padding:10px}
+ .gym-checkin-actions{gap:5px}
+ .gym-checkin{padding:9px 10px;font-size:10px}
+ .gym-quick-actions button{padding:9px}
+}
+
 /* GymRat · medallas y celebración de nuevos logros */
 .gym-medals-panel{margin-top:16px}
 .gym-medals-list{display:grid;gap:9px}
