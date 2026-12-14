@@ -2412,7 +2412,7 @@ const saveNote=n=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&
 const deleteNote=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&run(sb.from('notes').delete().eq('id',id).eq('user_id',S.user.id))};
 function canCreateList(){return S.isPremium||S.lists.length<2}
 function listLimitMessage(){notify('El plan Gratis permite hasta 2 listas. Tus listas actuales se conservan; Premium permitirá crear más.')}
-async function saveList(l){if(BETA_LOCAL){if(!l.id)l.id=uuid();saveBetaWorkspace();return true}if(!S.user)return false;const row={user_id:S.user.id,name:l.name,secs:l.secs||[]};if(l.id)row.id=l.id;
+async function saveList(l){if(!l.id&&!canCreateList()){listLimitMessage();return false}if(BETA_LOCAL){if(!l.id)l.id=uuid();saveBetaWorkspace();return true}if(!S.user)return false;const row={user_id:S.user.id,name:l.name,secs:l.secs||[]};if(l.id)row.id=l.id;
   const d=await run(sb.from('lists').upsert(row).select().single());if(!d)return false;if(d!==true)l.id=d.id;return true}
 const deleteList=id=>{if(BETA_LOCAL){saveBetaWorkspace();return true}return S.user&&id&&run(sb.from('lists').delete().eq('id',id).eq('user_id',S.user.id))};
 
