@@ -3235,16 +3235,27 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('pointermove',e=>{if(lp&&(Math.abs(e.clientX-lp.x)+Math.abs(e.clientY-lp.y)>12)){clearTimeout(lp.t);lp=null;}},{passive:true});
 document.addEventListener('pointerup',()=>{if(lp){clearTimeout(lp.t);lp=null;}});
 document.addEventListener('pointercancel',()=>{if(lp){clearTimeout(lp.t);lp=null;}});
-function startPanelDrag(e){
-  const w=e.target.closest('.hgrid.edit .wdg');if(S.view!=='home'||!S.edit||!w||e.target.closest('.wctl'))return;
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  const grid=panelGrid();if(!grid)return;
+let pendingPanelPress=null;
+function beginPanelDrag(e,w){
+  const grid=panelGrid();if(!grid||!w?.isConnected)return;
   const r=w.getBoundingClientRect();dragPanel=w;dragPointerId=e.pointerId;dragMoved=false;
   dragStart={x:e.clientX,y:e.clientY,left:r.left,top:r.top,width:r.width,height:r.height};
   dragPlaceholder=document.createElement('div');dragPlaceholder.className='wdg drag-placeholder '+[...w.classList].filter(c=>c.startsWith('w-')||c==='w2').join(' ');dragPlaceholder.style.height=r.height+'px';dragPlaceholder.style.gridColumn=w.classList.contains('w2')?'span 2':'';dragPlaceholder.setAttribute('aria-hidden','true');
   w.parentNode.insertBefore(dragPlaceholder,w);w.classList.add('dragging');w.style.position='fixed';w.style.left=r.left+'px';w.style.top=r.top+'px';w.style.width=r.width+'px';w.style.height=r.height+'px';w.style.margin='0';w.style.transform='scale(1.025)';w.style.zIndex='100';w.style.pointerEvents='none';w.style.transition='box-shadow .2s, opacity .2s';
   try{w.setPointerCapture?.(e.pointerId)}catch(_){}
-  if(e.cancelable)e.preventDefault();
+}
+function startPanelDrag(e){
+  const w=e.target.closest('.hgrid.edit .wdg');if(S.view!=='home'||!S.edit||!w||e.target.closest('.wctl'))return;
+  if(e.pointerType==='mouse'&&e.button!==0)return;
+  if(pendingPanelPress)clearTimeout(pendingPanelPress.timer);
+  const press={w,x:e.clientX,y:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,button:e.button};
+  if(e.pointerType==='mouse'){beginPanelDrag(e,w);return;}
+  press.timer=setTimeout(()=>{
+    if(pendingPanelPress!==press)return;
+    pendingPanelPress=null;
+    beginPanelDrag({clientX:press.x,clientY:press.y,pointerId:press.pointerId},press.w);
+  },300);
+  pendingPanelPress=press;
 }
 function movePanelPlaceholder(x,y){
   const grid=panelGrid();if(!grid||!dragPlaceholder)return;
@@ -3272,6 +3283,7 @@ function movePanelPlaceholder(x,y){
 function resetDraggedStyles(w){['position','left','top','width','height','margin','transform','zIndex','pointerEvents','transition'].forEach(k=>w.style[k]='');w.classList.remove('dragging');}
 document.addEventListener('pointerdown',startPanelDrag,{passive:false});
 document.addEventListener('pointermove',e=>{
+  if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId&&Math.hypot(e.clientX-pendingPanelPress.x,e.clientY-pendingPanelPress.y)>9){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}
   if(!dragPanel||!dragStart||e.pointerId!==dragPointerId)return;
   const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;
   if(Math.abs(dx)+Math.abs(dy)>10){dragMoved=true;dragPanel.style.left=(dragStart.left+dx)+'px';dragPanel.style.top=(dragStart.top+dy)+'px';movePanelPlaceholder(e.clientX,e.clientY);if(e.cancelable)e.preventDefault();}
@@ -3296,8 +3308,8 @@ function finishPanelDrag(e){
     ph.remove();resetDraggedStyles(w);dragPanel=null;dragPlaceholder=null;dragStart=null;dragPointerId=null;dragMoved=false;
   }
 }
-document.addEventListener('pointerup',finishPanelDrag);
-document.addEventListener('pointercancel',e=>{if(!dragPanel)return;const w=dragPanel;dragPlaceholder?.remove();resetDraggedStyles(w);dragPanel=null;dragPlaceholder=null;dragStart=null;dragPointerId=null;dragMoved=false;});
+document.addEventListener('pointerup',e=>{if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}finishPanelDrag(e);});
+document.addEventListener('pointercancel',e=>{if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}if(!dragPanel)return;const w=dragPanel;dragPlaceholder?.remove();resetDraggedStyles(w);dragPanel=null;dragPlaceholder=null;dragStart=null;dragPointerId=null;dragMoved=false;});
 /* Ordenar iconos de la barra inferior manteniendo pulsado y arrastrando */
 function applyNavOrder(){
   const nav=document.querySelector('nav');if(!nav||!S.navOrder)return;
