@@ -1752,6 +1752,7 @@ function render(anim){
   if(S.onb){onbMount();return}
   try{$('#app').innerHTML=(V[S.view]||V.home)();collapseEntryForms($('#app'));window.scrollTo(0,0);if(anim){const a=$('#app');a.classList.remove('in');void a.offsetWidth;a.classList.add('in')}}
   catch(e){console.error('RENDER:',e);$('#app').innerHTML='<div style="padding-top:60px;text-align:center"><h2>Nova-List</h2><p style="color:var(--mut);margin-top:12px">Ocurrió un problema al cargar la interfaz.</p><button class="pri" style="margin-top:24px" onclick="location.reload()">Recargar</button></div>'}
+  celebrateNewNovaBadges();
   applyNavOrder();
   const premiumNav=document.querySelector('nav .premium-nav-shortcut');
   if(premiumNav){premiumNav.hidden=getSelectedSpaces().length===0;const homeBtn=document.querySelector('nav button[data-go="home"]');if(!premiumNav.hidden&&homeBtn)homeBtn.after(premiumNav);}
@@ -1765,7 +1766,7 @@ const clr=()=>{S.adding=false;S.planNote=null;S.selMode=false;S.picked=[];S.shee
 const go=(v,reset)=>{if(reset||v==='home')S.hist=[];else if(v!==S.view){S.hist.push(S.view);if(S.hist.length>20)S.hist.shift()}S.view=v;clr();render(true)};
 const back=()=>{S.view=S.hist.pop()||'home';clr();render(true)};
 const toPlan=id=>{S.hist.push(S.view);clr();S.view='plan';S.planNote=id;render(true);setTimeout(()=>document.getElementById('pn-'+id)?.scrollIntoView({block:'center',behavior:'smooth'}),60)};
-const keep=()=>{const y=window.scrollY;celebrateNewNovaBadges();render();window.scrollTo(0,y)};
+const keep=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
 async function addTodo(todo){S.todos.push(todo);const ok=await saveTodo(todo);if(ok)flash()}
 
 function moveNavLiquid(btn,animate=true){
