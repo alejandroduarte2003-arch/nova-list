@@ -657,6 +657,38 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .gym-rest-state{margin:18px 0;padding:26px 18px;border:1px solid var(--line);border-radius:18px;text-align:center;background:var(--card)}.gym-rest-icon{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;font-size:20px;color:var(--mut)}.gym-rest-state>small{font-size:9px;letter-spacing:.13em;color:var(--mut);font-weight:800}.gym-rest-state h4{font-size:17px;margin:7px 0}.gym-rest-state p{max-width:380px;margin:0 auto 15px;font-size:12px;line-height:1.5;color:var(--mut)}.gym-rest-state button,.gym-mark-rest{padding:10px 14px;border:1px solid var(--line);border-radius:99px;font-size:11px;font-weight:700}.gym-mark-rest{display:block;margin:14px auto 0;color:var(--mut)}.gym-focus-field label span{font-weight:400}.gym-optional-note{font-size:10px;color:var(--mut);margin:7px 0 10px}
 .gym-calendar{margin-top:4px}.gym-calendar-week,.gym-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;text-align:center}.gym-calendar-week{margin-bottom:5px}.gym-calendar-week small{font-size:9px;color:var(--mut);font-weight:700}.gym-cal-day,.gym-cal-empty{aspect-ratio:1;min-width:0;border-radius:50%;display:grid;place-items:center;font-size:10px}.gym-cal-day{border:1px solid var(--line);color:var(--mut)}.gym-cal-day.today{outline:1px solid var(--fg);outline-offset:2px}.gym-cal-day.trained,.gym-calendar-legend i.trained{background:#d9efdf;border-color:#b7d9c0;color:#205d34}.gym-cal-day.rested,.gym-calendar-legend i.rested{background:#f3e7cf;border-color:#e6d4ad;color:#70552b}.gym-calendar-legend{display:flex;gap:14px;margin-top:10px}.gym-calendar-legend span{display:flex;align-items:center;gap:5px;font-size:9px;color:var(--mut)}.gym-calendar-legend i{width:9px;height:9px;border-radius:50%;display:inline-block}.gym-checkin-actions{display:flex;gap:8px;flex:none}.gym-checkin.gym-train{background:#d9efdf;color:#205d34}.gym-checkin.gym-rest{background:#f3e7cf;color:#70552b}.gym-checkin.selected{box-shadow:0 0 0 2px var(--fg);}.gym-checkin-actions .gym-checkin{padding:12px 15px}.gym-checkin-card>div:first-child{flex:1;min-width:0}@media(max-width:430px){.gym-checkin-card{align-items:flex-start;flex-direction:column}.gym-checkin-actions{width:100%}.gym-checkin-actions .gym-checkin{flex:1}}
 
+
+/* GymRat · medallas y celebración de nuevos logros */
+.gym-medals-panel{margin-top:16px}
+.gym-medals-list{display:grid;gap:9px}
+.gym-medal-card{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:16px;background:var(--card);min-width:0}
+.gym-medal-card-icon{width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f9e6a8,#c99b3b);font-size:22px;filter:grayscale(1);opacity:.48}
+.gym-medal-card.earned .gym-medal-card-icon{filter:none;opacity:1;box-shadow:0 3px 12px rgba(194,145,42,.25)}
+.gym-medal-card>div{flex:1;min-width:0}
+.gym-medal-card b,.gym-medal-card small{display:block}
+.gym-medal-card b{font-size:13px}
+.gym-medal-card small{font-size:11px;color:var(--mut);margin-top:3px}
+.gym-medal-card-state{font-size:10px;font-weight:700;color:var(--mut);white-space:nowrap}
+.gym-medal-card.earned .gym-medal-card-state{color:#987021}
+.gym-medal-celebration{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:rgba(10,10,12,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:gym-medal-overlay-in .22s ease both;cursor:pointer}
+.gym-medal-celebration-card{position:relative;overflow:hidden;width:min(100%,390px);padding:34px 24px 26px;border:1px solid rgba(255,255,255,.7);border-radius:28px;background:linear-gradient(155deg,#fffdf5,#f8edcf 58%,#fff);color:#252016;text-align:center;box-shadow:0 24px 90px rgba(0,0,0,.3);animation:gym-medal-card-in .48s cubic-bezier(.2,.9,.25,1.2) both}
+.gym-medal-celebration-kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:#9a762e;margin-bottom:14px}
+.gym-medal-celebration-item{display:flex;flex-direction:column;align-items:center;gap:5px;margin:10px 0 14px}
+.gym-medal-big{width:86px;height:86px;display:grid;place-items:center;border-radius:50%;font-size:52px;background:radial-gradient(circle at 35% 25%,#fff8d8,#e9c76c 62%,#b8862d);box-shadow:0 9px 25px rgba(154,112,29,.25);animation:gym-medal-bounce .9s ease-in-out infinite alternate}
+.gym-medal-celebration-item b{font-size:21px;letter-spacing:-.03em;color:#382b12}
+.gym-medal-celebration-item small{font-size:12px;color:#8b754c}
+.gym-medal-congrats{display:block;font-size:15px;line-height:1.45;margin:18px auto 8px;max-width:290px;color:#43351d}
+.gym-medal-tap,.gym-medal-countdown{display:block;font-size:11px;color:#8b754c;margin-top:8px}
+.gym-medal-tap{font-weight:800}
+.gym-medal-stars{position:absolute;inset:0;pointer-events:none}
+.gym-medal-star{position:absolute;color:#d4a32e;font-size:21px;font-style:normal;animation:gym-medal-sparkle 1s ease-in-out infinite alternate}
+.gym-medal-star.s0{left:13%;top:22%}.gym-medal-star.s1{left:27%;top:12%;animation-delay:.2s}.gym-medal-star.s2{right:18%;top:17%;animation-delay:.4s}.gym-medal-star.s3{right:9%;top:36%;animation-delay:.1s}.gym-medal-star.s4{left:8%;top:47%;animation-delay:.3s}.gym-medal-star.s5{right:14%;top:58%;animation-delay:.5s}.gym-medal-star.s6{left:19%;bottom:20%;animation-delay:.2s}.gym-medal-star.s7{right:24%;bottom:13%;animation-delay:.4s}.gym-medal-star.s8{left:42%;top:8%;animation-delay:.1s}.gym-medal-star.s9{right:40%;bottom:8%;animation-delay:.3s}.gym-medal-star.s10{left:4%;top:31%;animation-delay:.5s}.gym-medal-star.s11{right:5%;bottom:28%;animation-delay:.2s}
+@keyframes gym-medal-overlay-in{from{opacity:0}to{opacity:1}}
+@keyframes gym-medal-card-in{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gym-medal-bounce{from{transform:rotate(-8deg) scale(.96)}to{transform:rotate(8deg) scale(1.04)}}
+@keyframes gym-medal-sparkle{from{opacity:.25;transform:scale(.55) rotate(-20deg)}to{opacity:1;transform:scale(1.25) rotate(25deg)}}
+@media(prefers-reduced-motion:reduce){.gym-medal-celebration,.gym-medal-celebration-card,.gym-medal-big,.gym-medal-star{animation:none!important}}
+
 /* GymRat · animación inmediata al registrar entrenamiento o descanso */
 .gym-cal-day{position:relative;overflow:visible;transition:background .25s ease,color .25s ease,border-color .25s ease}
 .gym-cal-day-animating{color:transparent!important;background:transparent!important;border-color:transparent!important;outline-color:var(--fg)}
@@ -1417,9 +1449,37 @@ const NOVA_BADGES=[
 ];
 function getNovaBadges(){const goals=readObjectives();return NOVA_BADGES.map(b=>({...b,unlocked:!!b.test(goals)}))}
 function novaBadgesCount(){return getNovaBadges().filter(x=>x.unlocked).length}
+
+const GYM_MEDALS=[
+{id:'gym_05',points:5,name:'Primer impulso',desc:'Sumaste tus primeros 5 puntos.'},
+{id:'gym_15',points:15,name:'Constancia',desc:'Alcanzaste 15 puntos de entrenamiento.'},
+{id:'gym_30',points:30,name:'Ritmo firme',desc:'Ya sumas 30 puntos.'},
+{id:'gym_50',points:50,name:'Disciplina',desc:'Llegaste a 50 puntos de entrenamiento.'},
+{id:'gym_75',points:75,name:'Fuerza de voluntad',desc:'Alcanzaste 75 puntos.'},
+{id:'gym_100',points:100,name:'Atleta constante',desc:'Llegaste a los 100 puntos.'},
+{id:'gym_150',points:150,name:'Imparable',desc:'Ya sumas 150 puntos.'},
+{id:'gym_200',points:200,name:'Leyenda GymRat',desc:'Alcanzaste 200 puntos.'},
+{id:'gym_300',points:300,name:'Élite',desc:'Llegaste a los 300 puntos.'},
+{id:'gym_500',points:500,name:'Maestro GymRat',desc:'Alcanzaste 500 puntos de entrenamiento.'}
+];
+function gymTrainingPoints(data){
+ return (Array.isArray(data?.gymAttendance)?data.gymAttendance:[]).filter(x=>!x.demo&&(x.status||'train')==='train').length;
+}
+function showGymMedalPopup(medals){
+ if(!Array.isArray(medals)||!medals.length)return;
+ document.getElementById('gymMedalCelebration')?.remove();
+ const overlay=document.createElement('div');overlay.id='gymMedalCelebration';overlay.className='gym-medal-celebration';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Nuevo logro desbloqueado');
+ overlay.innerHTML='<div class="gym-medal-celebration-card"><div class="gym-medal-stars" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<i class="gym-medal-star s'+i+'">✦</i>').join('')+'</div><div class="gym-medal-celebration-kicker">NUEVO RECONOCIMIENTO</div>'+medals.map(m=>'<div class="gym-medal-celebration-item"><span class="gym-medal-big">🏅</span><b>'+esc(m.name)+'</b><small>'+m.points+' puntos alcanzados</small></div>').join('')+'<strong class="gym-medal-congrats">¡Felicidades! Has alcanzado un nuevo logro.</strong><span class="gym-medal-tap">Toca para ver tus Nova Metas</span><span class="gym-medal-countdown">Se cerrará en 6 segundos</span></div>';
+ const close=()=>{if(window.__gymMedalPopupTimer)clearTimeout(window.__gymMedalPopupTimer);overlay.remove()};
+ overlay.addEventListener('click',()=>{close();go('novaMetas')});
+ document.body.appendChild(overlay);
+ window.__gymMedalPopupTimer=setTimeout(close,6000);
+}
+
 function novaMetasView(){
- const goals=readObjectives(),active=goals.filter(g=>g.status!=='completed'),completed=goals.filter(g=>g.status==='completed'),badges=getNovaBadges(),unlocked=badges.filter(b=>b.unlocked).length,steps=goals.reduce((n,g)=>n+(g.actions||[]).filter(a=>a.done).length,0);
- return page('Mi progreso','<p class="space-intro">Un resumen sencillo de lo que has avanzado.</p><div class="nova-meta-overview"><div><small>ACTIVOS</small><strong>'+active.length+'</strong></div><div><small>CUMPLIDOS</small><strong>'+completed.length+'</strong></div><div><small>PASOS</small><strong>'+steps+'</strong></div></div><section class="space-panel"><div class="nova-badges-head"><div><h3>Logros</h3><p class="lead">'+unlocked+' de '+badges.length+' desbloqueados</p></div></div><div class="nova-badges-grid">'+badges.map(b=>'<div class="nova-badge '+(b.unlocked?'unlocked':'locked')+'"><span class="nova-badge-mark">'+b.icon+'</span><div><b>'+b.name+'</b><small>'+b.desc+'</small></div><span class="nova-badge-state">'+(b.unlocked?'Conseguido':'Pendiente')+'</span></div>').join('')+'</div></section>');
+ const goals=readObjectives(),active=goals.filter(g=>g.status!=='completed'),completed=goals.filter(g=>g.status==='completed'),badges=getNovaBadges(),unlocked=badges.filter(b=>b.unlocked).length,steps=goals.reduce((n,g)=>n+(g.actions||[]).filter(a=>a.done).length,0),gymData=getSpaceData('gymrat'),gymPoints=gymTrainingPoints(gymData),earnedIds=Array.isArray(gymData.gymMedalsUnlocked)?gymData.gymMedalsUnlocked:[],gymEarned=GYM_MEDALS.filter(m=>earnedIds.includes(m.id)||gymPoints>=m.points).length;
+ const gymMedalCards=GYM_MEDALS.map(m=>{const won=earnedIds.includes(m.id)||gymPoints>=m.points;return '<article class="gym-medal-card '+(won?'earned':'locked')+'"><span class="gym-medal-card-icon">🏅</span><div><b>'+m.name+'</b><small>'+m.desc+'</small></div><span class="gym-medal-card-state">'+(won?'Conseguida':m.points+' puntos')+'</span></article>'}).join('');
+ return page('Mi progreso','<p class="space-intro">Un resumen sencillo de lo que has avanzado.</p><div class="nova-meta-overview"><div><small>ACTIVOS</small><strong>'+active.length+'</strong></div><div><small>CUMPLIDOS</small><strong>'+completed.length+'</strong></div><div><small>PASOS</small><strong>'+steps+'</strong></div></div><section class="space-panel"><div class="nova-badges-head"><div><h3>Logros</h3><p class="lead">'+unlocked+' de '+badges.length+' desbloqueados</p></div></div><div class="nova-badges-grid">'+badges.map(b=>'<div class="nova-badge '+(b.unlocked?'unlocked':'locked')+'"><span class="nova-badge-mark">'+b.icon+'</span><div><b>'+b.name+'</b><small>'+b.desc+'</small></div><span class="nova-badge-state">'+(b.unlocked?'Conseguido':'Pendiente')+'</span></div>').join('')+'</div></section><section class="space-panel gym-medals-panel"><div class="nova-badges-head"><div><h3>Medallas GymRat</h3><p class="lead">'+gymEarned+' de 10 reconocimientos · '+gymPoints+' puntos acumulados</p></div></div><div class="gym-medals-list">'+gymMedalCards+'</div></section>');
 }
 function startObjectiveReminderLoop(){if(window.__novaObjectiveLoop)return;window.__novaObjectiveLoop=true;setInterval(()=>{if(!('Notification'in window)||Notification.permission!=='granted')return;const goals=readObjectives(),now=new Date(),day=key(now),clock=now.toTimeString().slice(0,5);let changed=false;goals.forEach(g=>{if(g.status==='completed'||!g.reminderTime||g.reminderTime!==clock)return;const interval={moderado:3,normal:2,exigente:1}[g.intensity||'normal']||2;if(g.lastReminderAt&&now.getTime()-g.lastReminderAt<interval*86400000)return;const a=(g.actions||[]).find(x=>!x.done);if(!a)return;new Notification('Tu siguiente paso · Nova List',{body:a.title+' — '+g.title,icon:'/nova-icon.png'});g.lastReminderAt=now.getTime();g.lastReminderDay=day;changed=true});if(changed)writeObjectives(goals)},30000)}
 
@@ -1830,7 +1890,33 @@ document.addEventListener('click',async e=>{
   if(D.gymSection!==undefined){S.gymSection=D.gymSection;return keep()}
   if(D.gymGoal!==undefined){S.gymSelectedGoal=D.gymGoal;return keep()}
   if(D.gymIntensity!==undefined){S.gymSelectedIntensity=D.gymIntensity;return keep()}
-  if(D.gymRecord){const d=getSpaceData('gymrat'),today=key(new Date()),status=D.gymRecord;d.gymAttendance=Array.isArray(d.gymAttendance)?d.gymAttendance:[];let record=d.gymAttendance.find(x=>x.date===today);if(!record){record={date:today};d.gymAttendance.push(record)}record.status=status;record.points=status==='train'?1:0;record.completedAt=Date.now();if(status==='train'){const day=GYM_DAYS[(new Date().getDay()+6)%7],routine=(d.routines||[]).find(x=>x.day===day);record.workoutName=routine?.name||'Entrenamiento';}else{delete record.workoutName}saveSpaceData('gymrat',d);const cell=document.querySelector('.gym-cal-day[data-gym-date="'+today+'"]');if(cell){if(window.__gymRecordAnimTimer)clearTimeout(window.__gymRecordAnimTimer);const dayNumber=Number(today.slice(-2));cell.classList.remove('trained','rested');cell.classList.add('gym-cal-day-animating');cell.title=status==='train'?'Registrando entrenamiento':'Registrando descanso';const art=status==='train'?'<span class="gym-day-effect gym-day-effect-train" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 18v12M12 14v20M17 20v8M31 20v8M36 14v20M41 18v12M17 24h14"/></svg><i>✦</i></span>':'<span class="gym-day-effect gym-day-effect-rest" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17c0-3 2-5 5-5h22c3 0 5 2 5 5v14c0 3-2 5-5 5H13c-3 0-5-2-5-5z"/><path d="M8 23c5-4 10-4 16 0s11 4 16 0M14 17h8"/></svg><i>✦</i></span>';cell.innerHTML=art;window.__gymRecordAnimTimer=setTimeout(()=>{if(!cell.isConnected)return;cell.classList.remove('gym-cal-day-animating');cell.classList.add(status==='train'?'trained':'rested');cell.textContent=String(dayNumber);cell.title=status==='train'?'Entrenamiento registrado':'Descanso registrado';window.__gymRecordAnimTimer=null;keep()},1050)}else{keep()}return notify(status==='train'?'Día registrado como entrenamiento.':'Día registrado como descanso.')}
+  if(D.gymRecord){
+    const d=getSpaceData('gymrat'),today=key(new Date()),status=D.gymRecord;
+    d.gymAttendance=Array.isArray(d.gymAttendance)?d.gymAttendance:[];
+    const pointsBefore=gymTrainingPoints(d);
+    if(!Array.isArray(d.gymMedalsUnlocked))d.gymMedalsUnlocked=GYM_MEDALS.filter(m=>m.points<=pointsBefore).map(m=>m.id);
+    let record=d.gymAttendance.find(x=>x.date===today);
+    if(!record){record={date:today};d.gymAttendance.push(record)}
+    record.status=status;record.points=status==='train'?1:0;record.completedAt=Date.now();
+    if(status==='train'){const day=GYM_DAYS[(new Date().getDay()+6)%7],routine=(d.routines||[]).find(x=>x.day===day);record.workoutName=routine?.name||'Entrenamiento';}
+    else{delete record.workoutName}
+    const pointsAfter=gymTrainingPoints(d),earnedNow=GYM_MEDALS.filter(m=>m.points<=pointsAfter&&!d.gymMedalsUnlocked.includes(m.id));
+    d.gymMedalsUnlocked.push(...earnedNow.map(m=>m.id));
+    saveSpaceData('gymrat',d);
+    const cell=document.querySelector('.gym-cal-day[data-gym-date="'+today+'"]');
+    if(cell){
+      if(window.__gymRecordAnimTimer)clearTimeout(window.__gymRecordAnimTimer);
+      const dayNumber=Number(today.slice(-2));
+      cell.classList.remove('trained','rested');cell.classList.add('gym-cal-day-animating');
+      cell.title=status==='train'?'Registrando entrenamiento':'Registrando descanso';
+      const art=status==='train'?'<span class="gym-day-effect gym-day-effect-train" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M7 18v12M12 14v20M17 20v8M31 20v8M36 14v20M41 18v12M17 24h14"/></svg><i>✦</i></span>':'<span class="gym-day-effect gym-day-effect-rest" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M8 17c0-3 2-5 5-5h22c3 0 5 2 5 5v14c0 3-2 5-5 5H13c-3 0-5-2-5-5z"/><path d="M8 23c5-4 10-4 16 0s11 4 16 0M14 17h8"/></svg><i>✦</i></span>';
+      cell.innerHTML=art;
+      window.__gymRecordAnimTimer=setTimeout(()=>{if(!cell.isConnected)return;cell.classList.remove('gym-cal-day-animating');cell.classList.add(status==='train'?'trained':'rested');cell.textContent=String(dayNumber);cell.title=status==='train'?'Entrenamiento registrado':'Descanso registrado';window.__gymRecordAnimTimer=null;keep()},1050);
+    }else{keep()}
+    if(earnedNow.length){if(window.__gymMedalPopupTimer)clearTimeout(window.__gymMedalPopupTimer);setTimeout(()=>showGymMedalPopup(earnedNow),cell?1150:80)}
+    else notify(status==='train'?'Día registrado como entrenamiento.':'Día registrado como descanso.');
+    return;
+  }
   if(has('data-gym-profile-save')){const d=getSpaceData('gymrat');d.profile=d.profile||{};d.profile.weight=$('#gymProfileWeight')?.value||'';d.profile.targetWeight=$('#gymProfileTarget')?.value||'';d.profile.height=$('#gymProfileHeight')?.value||'';d.profile.goal=S.gymSelectedGoal||d.profile.goal||'';d.profile.customGoal=$('#gymCustomGoal')?.value.trim()||'';saveSpaceData('gymrat',d);return notify('Información física guardada.')}
   if(D.gymDaySelect){S.gymDay=D.gymDaySelect;return keep()}
   if(D.gymDayLabels!==undefined){S.gymDayLabels=!S.gymDayLabels;return keep()}
