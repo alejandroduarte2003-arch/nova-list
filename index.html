@@ -711,24 +711,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .gym-medal-card small{font-size:11px;color:var(--mut);margin-top:3px}
 .gym-medal-card-state{font-size:10px;font-weight:700;color:var(--mut);white-space:nowrap}
 .gym-medal-card.earned .gym-medal-card-state{color:#987021}
-.gym-medal-celebration{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:22px;background:rgba(10,10,12,.58);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:gym-medal-overlay-in .22s ease both;cursor:pointer}
-.gym-medal-celebration-card{position:relative;overflow:hidden;width:min(100%,390px);padding:34px 24px 26px;border:1px solid rgba(255,255,255,.7);border-radius:28px;background:linear-gradient(155deg,#fffdf5,#f8edcf 58%,#fff);color:#252016;text-align:center;box-shadow:0 24px 90px rgba(0,0,0,.3);animation:gym-medal-card-in .48s cubic-bezier(.2,.9,.25,1.2) both}
-.gym-medal-celebration-kicker{font-size:10px;letter-spacing:.2em;font-weight:800;color:#9a762e;margin-bottom:14px}
-.gym-medal-celebration-item{display:flex;flex-direction:column;align-items:center;gap:5px;margin:10px 0 14px}
-.gym-medal-big{width:86px;height:86px;display:grid;place-items:center;border-radius:50%;font-size:52px;background:radial-gradient(circle at 35% 25%,#fff8d8,#e9c76c 62%,#b8862d);box-shadow:0 9px 25px rgba(154,112,29,.25);animation:gym-medal-bounce .9s ease-in-out infinite alternate}
-.gym-medal-celebration-item b{font-size:21px;letter-spacing:-.03em;color:#382b12}
-.gym-medal-celebration-item small{font-size:12px;color:#8b754c}
-.gym-medal-congrats{display:block;font-size:15px;line-height:1.45;margin:18px auto 8px;max-width:290px;color:#43351d}
-.gym-medal-tap,.gym-medal-countdown{display:block;font-size:11px;color:#8b754c;margin-top:8px}
-.gym-medal-tap{font-weight:800}
+.gym-medal-celebration{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.42);animation:gym-medal-overlay-in .18s ease both;cursor:pointer}
+.gym-medal-celebration-card{position:relative;overflow:hidden;width:min(100%,340px);padding:30px 22px 24px;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--fg);text-align:center;box-shadow:0 14px 42px rgba(0,0,0,.16);animation:gym-medal-card-in .28s ease both}
+.gym-medal-celebration-kicker{font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--mut);margin-bottom:18px}
+.gym-medal-celebration-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;margin:8px 0 14px}
+.gym-medal-big{width:68px;height:68px;display:grid;place-items:center;border-radius:50%;font-size:42px;background:var(--soft,var(--bg));animation:gym-medal-bounce .55s ease both}
+.gym-medal-celebration-item b{font-size:19px;letter-spacing:-.02em;color:var(--fg)}
+.gym-medal-celebration-item small{font-size:12px;color:var(--mut)}
+.gym-medal-congrats{display:block;font-size:14px;line-height:1.45;margin:16px auto 6px;max-width:270px;color:var(--fg)}
+.gym-medal-tap{display:block;font-size:11px;color:var(--mut);margin-top:12px}
 .gym-medal-stars{position:absolute;inset:0;pointer-events:none}
-.gym-medal-star{position:absolute;color:#d4a32e;font-size:21px;font-style:normal;animation:gym-medal-sparkle 1s ease-in-out infinite alternate}
-.gym-medal-star.s0{left:13%;top:22%}.gym-medal-star.s1{left:27%;top:12%;animation-delay:.2s}.gym-medal-star.s2{right:18%;top:17%;animation-delay:.4s}.gym-medal-star.s3{right:9%;top:36%;animation-delay:.1s}.gym-medal-star.s4{left:8%;top:47%;animation-delay:.3s}.gym-medal-star.s5{right:14%;top:58%;animation-delay:.5s}.gym-medal-star.s6{left:19%;bottom:20%;animation-delay:.2s}.gym-medal-star.s7{right:24%;bottom:13%;animation-delay:.4s}.gym-medal-star.s8{left:42%;top:8%;animation-delay:.1s}.gym-medal-star.s9{right:40%;bottom:8%;animation-delay:.3s}.gym-medal-star.s10{left:4%;top:31%;animation-delay:.5s}.gym-medal-star.s11{right:5%;bottom:28%;animation-delay:.2s}
+.gym-medal-star{position:absolute;color:var(--accent);font-size:18px;font-style:normal;line-height:1}
+.gym-medal-star.s0{left:calc(50% - 52px);top:105px;font-size:15px}
+.gym-medal-star.s1{right:calc(50% - 54px);top:126px;font-size:13px}
+.gym-medal-star.s2{left:calc(50% - 42px);top:174px;font-size:11px}
+.gym-medal-star.s3{right:calc(50% - 43px);top:178px;font-size:15px}
 @keyframes gym-medal-overlay-in{from{opacity:0}to{opacity:1}}
-@keyframes gym-medal-card-in{from{opacity:0;transform:translateY(22px) scale(.88)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes gym-medal-bounce{from{transform:rotate(-8deg) scale(.96)}to{transform:rotate(8deg) scale(1.04)}}
-@keyframes gym-medal-sparkle{from{opacity:.25;transform:scale(.55) rotate(-20deg)}to{opacity:1;transform:scale(1.25) rotate(25deg)}}
-@media(prefers-reduced-motion:reduce){.gym-medal-celebration,.gym-medal-celebration-card,.gym-medal-big,.gym-medal-star{animation:none!important}}
+@keyframes gym-medal-card-in{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes gym-medal-bounce{0%{transform:scale(.88)}65%{transform:scale(1.06)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.gym-medal-celebration,.gym-medal-celebration-card,.gym-medal-big{animation:none!important}}
 
 /* GymRat · animación inmediata al registrar entrenamiento o descanso */
 .gym-cal-day{position:relative;overflow:visible;transition:background .25s ease,color .25s ease,border-color .25s ease}
@@ -1510,7 +1511,7 @@ function showAchievementPopup(achievements){
  if(!Array.isArray(achievements)||!achievements.length)return;
  document.getElementById('gymMedalCelebration')?.remove();
  const overlay=document.createElement('div');overlay.id='gymMedalCelebration';overlay.className='gym-medal-celebration';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Nuevo logro desbloqueado');
- overlay.innerHTML='<div class="gym-medal-celebration-card"><div class="gym-medal-stars" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<i class="gym-medal-star s'+i+'">✦</i>').join('')+'</div><div class="gym-medal-celebration-kicker">NUEVO RECONOCIMIENTO</div>'+achievements.map(m=>'<div class="gym-medal-celebration-item"><span class="gym-medal-big">🏅</span><b>'+esc(m.name)+'</b><small>'+esc(m.desc||((m.points||'')+' puntos alcanzados'))+'</small></div>').join('')+'<strong class="gym-medal-congrats">¡Felicidades! Has alcanzado un nuevo logro.</strong><span class="gym-medal-tap">Toca para ver tus Nova Metas</span><span class="gym-medal-countdown">Se cerrará en 6 segundos</span></div>';
+ overlay.innerHTML='<div class="gym-medal-celebration-card"><div class="gym-medal-stars" aria-hidden="true"><i class="gym-medal-star s0">✦</i><i class="gym-medal-star s1">✦</i><i class="gym-medal-star s2">✦</i><i class="gym-medal-star s3">✦</i></div><div class="gym-medal-celebration-kicker">NUEVO LOGRO</div>'+achievements.map(m=>'<div class="gym-medal-celebration-item"><span class="gym-medal-big">🏅</span><b>'+esc(m.name)+'</b><small>'+esc(m.desc||((m.points||'')+' puntos alcanzados'))+'</small></div>').join('')+'<strong class="gym-medal-congrats">¡Felicidades! Has alcanzado un nuevo logro.</strong><span class="gym-medal-tap">Toca para ver tus Nova Metas</span></div>';
  const close=()=>{if(window.__gymMedalPopupTimer)clearTimeout(window.__gymMedalPopupTimer);overlay.remove()};
  overlay.addEventListener('click',()=>{close();go('novaMetas')});
  document.body.appendChild(overlay);
