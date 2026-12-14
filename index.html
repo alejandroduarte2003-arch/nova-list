@@ -224,7 +224,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .w-clock{font-size:32px;font-weight:800;letter-spacing:-.04em}.w-caption{font-size:12px;color:var(--mut);line-height:1.45}.wstat{font-size:28px;font-weight:800}.w-tip{font-size:13px;line-height:1.5}.w-add{margin-top:18px}
 .edbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:22px;font-size:13px;color:var(--mut);font-weight:600}
 .edbar div{display:flex;gap:8px}
-.edit .wdg{animation:wig .32s ease-in-out infinite alternate;cursor:grab;touch-action:none;transition:box-shadow .2s}.edit .wdg.dragging{opacity:.96;z-index:100;animation:none;cursor:grabbing;box-shadow:0 24px 48px var(--sh);filter:saturate(1.06)}.edit .wdg.drag-placeholder{background:color-mix(in srgb,var(--fg) 9%,transparent);border:2px dashed var(--fg);border-radius:24px;box-shadow:inset 0 0 0 1px var(--gb),0 0 0 5px color-mix(in srgb,var(--fg) 4%,transparent);animation:none;transition:height .24s,width .24s,background .2s,box-shadow .2s;min-height:72px}.edit .wdg.drag-placeholder:after{content:"";display:block;width:34px;height:4px;border-radius:9px;background:var(--mut);opacity:.45;margin:16px auto}
+.edit .wdg{animation:wig .32s ease-in-out infinite alternate;cursor:grab;touch-action:pan-y;transition:box-shadow .2s}.edit .wdg.dragging{opacity:.96;z-index:100;animation:none;cursor:grabbing;box-shadow:0 24px 48px var(--sh);filter:saturate(1.06)}.edit .wdg.drag-placeholder{background:color-mix(in srgb,var(--fg) 9%,transparent);border:2px dashed var(--fg);border-radius:24px;box-shadow:inset 0 0 0 1px var(--gb),0 0 0 5px color-mix(in srgb,var(--fg) 4%,transparent);animation:none;transition:height .24s,width .24s,background .2s,box-shadow .2s;min-height:72px}.edit .wdg.drag-placeholder:after{content:"";display:block;width:34px;height:4px;border-radius:9px;background:var(--mut);opacity:.45;margin:16px auto}
 .edit .wdg:nth-child(2n){animation-delay:-.16s}
 @keyframes wig{from{transform:rotate(-.7deg)}to{transform:rotate(.7deg)}}
 .edit .wdg>*:not(.wctl){pointer-events:none}
@@ -689,7 +689,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 .wdg .n2t{margin:0 0 14px 18px}
 .w-add{margin-top:18px}
 
-.edit .wdg{animation:wig .32s ease-in-out infinite alternate;cursor:grab;touch-action:none;transition:box-shadow .2s}
+.edit .wdg{animation:wig .32s ease-in-out infinite alternate;cursor:grab;touch-action:pan-y;transition:box-shadow .2s}
 .edit .wdg.dragging{opacity:.96;z-index:100;animation:none;cursor:grabbing;box-shadow:0 24px 48px var(--sh);filter:saturate(1.06)}
 .edit .wdg.drag-placeholder{background:color-mix(in srgb,var(--fg) 9%,transparent);border:2px dashed var(--fg);border-radius:24px;box-shadow:inset 0 0 0 1px var(--gb),0 0 0 5px color-mix(in srgb,var(--fg) 4%,transparent);animation:none;transition:height .24s,width .24s,background .2s,box-shadow .2s;min-height:72px}
 .edit .wdg.drag-placeholder:after{content:"";display:block;width:34px;height:4px;border-radius:9px;background:var(--mut);opacity:.45;margin:16px auto}
@@ -3235,7 +3235,7 @@ document.addEventListener('pointerdown',e=>{
 document.addEventListener('pointermove',e=>{if(lp&&(Math.abs(e.clientX-lp.x)+Math.abs(e.clientY-lp.y)>12)){clearTimeout(lp.t);lp=null;}},{passive:true});
 document.addEventListener('pointerup',()=>{if(lp){clearTimeout(lp.t);lp=null;}});
 document.addEventListener('pointercancel',()=>{if(lp){clearTimeout(lp.t);lp=null;}});
-let pendingPanelPress=null,panelTouchScroll=null;
+let pendingPanelPress=null;
 function beginPanelDrag(e,w){
   const grid=panelGrid();if(!grid||!w?.isConnected)return;
   const r=w.getBoundingClientRect();dragPanel=w;dragPointerId=e.pointerId;dragMoved=false;
@@ -3250,10 +3250,9 @@ function startPanelDrag(e){
   if(pendingPanelPress)clearTimeout(pendingPanelPress.timer);
   const press={w,x:e.clientX,y:e.clientY,lastY:e.clientY,pointerId:e.pointerId,pointerType:e.pointerType,button:e.button};
   if(e.pointerType==='mouse'){beginPanelDrag(e,w);return;}
-  panelTouchScroll={pointerId:e.pointerId,lastY:e.clientY};
   press.timer=setTimeout(()=>{
     if(pendingPanelPress!==press)return;
-    pendingPanelPress=null;panelTouchScroll=null;
+    pendingPanelPress=null;
     beginPanelDrag({clientX:press.x,clientY:press.y,pointerId:press.pointerId},press.w);
   },300);
   pendingPanelPress=press;
@@ -3284,12 +3283,7 @@ function movePanelPlaceholder(x,y){
 function resetDraggedStyles(w){['position','left','top','width','height','margin','transform','zIndex','pointerEvents','transition'].forEach(k=>w.style[k]='');w.classList.remove('dragging');}
 document.addEventListener('pointerdown',startPanelDrag,{passive:false});
 document.addEventListener('pointermove',e=>{
-  if(panelTouchScroll&&e.pointerId===panelTouchScroll.pointerId&&!dragPanel){
-    const dy=panelTouchScroll.lastY-e.clientY;
-    if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId&&Math.hypot(e.clientX-pendingPanelPress.x,e.clientY-pendingPanelPress.y)>9){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}
-    if(Math.abs(dy)>0){window.scrollBy(0,dy);if(e.cancelable)e.preventDefault();}
-    panelTouchScroll.lastY=e.clientY;return;
-  }
+  if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId&&Math.hypot(e.clientX-pendingPanelPress.x,e.clientY-pendingPanelPress.y)>9){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}
   if(!dragPanel||!dragStart||e.pointerId!==dragPointerId)return;
   const dx=e.clientX-dragStart.x,dy=e.clientY-dragStart.y;
   if(Math.abs(dx)+Math.abs(dy)>10){dragMoved=true;dragPanel.style.left=(dragStart.left+dx)+'px';dragPanel.style.top=(dragStart.top+dy)+'px';movePanelPlaceholder(e.clientX,e.clientY);if(e.cancelable)e.preventDefault();}
@@ -3314,8 +3308,8 @@ function finishPanelDrag(e){
     ph.remove();resetDraggedStyles(w);dragPanel=null;dragPlaceholder=null;dragStart=null;dragPointerId=null;dragMoved=false;
   }
 }
-document.addEventListener('pointerup',e=>{if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}if(panelTouchScroll&&e.pointerId===panelTouchScroll.pointerId)panelTouchScroll=null;finishPanelDrag(e);});
-document.addEventListener('pointercancel',e=>{if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}if(panelTouchScroll&&e.pointerId===panelTouchScroll.pointerId)panelTouchScroll=null;if(!dragPanel)return;const w=dragPanel;dragPlaceholder?.remove();resetDraggedStyles(w);dragPanel=null;dragPlaceholder=null;dragStart=null;dragPointerId=null;dragMoved=false;});
+document.addEventListener('pointerup',e=>{if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}finishPanelDrag(e);});
+document.addEventListener('pointercancel',e=>{if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}if(!dragPanel)return;const w=dragPanel;dragPlaceholder?.remove();resetDraggedStyles(w);dragPanel=null;dragPlaceholder=null;dragStart=null;dragPointerId=null;dragMoved=false;});
 /* Ordenar iconos de la barra inferior manteniendo pulsado y arrastrando */
 function applyNavOrder(){
   const nav=document.querySelector('nav');if(!nav||!S.navOrder)return;
