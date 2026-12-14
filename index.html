@@ -2531,7 +2531,7 @@ function objectivesHomeBlock(){
  const all=readObjectives(),active=all.filter(g=>g.status!=='completed'),next=active.flatMap(g=>(g.actions||[]).filter(a=>!a.done).map(a=>({g,a}))).slice(0,1),total=active.length,done=all.filter(g=>g.status==='completed').length;
  let html='<section class="objectives-home"><div class="objectives-head"><div><h2>Objetivos</h2><p>Avanza con un paso a la vez.</p></div><button class="pri sm" data-goal-new>+ Nuevo</button></div>';
  if(next.length){const n=next[0];html+='<button class="next-action" data-open-goal="'+esc(n.g.id)+'"><span class="next-kicker">SIGUIENTE PASO</span><b>'+esc(n.a.title)+'</b><small>'+esc(n.g.title)+'</small><span class="next-link">Continuar →</span></button>'}
- else if(!total){html+='<div class="objectives-empty"><b>¿Qué te gustaría lograr?</b><p>Escribe tu objetivo y Nova List te ayudará a dar el primer paso.</p><button class="pri sm" data-goal-new>Crear objetivo</button></div>'}
+
  html+='<div class="objectives-summary"><span>'+total+' activos</span><span>'+done+' completados</span></div>';
  if(active.length)html+='<div class="objective-cards">'+active.slice(0,4).map(g=>{const p=objectiveProgress(g);return '<button class="objective-card" data-open-goal="'+esc(g.id)+'"><span class="objective-card-top"><b>'+esc(g.title)+'</b><small>'+esc(g.profile||'Personal')+'</small></span><strong>'+p+'%</strong><span class="objective-track"><i style="width:'+p+'%"></i></span><small>'+(g.actions||[]).filter(a=>!a.done).length+' pasos pendientes</small></button>'}).join('')+'</div>';
  html+='</section>';return html;
