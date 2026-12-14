@@ -3288,6 +3288,8 @@ function movePanelPlaceholder(x,y){
 }
 function resetDraggedStyles(w){['position','left','top','width','height','margin','transform','zIndex','pointerEvents','transition'].forEach(k=>w.style[k]='');w.classList.remove('dragging');}
 document.addEventListener('pointerdown',startPanelDrag,{passive:false});
+/* Una vez activado el arrastre largo, impedir que el navegador convierta el gesto en scroll nativo. */
+document.addEventListener('touchmove',e=>{if(dragPanel&&e.cancelable)e.preventDefault();},{passive:false});
 document.addEventListener('pointermove',e=>{
   if(pendingPanelPress&&e.pointerId===pendingPanelPress.pointerId&&Math.hypot(e.clientX-pendingPanelPress.x,e.clientY-pendingPanelPress.y)>9){clearTimeout(pendingPanelPress.timer);pendingPanelPress=null;}
   if(!dragPanel||!dragStart||e.pointerId!==dragPointerId)return;
