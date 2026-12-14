@@ -2816,6 +2816,12 @@ document.addEventListener('change',e=>{if(e.target?.id==='goalProfile'){const ho
 
 
 document.addEventListener('click',e=>{if(S.bizAdviceOpen&&!e.target.closest('.biz-advice-picker')){S.bizAdviceOpen=false;document.querySelector('.biz-advice-options')?.classList.remove('open')}});
+/* Salir del modo de edición al tocar un espacio vacío fuera de los paneles. */
+document.addEventListener('click',e=>{
+  if(!S.edit||S.view!=='home')return;
+  if(e.target.closest('.wdg,.edbar,.w-add,.sheet,.sheet-bg,nav,button,a,input,textarea,select,[contenteditable="true"],[role="button"]'))return;
+  S.edit=false;S.addPanel=false;S.pickL=false;keep();
+},true);
 /* ---------- eventos ---------- */
 document.addEventListener('click',async e=>{
   const t=e.target.closest('button'),menu=$('#menu'),open=menu&&menu.classList.contains('open');
