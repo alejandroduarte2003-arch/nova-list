@@ -1506,15 +1506,28 @@ const GYM_MEDALS=[
 function gymTrainingPoints(data){
  return (Array.isArray(data?.gymAttendance)?data.gymAttendance:[]).filter(x=>!x.demo&&(x.status||'train')==='train').length;
 }
-function showGymMedalPopup(medals){
- if(!Array.isArray(medals)||!medals.length)return;
+function showAchievementPopup(achievements){
+ if(!Array.isArray(achievements)||!achievements.length)return;
  document.getElementById('gymMedalCelebration')?.remove();
  const overlay=document.createElement('div');overlay.id='gymMedalCelebration';overlay.className='gym-medal-celebration';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Nuevo logro desbloqueado');
- overlay.innerHTML='<div class="gym-medal-celebration-card"><div class="gym-medal-stars" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<i class="gym-medal-star s'+i+'">✦</i>').join('')+'</div><div class="gym-medal-celebration-kicker">NUEVO RECONOCIMIENTO</div>'+medals.map(m=>'<div class="gym-medal-celebration-item"><span class="gym-medal-big">🏅</span><b>'+esc(m.name)+'</b><small>'+m.points+' puntos alcanzados</small></div>').join('')+'<strong class="gym-medal-congrats">¡Felicidades! Has alcanzado un nuevo logro.</strong><span class="gym-medal-tap">Toca para ver tus Nova Metas</span><span class="gym-medal-countdown">Se cerrará en 6 segundos</span></div>';
+ overlay.innerHTML='<div class="gym-medal-celebration-card"><div class="gym-medal-stars" aria-hidden="true">'+Array.from({length:12},(_,i)=>'<i class="gym-medal-star s'+i+'">✦</i>').join('')+'</div><div class="gym-medal-celebration-kicker">NUEVO RECONOCIMIENTO</div>'+achievements.map(m=>'<div class="gym-medal-celebration-item"><span class="gym-medal-big">🏅</span><b>'+esc(m.name)+'</b><small>'+esc(m.desc||((m.points||'')+' puntos alcanzados'))+'</small></div>').join('')+'<strong class="gym-medal-congrats">¡Felicidades! Has alcanzado un nuevo logro.</strong><span class="gym-medal-tap">Toca para ver tus Nova Metas</span><span class="gym-medal-countdown">Se cerrará en 6 segundos</span></div>';
  const close=()=>{if(window.__gymMedalPopupTimer)clearTimeout(window.__gymMedalPopupTimer);overlay.remove()};
  overlay.addEventListener('click',()=>{close();go('novaMetas')});
  document.body.appendChild(overlay);
  window.__gymMedalPopupTimer=setTimeout(close,6000);
+}
+function showGymMedalPopup(medals){showAchievementPopup(medals)}
+function novaBadgeTrackingKey(){return 'nova_badges_seen_'+(S.user?.id||'beta')}
+function initializeNovaBadgeTracking(){
+ try{const k=novaBadgeTrackingKey();if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify(getNovaBadges().filter(b=>b.unlocked).map(b=>b.id)))}catch(e){}
+}
+function celebrateNewNovaBadges(){
+ try{
+  const k=novaBadgeTrackingKey(),seen=JSON.parse(localStorage.getItem(k)||'[]'),fresh=getNovaBadges().filter(b=>b.unlocked&&!seen.includes(b.id));
+  if(!fresh.length)return;
+  localStorage.setItem(k,JSON.stringify([...seen,...fresh.map(b=>b.id)]));
+  showAchievementPopup(fresh);
+ }catch(e){console.error('NOVA BADGE TRACKING:',e)}
 }
 
 function novaMetasView(){
@@ -1752,7 +1765,7 @@ const clr=()=>{S.adding=false;S.planNote=null;S.selMode=false;S.picked=[];S.shee
 const go=(v,reset)=>{if(reset||v==='home')S.hist=[];else if(v!==S.view){S.hist.push(S.view);if(S.hist.length>20)S.hist.shift()}S.view=v;clr();render(true)};
 const back=()=>{S.view=S.hist.pop()||'home';clr();render(true)};
 const toPlan=id=>{S.hist.push(S.view);clr();S.view='plan';S.planNote=id;render(true);setTimeout(()=>document.getElementById('pn-'+id)?.scrollIntoView({block:'center',behavior:'smooth'}),60)};
-const keep=()=>{const y=window.scrollY;render();window.scrollTo(0,y)};
+const keep=()=>{const y=window.scrollY;celebrateNewNovaBadges();render();window.scrollTo(0,y)};
 async function addTodo(todo){S.todos.push(todo);const ok=await saveTodo(todo);if(ok)flash()}
 
 function moveNavLiquid(btn,animate=true){
@@ -2528,7 +2541,7 @@ async function start(session){
 /* En esta beta se omite por completo el inicio de sesión.
    Los datos de prueba se guardan únicamente en este navegador. */
 (async()=>{
-  try{await loadCloud()}
+  try{await loadCloud();initializeNovaBadgeTracking()}
   catch(e){console.error('BETA INIT:',e);notify('No se pudo iniciar la beta.')}
   $('#auth').classList.remove('show');
   $('#loading').classList.add('hide');
