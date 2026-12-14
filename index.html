@@ -2363,35 +2363,6 @@ function celebrateNewNovaBadges(){
  }catch(e){console.error('NOVA BADGE TRACKING:',e)}
 }
 
-function showAchievementPopup(achievements){
- if(!Array.isArray(achievements)||!achievements.length)return;
- document.getElementById('gymMedalCelebration')?.remove();
- const overlay=document.createElement('div');overlay.id='gymMedalCelebration';overlay.className='gym-medal-celebration';overlay.setAttribute('role','dialog');overlay.setAttribute('aria-label','Nuevo logro desbloqueado');
- overlay.innerHTML='<div class="gym-medal-celebration-card"><div class="gym-medal-stars" aria-hidden="true"><i class="gym-medal-star s0">✦</i><i class="gym-medal-star s1">✦</i><i class="gym-medal-star s2">✦</i><i class="gym-medal-star s3">✦</i></div><div class="gym-medal-celebration-kicker">NUEVO LOGRO</div>'+achievements.map(m=>'<div class="gym-medal-celebration-item"><span class="gym-medal-big" aria-hidden="true"><i>✦</i><em></em></span><b>'+esc(m.name)+'</b><small>'+esc(m.desc||((m.points||'')+' puntos alcanzados'))+'</small></div>').join('')+'<strong class="gym-medal-congrats">¡Felicidades! Has alcanzado un nuevo logro.</strong><span class="gym-medal-tap">Toca para ver tus Nova Metas</span></div>';
- const close=()=>{if(window.__gymMedalPopupTimer)clearTimeout(window.__gymMedalPopupTimer);overlay.remove()};
- overlay.addEventListener('click',()=>{close();go('novaMetas')});
- document.body.appendChild(overlay);
- window.__gymMedalPopupTimer=setTimeout(close,6000);
-}
-
-function showGymMedalPopup(medals){showAchievementPopup(medals)}
-
-function novaBadgeTrackingKey(){return 'nova_badges_seen_'+(S.user?.id||'beta')}
-
-function initializeNovaBadgeTracking(){
- try{const k=novaBadgeTrackingKey();if(localStorage.getItem(k)===null)localStorage.setItem(k,JSON.stringify(getNovaBadges().filter(b=>b.unlocked).map(b=>b.id)))}catch(e){}
-}
-
-function celebrateNewNovaBadges(){
- try{
-  const k=novaBadgeTrackingKey(),seen=JSON.parse(localStorage.getItem(k)||'[]'),fresh=getNovaBadges().filter(b=>b.unlocked&&!seen.includes(b.id));
-  if(!fresh.length)return;
-  localStorage.setItem(k,JSON.stringify([...seen,...fresh.map(b=>b.id)]));
-  showAchievementPopup(fresh);
- }catch(e){console.error('NOVA BADGE TRACKING:',e)}
-}
-
-
 function novaMetasView(){
  const goals=readObjectives(),active=goals.filter(g=>g.status!=='completed'),completed=goals.filter(g=>g.status==='completed'),badges=getNovaBadges(),unlocked=badges.filter(b=>b.unlocked).length,steps=goals.reduce((n,g)=>n+(g.actions||[]).filter(a=>a.done).length,0),gymData=getSpaceData('gymrat'),gymPoints=gymTrainingPoints(gymData),earnedIds=Array.isArray(gymData.gymMedalsUnlocked)?gymData.gymMedalsUnlocked:[],gymEarned=GYM_MEDALS.filter(m=>earnedIds.includes(m.id)||gymPoints>=m.points).length;
  const gymMedalCards=GYM_MEDALS.map(m=>{const won=earnedIds.includes(m.id)||gymPoints>=m.points;return '<article class="gym-medal-card '+(won?'earned':'locked')+'"><span class="gym-medal-card-icon">🏅</span><div><b>'+m.name+'</b><small>'+m.desc+'</small></div><span class="gym-medal-card-state">'+(won?'Conseguida':m.points+' puntos')+'</span></article>'}).join('');
