@@ -2002,6 +2002,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @media (prefers-reduced-motion: reduce) {
   .gym-day-effect,.gym-day-effect i,.gym-medal-star { animation:none!important; }
 }
+
+/* MOBILE · contornos completos y consistentes en los paneles de espacios */
+@media(max-width:600px){
+  .space-panel,
+  .space-intro+.space-stats+.space-panel{
+    border:1px solid var(--gb)!important;
+    border-radius:16px!important;
+    padding:14px!important;
+    margin:12px 0!important;
+    background:var(--glass)!important;
+    box-shadow:0 8px 22px var(--sh),inset 0 1px 0 var(--hl)!important;
+  }
+  .space-stat,.space-metric{
+    border:1px solid var(--gb)!important;
+    border-radius:13px!important;
+    background:var(--glass)!important;
+    box-shadow:0 6px 16px var(--sh),inset 0 1px 0 var(--hl)!important;
+  }
+  .space-panel .space-form input,
+  .space-panel .space-form select{
+    border:1px solid var(--line)!important;
+    border-radius:11px!important;
+  }
+}
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
