@@ -1237,7 +1237,7 @@ function calendar(pick){
 }
 const meta=t=>`${esc(t.list)}${t.sec?' › '+esc(t.sec):''}${t.due?' · '+fmtD(t.due)+(t.time?' · '+t.time:''):''}`;
 const items=(a,empty)=>a.length?a.map(t=>`<div class="item" id="task-${esc(t.id)}"><button class="chk ${t.done?'on':''}" data-done="${esc(t.id)}" aria-label="Completar"></button>
-<div class="grow"><span style="${t.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.title)}</span><small class="${isLate(t)?'late':''}">${isLate(t)?'Vencido · ':''}${meta(t)}</small></div>
+<div class="grow"><span style="${t.done?'text-decoration:line-through;color:var(--mut)':''}">${esc(t.title)}</span><small class="${isLate(t)?'late':''}">${isLate(t)?'Vencido · ':''}${meta(t)}</small>${getSelectedSpaces().includes('Empresario')&&!t.empType&&!t.done?`<button class="n2t" data-emp-promote="${esc(t.id)}">Organizar en Empresario</button>`:''} </div>
 <button class="x" data-del="${esc(t.id)}" aria-label="Eliminar">×</button></div>`).join(''):(empty?`<p class="empty">${empty}</p>`:'');
 const page=(t,b)=>head()+`<div><button class="back" data-back>← ${NAMES[S.hist[S.hist.length-1]]||'Inicio'}</button><h2 class="t">${t}</h2>${b}</div>`;
 const listSel=(id='tl',allowCreate=false)=>`<div class="todo-field"><label for="${id}">Lista</label><select id="${id}"><option value="" disabled ${S.pre?.list?'':'selected'}>Selecciona la lista</option>${S.lists.map(l=>`<option value="${esc(l.name)}"${S.pre?.list===l.name?' selected':''}>${esc(l.name)}</option>`).join('')}</select>${allowCreate?`<button type="button" class="n2t" data-toggle-newlist style="margin-top:8px">+ Crear nueva lista</button><div id="newlist-inline" hidden style="margin-top:10px"><input id="newlist-name" maxlength="40" placeholder="Nombre de la lista" style="margin:0 0 8px"><button type="button" class="gpill" data-create-inline-list>Guardar lista</button></div>`:''}</div>`;
@@ -1736,8 +1736,9 @@ document.addEventListener('click',async e=>{
   if(D.go)return go(D.go,!!t.closest('nav'));
   if(D.day){S.day=D.day;return go('day')}
   if(D.ol!==undefined){S.cur=+D.ol;return go('list')}
+  if(D.empPromote){const todo=S.todos.find(x=>x.id===D.empPromote);if(!todo||todo.empType||todo.done)return;const d=empresarioData();if(d.workTasks.some(x=>x.id===todo.id))return notify('Esta tarea ya está en Empresario.');d.workTasks.unshift({id:todo.id,title:todo.title,due:todo.due||'',time:todo.time||'',priority:'Normal',description:'',status:'Pendiente',createdAt:Date.now(),source:'quick-todo'});todo.empType='task';todo.empRecordId=todo.id;todo.sec='Empresario';saveEmpresario(d);await saveTodo(todo);notify('To-do vinculado a Empresario. Desde ahora, su estado se mantiene sincronizado.');return keep()}
   if(D.done){const x=S.todos.find(i=>i.id===D.done);if(!x)return;x.done=!x.done;if(x.empType){const d=empresarioData();if(x.empType==='followup'){const p=d.projects.find(v=>v.id===x.empProjectId),f=p?.followups?.find(v=>v.id===x.empRecordId);if(f){f.done=x.done;f.status=x.done?'Completado':'Pendiente'}}else if(x.empType==='task'){const t=d.workTasks.find(v=>v.id===x.empRecordId);if(t)t.status=x.done?'Completado':'Pendiente'}else if(x.empType==='meeting'){const m=d.meetings.find(v=>v.id===x.empRecordId);if(m)m.status=x.done?'Finalizada':'Programada'}saveEmpresario(d)}keep();await saveTodo(x);return}
-  if(D.del){S.todos=S.todos.filter(i=>i.id!==D.del);keep();await deleteTodo(D.del);return}
+  if(D.del){const removed=S.todos.find(i=>i.id===D.del);if(removed?.empType==='task'){const d=empresarioData();d.workTasks=d.workTasks.filter(x=>x.id!==removed.empRecordId);saveEmpresario(d)}S.todos=S.todos.filter(i=>i.id!==D.del);keep();await deleteTodo(D.del);return}
   if(D.pfilter){S.planFilter=S.planFilter===D.pfilter?'':D.pfilter;return keep()}
   if(D.organize){S.planMode=D.organize;return keep()}
   if(D.noteopen){S.planNote=D.noteopen;return keep()}
