@@ -2939,6 +2939,8 @@ document.addEventListener('click',async e=>{
   if(open&&!(t&&t.classList.contains('opt')))menu.classList.remove('open');
   if(!t)return;
   const D=t.dataset,has=a=>t.hasAttribute(a);
+  const premiumAction=Object.keys(D).some(k=>/^(biz|emp|gym|student|runner|space|goal)/.test(k))||['openSpace','openSpaceWidget','addspacewidget','profileGoal','noteToBusiness'].some(k=>D[k]!==undefined)||has('data-premium-beta');
+  if(!S.isPremium&&premiumAction){premiumComingSoon();return}
 
   if(has('data-goal-new')){S.goalProfileDraft='Personal';S.goalAreaDraft='Clientes';return go('goalNew')}
 
