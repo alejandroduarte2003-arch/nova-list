@@ -500,20 +500,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 @keyframes gymGoalReveal{0%{opacity:0;transform:translateY(9px) scale(.94);filter:blur(5px)}65%{opacity:1;filter:blur(0);transform:translateY(-2px) scale(1.025)}100%{transform:none}}
 .gym-custom-goal{display:block;font-size:11px;font-weight:700;color:var(--mut);margin:17px 0 14px}
 .gym-custom-goal input{display:block;width:100%;margin:6px 0 0;padding:12px;border:1px solid var(--line);border-radius:13px;background:var(--glass)}
-.gym-day-picker{position:fixed;z-index:80;right:14px;top:50%;transform:translateY(-50%);width:48px;display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:8px 5px;border:1px solid var(--line);border-radius:22px;background:var(--bg);box-shadow:0 10px 35px #00000018}
-.gym-day-picker .gym-day-mode{font-size:9px;font-weight:800;letter-spacing:.04em;color:var(--mut);padding:7px 0;border-radius:12px;border:1px solid var(--line)}
-.gym-day-picker button:not(.gym-day-mode){position:relative;display:flex;align-items:center;justify-content:center;min-height:38px;padding:7px 2px;border-radius:13px;border:1px solid transparent;color:var(--mut);transition:transform .2s,background .2s}
+.gym-day-picker{position:relative;width:100%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin:16px 0;padding:7px;border:1px solid var(--line);border-radius:18px;background:var(--glass);box-shadow:0 5px 18px var(--sh)}
+.gym-day-picker .gym-day-mode{grid-column:1/-1;font-size:10px;font-weight:800;letter-spacing:.04em;color:var(--mut);padding:5px;border-radius:10px;border:1px solid var(--line);text-align:center}
+.gym-day-picker button:not(.gym-day-mode){position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;min-height:46px;padding:7px 2px;border-radius:12px;border:1px solid transparent;color:var(--mut);transition:transform .2s,background .2s}
 .gym-day-picker button span{font-size:13px;font-weight:800;line-height:1}
-.gym-day-picker button small{display:none;font-size:9px;color:inherit;line-height:1.1}
+.gym-day-picker button small{display:block;font-size:9px;color:inherit;line-height:1.1}
 .gym-day-picker button i{position:absolute;right:5px;top:5px;width:4px;height:4px;border-radius:50%;background:var(--accent,#e87932)}
-.gym-day-picker button.selected{background:var(--fg);color:var(--bg);transform:scale(1.06);box-shadow:0 5px 14px #00000018}
-.gym-day-picker.expanded{width:76px;right:10px}
-.gym-day-picker.expanded button:not(.gym-day-mode){min-height:35px;justify-content:flex-start;gap:6px;padding:7px 5px}
-.gym-day-picker.expanded button span{font-size:10px}
-.gym-day-picker.expanded button small{display:block;font-size:10px}
-.gym-routine-page{margin-right:62px}
+.gym-day-picker button.selected{background:var(--fg);color:var(--bg);transform:translateY(-1px);box-shadow:0 4px 12px #00000018}
+.gym-day-picker.expanded{width:100%;right:auto}
+.gym-day-picker.expanded button:not(.gym-day-mode){min-height:46px;justify-content:center;gap:3px;padding:7px 2px}
+.gym-day-picker.expanded button span{font-size:13px}
+.gym-day-picker.expanded button small{display:block;font-size:9px}
+.gym-routine-page{margin-right:0;min-width:0}
 .gym-routine-heading p{max-width:34rem}
-@media(max-width:520px){.gym-day-picker{right:7px;width:42px;padding:6px 4px}.gym-day-picker button:not(.gym-day-mode){min-height:35px}.gym-day-picker.expanded{width:70px;right:6px}.gym-routine-page{margin-right:52px}}
 .gym-day-title{display:flex;align-items:end;justify-content:space-between;margin-bottom:10px}.gym-day-title small{font-size:9px;letter-spacing:.12em;color:var(--mut)}.gym-day-title h3{font-size:24px;letter-spacing:-.04em}.gym-day-title>span{font-size:11px;color:var(--mut)}
 .gym-focus-input{width:100%;margin:0 0 12px;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--glass);font-size:13px}
 .gym-add-exercise{display:flex;gap:8px;align-items:center;margin:0 0 14px}.gym-add-exercise input{flex:1;min-width:0;margin:0;padding:12px 13px;border:1px solid var(--line);border-radius:13px;background:var(--glass);font-size:13px}.gym-add-exercise button{width:42px;height:42px;border-radius:14px;background:var(--fg);color:var(--bg);font-size:23px;text-align:center}
@@ -1777,6 +1776,33 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
  .gym-month-card{gap:6px}
 
  .gym-cal-day,.gym-cal-empty{aspect-ratio:2.1;border-radius:5px}
+
+/* Ajustes móviles: navegación directa y espacio GymRat sin columnas laterales */
+@media(max-width:520px){
+  nav{width:calc(100% - 16px);bottom:calc(8px + env(safe-area-inset-bottom,0px));gap:2px;padding:5px}
+  nav button{padding:8px 2px 7px;font-size:10px;gap:3px}
+  nav svg{width:21px;height:21px}
+  #app{padding-left:16px;padding-right:16px;padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+  .gym-dashboard-grid{grid-template-columns:minmax(0,1fr);gap:12px;margin:16px 0}
+  .gym-today-card,.gym-month-card{min-width:0;width:100%;padding:15px;border-radius:18px}
+  .gym-today-card{min-height:132px}
+  .gym-month-card{gap:12px}
+  .gym-checkin-card{display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:15px;margin:14px 0}
+  .gym-checkin-actions{display:grid;grid-template-columns:1fr 1fr;width:100%}
+  .gym-checkin{width:100%;min-height:42px;font-size:12px}
+  .gym-quick-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:14px 0}
+  .gym-quick-actions button{min-width:0;min-height:88px;padding:12px;border-radius:15px}
+  .gym-quick-actions b,.gym-quick-actions small{overflow-wrap:anywhere}
+  .gym-routine-page{margin:0;padding:0;min-width:0}
+  .gym-routine-current,.gym-routine-summary{min-width:0}
+  .gym-day-picker{position:relative;right:auto;top:auto;transform:none;grid-template-columns:repeat(7,minmax(0,1fr));width:100%;margin:14px 0;padding:6px;gap:3px}
+  .gym-day-picker button:not(.gym-day-mode){min-height:43px;padding:6px 1px}
+  .gym-day-picker button span{font-size:12px}
+  .gym-day-picker button small{font-size:8px}
+  .gym-profile-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gym-ex-stats,.gym-edit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gym-exercise-card,.gym-routine-current,.gym-rest-state{min-width:0;overflow-wrap:anywhere}
+}
 </style>
 <script>try{document.documentElement.dataset.skin=localStorage.getItem('nova_skin')||'modern'}catch(e){}</script>
 </head>
@@ -1796,6 +1822,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;ba
 <nav aria-label="Principal">
   <span class="nav-liquid" aria-hidden="true"></span>
   <button data-go="home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/></svg>Inicio</button>
+  <button data-go="lists"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M3.5 6h.01M3.5 12h.01M3.5 18h.01" stroke-width="2.5"/></svg>Listas</button>
   <button data-go="notes"><svg viewBox="0 0 24 24"><path d="M5 4h14v10l-5 6H5z"/><path d="M14 20v-6h5"/><path d="M8 9h8M8 13h4"/></svg>Notas rápidas</button>
   <button data-go="new"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6Q12 12 18 12Q12 12 12 18Q12 12 6 12Q12 12 12 6Z"/></svg>Nuevo to-do</button>
   <button data-go="plan"><svg viewBox="0 0 24 24"><path d="M4 20l1-4L15 6l3 3L8 19z"/><path d="M13 8l3 3"/><path d="M19.5 2l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" stroke-width="1.2"/></svg>Planificador</button>
@@ -1813,7 +1840,7 @@ const FREE_DEFL=[{k:'cal',s:'S'},{k:'soon',s:'W'},{k:'today',s:'S'},{k:'lists',s
 const now=new Date();
 const BETA_LOCAL=false;
 const BETA_STORE='nova_premium_beta_workspace_v1';
-const S={todos:[],notes:[],lists:[],freeBaseline:{lists:0,notes:0},view:'home',spaceId:null,isPremium:false,day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:FREE_DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
+const S={todos:[],notes:[],lists:[],freeBaseline:{lists:0,notes:0},view:'home',spaceId:null,isPremium:false,day:null,cur:0,user:null,adding:false,planMode:'',planFilter:'',planNote:null,wk:null,cal:{y:now.getFullYear(),m:now.getMonth()},calPick:false,layout:FREE_DEFL.map(d=>({...d})),homeIds:[],navOrder:['home','lists','notes','new','plan'],edit:false,pickL:false,addPanel:false,noClick:false,hist:[],pday:"",pre:null,nview:"book",bi:0,sheet:null,flip:false,selMode:false,picked:[],onb:false,fin:false,entry:false,ob:{step:'welcome',n:0,busy:false}};
 let cloudReady=false,booting=false;
 const arrow='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const STAR='<svg class="ostar" id="ostar" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3Q12 12 21 12Q12 12 12 21Q12 12 3 12Q12 12 12 3Z"/></svg>';
@@ -2566,7 +2593,7 @@ function render(anim){
   catch(e){console.error('RENDER:',e);$('#app').innerHTML='<div style="padding-top:60px;text-align:center"><h2>Nova-List</h2><p style="color:var(--mut);margin-top:12px">Ocurrió un problema al cargar la interfaz.</p><button class="pri" style="margin-top:24px" onclick="location.reload()">Recargar</button></div>'}
   if(S.isPremium)celebrateNewNovaBadges();
   applyNavOrder();
-  const grp={home:'home',notes:'notes',ws:'notes',new:'new',plan:'plan'}[S.view];
+  const grp={home:'home',lists:'lists',notes:'notes',ws:'notes',new:'new',plan:'plan'}[S.view];
   document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===grp));
   const nav=document.querySelector('nav'),liquid=nav?.querySelector('.nav-liquid');
   if(nav&&liquid){const active=nav.querySelector('button.on');if(active)moveNavLiquid(active,false)}
@@ -2979,7 +3006,7 @@ function initHome(){
   if(!S.isPremium){const replacements={goals:'stats',spaces:'quick'};L=L.map(w=>({...w,k:replacements[w.k]||w.k}));}
   L=L.filter((w,i)=>L.findIndex(x=>wkey(x)===wkey(w))===i);
   S.layout=L;S.homeIds=Array.isArray(src.i)?src.i.filter(x=>typeof x==='string').slice(0,5):[];
-  const validNav=['home','notes','new','plan'];let no=Array.isArray(src.n)?src.n.filter(x=>validNav.includes(x)):[];
+  const validNav=['home','lists','notes','new','plan'];let no=Array.isArray(src.n)?src.n.filter(x=>validNav.includes(x)):[];
   validNav.forEach(x=>{if(!no.includes(x))no.push(x)});S.navOrder=no;
   let sk=md.skin;if(!sk){try{sk=localStorage.getItem('nova_skin')}catch(e){}}applySkin(sk||'modern',false);
   let palette=md.palette;if(!palette){try{palette=localStorage.getItem('nova_palette')}catch(e){}}applyPalette(palette||'white',false);
